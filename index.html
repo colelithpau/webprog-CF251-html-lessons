@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CUSTOMIZE: your name and a short description for search engines -->
+  <title>Your Name | Designer & Creator</title>
+  <meta name="description" content="Personal portfolio of Your Name." />
+
+  <!-- Fonts: swap for any Google Fonts you like -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Applies the saved theme (or system preference) before paint to avoid a flash -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme',
+        saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================
+       1. STRAWBERRY COLOR SCHEME (CSS VARIABLES)
+       Edit these to restyle the site. Colors use oklch() so the
+       lightness stays balanced across the palette.
+       ========================================================== */
+
+    /* Light mode: creamy white, blush pink, and berry red */
+    :root {
+      --bg:          oklch(98% 0.012 20);    /* creamy white page */
+      --surface:     oklch(99.5% 0.005 20);  /* card surfaces */
+      --blush:       oklch(94% 0.035 10);    /* soft blush panels and tags */
+      --text:        oklch(28% 0.07 15);     /* deep berry-plum text */
+      --muted:       oklch(45% 0.05 15);     /* secondary text */
+      --berry:       oklch(55% 0.19 15);     /* vibrant berry: buttons, accents */
+      --berry-text:  oklch(48% 0.18 15);     /* berry for text on light backgrounds */
+      --leaf:        oklch(62% 0.1 150);     /* leafy green: subtle accents */
+      --leaf-soft:   oklch(93% 0.035 150);   /* pale leaf tint */
+      --border:      oklch(90% 0.03 15);     /* delicate lines */
+      --shadow:      0 14px 34px -18px oklch(40% 0.12 15 / 0.35);
+      --radius:      20px;
+    }
+
+    /* Dark mode: deep chocolate-plum with berry glow */
+    [data-theme="dark"] {
+      --bg:          oklch(20% 0.04 335);
+      --surface:     oklch(26% 0.05 335);
+      --blush:       oklch(32% 0.07 10);
+      --text:        oklch(95% 0.02 20);
+      --muted:       oklch(82% 0.03 15);
+      --berry:       oklch(60% 0.19 15);
+      --berry-text:  oklch(82% 0.12 15);     /* lighter berry for readability */
+      --leaf:        oklch(74% 0.12 150);
+      --leaf-soft:   oklch(33% 0.05 150);
+      --border:      oklch(36% 0.05 335);
+      --shadow:      0 14px 34px -18px oklch(8% 0.03 335 / 0.8);
+    }
+
+    /* ==========================================================
+       2. BASE STYLES
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;       /* stacks header, main, footer */
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text);
+      background-color: var(--bg);
+      transition: background-color .5s ease, color .5s ease;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 .5rem;
+      text-wrap: balance;
+    }
+
+    p { margin: 0 0 1rem; text-wrap: pretty; }
+
+    a { color: inherit; text-decoration: none; transition: color .3s ease; }
+    a:hover { color: var(--berry-text); }
+
+    img { display: block; max-width: 100%; }
+
+    /* Central, medium-width container (900px max) */
+    .container {
+      width: min(900px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ==========================================================
+       3. HEADER / NAVIGATION (flexbox)
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: color-mix(in oklab, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .logo span { color: var(--berry); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: .95rem;
+      letter-spacing: .03em;
+    }
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      border-radius: 2px;
+      background: var(--leaf);
+      transition: width .35s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ==========================================================
+       4. MAIN LAYOUT
+       ========================================================== */
+    main {
+      flex: 1;                      /* pushes footer to the bottom on short pages */
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+      padding: 3.5rem 0 5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      text-align: center;
+      margin-bottom: .3rem;
+    }
+
+    /* Decorative divider: a leaf-green line with a berry dot */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin: .5rem 0 2.5rem;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 0 0 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--leaf));
+    }
+    .divider::after { background: linear-gradient(270deg, transparent, var(--leaf)); }
+    .divider span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--berry);
+    }
+
+    .eyebrow {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: .75rem;
+    }
+
+    /* ==========================================================
+       5. REUSABLE FRAME (panel with a decorative inner keyline)
+       ========================================================== */
+    .frame {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid color-mix(in oklab, var(--berry) 25%, transparent);
+      border-radius: calc(var(--radius) - 8px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ==========================================================
+       6. ABOUT ME (flexbox: portrait beside copy, wraps on mobile)
+       ========================================================== */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .portrait {
+      flex: 0 1 260px;
+      aspect-ratio: 4 / 5;
+      padding: 8px;
+      border-radius: 180px 180px var(--radius) var(--radius);
+      background: linear-gradient(160deg, var(--berry), var(--leaf));
+      box-shadow: var(--shadow);
+    }
+    .portrait img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 172px 172px calc(var(--radius) - 4px) calc(var(--radius) - 4px);
+    }
+
+    .about-copy {
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      font-weight: 400;
+      margin: 0;
+    }
+    .hero-title em { color: var(--berry-text); }
+
+    .about-text { color: var(--muted); margin: 0 0 .9rem; }
+    .about-text:last-child { margin-bottom: 0; }
+
+    /* Personal details table */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .95rem;
+      margin-top: 1rem;
+    }
+    .details-table caption {
+      caption-side: top;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: .5rem;
+    }
+    .details-table th,
+    .details-table td {
+      padding: .7rem .4rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px dashed var(--border);
+    }
+    .details-table tr:last-child th,
+    .details-table tr:last-child td { border-bottom: none; }
+    .details-table th {
+      width: 35%;
+      font-weight: 500;
+      color: var(--berry-text);
+    }
+
+    /* Skill chips */
+    .chip {
+      display: inline-block;
+      margin: .15rem .3rem .15rem 0;
+      padding: .2rem .7rem;
+      font-size: .78rem;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--text);
+    }
+    .chip.leaf { background: var(--leaf-soft); }
+
+    /* ==========================================================
+       7. BUTTONS (flex row)
+       ========================================================== */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--berry);
+      background: var(--berry);
+      color: #fff;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      transition: background-color .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -12px var(--berry);
+      color: #fff;
+      filter: brightness(1.08);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--berry-text);
+    }
+    .btn-outline:hover {
+      background: var(--berry);
+      color: #fff;
+      filter: none;
+    }
+
+    /* ==========================================================
+       8. PROJECT GRID (flexbox wrap)
+       ========================================================== */
+    .project-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+    }
+
+    .card {
+      flex: 1 1 260px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .4s ease, border-color .4s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--berry);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.25rem 1.4rem 1.4rem;
+    }
+    .card-body h3 { font-size: 1.5rem; }
+    .card-body p {
+      color: var(--muted);
+      font-size: .93rem;
+      margin: .3rem 0 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      list-style: none;
+      margin: auto 0 0;
+      padding: 0;
+    }
+    .tags li {
+      font-size: .74rem;
+      padding: .25rem .7rem;
+      border-radius: 999px;
+      background: var(--leaf-soft);
+      color: var(--text);
+    }
+
+    /* ==========================================================
+       9. CONTACT
+       ========================================================== */
+    .contact {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: .25rem;
+    }
+    .contact p { color: var(--muted); max-width: 480px; margin-bottom: 1.75rem; }
+
+    /* ==========================================================
+       10. FOOTER + SOCIAL LINKS (flexbox)
+       ========================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0 6rem;       /* bottom room so the switch never covers text */
+      text-align: center;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .9rem;
+      list-style: none;
+      margin: 0 0 1.5rem;
+      padding: 0;
+    }
+    .socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform .3s ease, border-color .3s ease, color .3s ease;
+    }
+    .socials a:hover {
+      transform: translateY(-3px);
+      border-color: var(--berry);
+      color: var(--berry-text);
+    }
+    .socials svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .copyright {
+      font-size: .85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ==========================================================
+       11. THEME SWITCH (fixed in the corner)
+       A pill-shaped toggle with a sliding knob.
+       ========================================================== */
+    .theme-switch {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      width: 64px;
+      height: 34px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--blush);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: background-color .5s ease, border-color .5s ease;
+    }
+    .theme-switch:focus-visible {
+      outline: 2px solid var(--berry);
+      outline-offset: 3px;
+    }
+
+    .theme-switch .knob {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--berry);
+      color: #fff;
+      transform: translateX(0);
+      transition: transform .45s cubic-bezier(.4, .1, .2, 1), background-color .5s ease;
+    }
+    [data-theme="dark"] .theme-switch .knob {
+      transform: translateX(29px);   /* slide to the right in dark mode */
+    }
+
+    .theme-switch svg {
+      width: 14px; height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .theme-switch .icon-moon { display: none; }
+    [data-theme="dark"] .theme-switch .icon-sun { display: none; }
+    [data-theme="dark"] .theme-switch .icon-moon { display: block; }
+
+    /* ==========================================================
+       12. RESPONSIVE + ACCESSIBILITY
+       ========================================================== */
+    @media (max-width: 600px) {
+      .nav-links { gap: 1rem; font-size: .88rem; }
+      .details-table th,
+      .details-table td { display: block; width: 100%; }
+      .details-table th { padding-bottom: 0; border-bottom: none; }
+      .details-table td { padding-top: .2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================= HEADER ========================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- CUSTOMIZE: your initials or name -->
+      <a href="#top" class="logo">Your<span>.</span>Name</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+
+      <!-- ========================= ABOUT ME ========================= -->
+      <section id="about" class="frame about">
+        <!-- CUSTOMIZE: replace the src with your photo -->
+        <div class="portrait">
+          <img src="https://placehold.co/600x750/fbe9ef/a9c9b5?text=Your+Photo"
+               alt="Portrait of Your Name" />
+        </div>
+
+        <div class="about-copy">
+          <div>
+            <p class="eyebrow">Hello, I'm</p>
+            <h1 class="hero-title">Your Name <em>&amp;</em> Your Craft</h1>
+          </div>
+
+          <!-- CUSTOMIZE: a short introduction about yourself -->
+          <p class="about-text">
+            I'm a creative designer who loves blending soft aesthetics with thoughtful
+            functionality. I believe the smallest details, like a gentle curve or a
+            well-chosen color, can make an experience feel like home.
+          </p>
+          <!-- CUSTOMIZE: a second paragraph about your background or goals -->
+          <p class="about-text">
+            Currently I work on web interfaces, illustrations, and brand identities for
+            independent studios and small businesses.
+          </p>
+
+          <!-- PERSONAL DETAILS: edit the <td> contents -->
+          <table class="details-table">
+            <caption>Personal Details</caption>
+            <tbody>
+              <!-- CUSTOMIZE: your location -->
+              <tr>
+                <th scope="row">Based in</th>
+                <td>Your City, Country</td>
+              </tr>
+              <!-- CUSTOMIZE: your role -->
+              <tr>
+                <th scope="row">Role</th>
+                <td>Designer &amp; Front-end Developer</td>
+              </tr>
+              <!-- CUSTOMIZE: languages you speak -->
+              <tr>
+                <th scope="row">Languages</th>
+                <td>English, Your Language</td>
+              </tr>
+              <!-- CUSTOMIZE: skills, one chip per skill -->
+              <tr>
+                <th scope="row">Skills</th>
+                <td>
+                  <span class="chip">UI Design</span>
+                  <span class="chip leaf">Illustration</span>
+                  <span class="chip">HTML &amp; CSS</span>
+                  <span class="chip leaf">Branding</span>
+                </td>
+              </tr>
+              <!-- CUSTOMIZE: your availability -->
+              <tr>
+                <th scope="row">Availability</th>
+                <td>Open to freelance and collaborations</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="btn-row">
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= PROJECTS ========================= -->
+      <section id="projects">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="divider"><span></span></div>
+
+        <div class="project-grid">
+          <!-- PROJECT CARD: copy this block for each new project -->
+          <article class="card">
+            <img src="https://placehold.co/800x600/e58fa6/ffffff?text=Project+One" alt="Project one preview" />
+            <div class="card-body">
+              <h3>Project One</h3>
+              <p>A short description of what this project is and the problem it solves.</p>
+              <ul class="tags">
+                <li>Web Design</li>
+                <li>Branding</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/800x600/a9c9b5/2b2233?text=Project+Two" alt="Project two preview" />
+            <div class="card-body">
+              <h3>Project Two</h3>
+              <p>A short description of what this project is and the problem it solves.</p>
+              <ul class="tags">
+                <li>Illustration</li>
+                <li>Editorial</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/800x600/fbe9ef/2b2233?text=Project+Three" alt="Project three preview" />
+            <div class="card-body">
+              <h3>Project Three</h3>
+              <p>A short description of what this project is and the problem it solves.</p>
+              <ul class="tags">
+                <li>App Design</li>
+                <li>UX</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================= CONTACT ========================= -->
+      <section id="contact" class="frame contact">
+        <h2 class="section-title">Let's Create Something Lovely</h2>
+        <div class="divider"><span></span></div>
+        <!-- CUSTOMIZE: your availability or a short call to action -->
+        <p>Have a project in mind, or simply want to say hello? My inbox is always open.</p>
+        <!-- CUSTOMIZE: your email address -->
+        <a href="mailto:hello@yourdomain.com" class="btn">hello@yourdomain.com</a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- CUSTOMIZE: replace each href with your profile link -->
+      <ul class="socials">
+        <li>
+          <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.1 2.1 2.1 0 010 4.1zM7.1 20.5H3.6V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/yourhandle" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.4c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <!-- CUSTOMIZE: your name -->
+      <p class="copyright">&copy; <span id="year"></span> Your Name. Made with care.</p>
+    </div>
+  </footer>
+
+  <!-- ========================= THEME SWITCH ========================= -->
+  <button class="theme-switch" id="themeSwitch" type="button" role="switch"
+          aria-checked="false" aria-label="Dark mode" title="Toggle light and dark mode">
+    <span class="knob">
+      <!-- Sun icon: shown in light mode -->
+      <svg class="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+      <!-- Moon icon: shown in dark mode -->
+      <svg class="icon-moon" viewBox="0 0 24 24">
+        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
+      </svg>
+    </span>
+  </button>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('themeSwitch');
+
+      // Reflect the current theme in the switch's accessibility state
+      function sync() {
+        toggle.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark');
+      }
+
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+
+      sync();
+    })();
+  </script>
+
+</body>
+</html>
