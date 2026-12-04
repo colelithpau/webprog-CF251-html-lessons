@@ -1,146 +1,875 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lith's Personal Website</title>
-    <link rel="stylesheet" href="css/rwd.css?version=0.1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CUSTOMIZE: your site title and description -->
+  <title>laylalilly.dev | Full-Stack Developer</title>
+  <meta name="description" content="Personal portfolio of Layla (Lilly)." />
+
+  <!-- Fonts: Pixelify Sans for headings, Caveat for handwritten notes, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;500;600&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Apply the saved theme before the page paints (prevents a flash) -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================
+       1. COLOR VARIABLES
+       Dark mode is the default. Edit these to change the palette.
+       ========================================================== */
+    :root {
+      --bg:        #0b0f1c;   /* page background: deep navy */
+      --bg-2:      #0f1628;   /* header and footer */
+      --line:      #222b45;   /* borders and dividers */
+      --pink:      #f2a7bd;   /* primary accent */
+      --pink-deep: #e47f9d;   /* hover and emphasis */
+      --text:      #ece7ee;   /* main text */
+      --muted:     #9ba3bb;   /* secondary text */
+      --paper:     #f3f0eb;   /* notebook page */
+      --ink:       #4b3c44;   /* handwriting color on the paper */
+      --card:      #121a2e;   /* project and badge cards */
+      --shadow:    0 20px 40px -20px rgba(0, 0, 0, .7);
+    }
+
+    /* Light mode overrides */
+    [data-theme="light"] {
+      --bg:        #fff7f5;
+      --bg-2:      #fdeef1;
+      --line:      #f0d3da;
+      --pink:      #c94c74;
+      --pink-deep: #a93a5f;
+      --text:      #3a2a31;
+      --muted:     #7d6670;
+      --paper:     #fffdf9;
+      --ink:       #5a4048;
+      --card:      #ffffff;
+      --shadow:    0 20px 40px -22px rgba(170, 70, 100, .35);
+    }
+
+    /* ==========================================================
+       2. BASE
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color .4s ease, color .4s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    h1, h2, h3 {
+      font-family: 'Pixelify Sans', monospace;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 .5rem;
+    }
+
+    /* Central container: medium width, centered */
+    .container {
+      width: min(900px, 92%);
+      margin-inline: auto;
+    }
+
+    section { padding: 3.5rem 0; }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    /* ==========================================================
+       3. HEADER / NAVIGATION (flexbox)
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--line);
+      transition: background-color .4s ease;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: .9rem 0;
+    }
+
+    .logo {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--pink);
+      letter-spacing: .02em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--pink);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: .25rem 0;
+      transition: color .3s ease;
+    }
+    .nav-links a:hover { color: var(--pink-deep); }
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 2px;
+      background: var(--pink);
+      border-radius: 2px;
+    }
+
+    /* Theme toggle button (moon in dark mode, sun in light mode) */
+    .theme-btn {
+      display: grid;
+      place-items: center;
+      width: 34px; height: 34px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--pink);
+      cursor: pointer;
+      transition: transform .3s ease, background-color .3s ease;
+    }
+    .theme-btn:hover { transform: rotate(15deg); background: color-mix(in oklab, var(--pink) 15%, transparent); }
+    .theme-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .theme-btn .icon-sun { display: none; }
+    [data-theme="light"] .theme-btn .icon-moon { display: none; }
+    [data-theme="light"] .theme-btn .icon-sun  { display: block; }
+
+    /* ==========================================================
+       4. HERO (flexbox row: text left, pixel art right)
+       ========================================================== */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-top: 3rem;
+      padding-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      color: var(--pink);
+      margin-bottom: .6rem;
+    }
+
+    .hero .role {
+      font-size: .9rem;
+      color: var(--text);
+      margin: 0 0 1.4rem;
+    }
+    .hero .role strong { color: var(--pink); font-weight: 600; }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .45rem 1rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--pink);
+      border: 1.5px solid var(--pink);
+      border-radius: 4px;
+      background: transparent;
+      transition: background-color .3s ease, color .3s ease, transform .3s ease;
+    }
+    .pill:hover {
+      background: var(--pink);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .hero .note {
+      font-size: .72rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 1.4rem 0 0;
+    }
+
+    /* Pixel art canvas */
+    .pixel-art {
+      width: 110px;
+      height: 90px;
+      image-rendering: pixelated;
+      opacity: .9;
+      animation: bob 4s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    /* ==========================================================
+       5. ABOUT: OPEN NOTEBOOK SCENE
+       ========================================================== */
+    .scene {
+      position: relative;
+      margin-top: 1.5rem;
+    }
+
+    .notebook {
+      position: relative;
+      display: flex;
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 10px solid #c58f7d;   /* the brown leather cover */
+      border-radius: 10px;
+      z-index: 1;
+    }
+
+    /* Spiral binding in the middle */
+    .notebook::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 14px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 14px,
+        #9d9d9d 14px 17px
+      );
+      border-radius: 6px;
+      opacity: .9;
+    }
+
+    .page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 330px;
+      padding: 1.5rem;
+    }
+    .page.right {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding-left: 2.2rem;
+      font-family: 'Caveat', cursive;
+      color: var(--ink);
+    }
+
+    /* Polaroid photo */
+    .polaroid {
+      position: relative;
+      width: 200px;
+      padding: 10px 10px 32px;
+      background: #3d2e2a;
+      border: 6px solid #5a4339;
+      transform: rotate(-4deg);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .35);
+      transition: transform .4s ease;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .handwriting-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      margin: 0 0 .3rem;
+      line-height: 1;
+    }
+
+    .handwriting p {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin: 0;
+      max-width: 300px;
+    }
+
+    /* Floating stickers around the scene */
+    .sticker {
+      position: absolute;
+      font-size: 2rem;
+      line-height: 1;
+      z-index: 2;
+      user-select: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35));
+      animation: float 6s ease-in-out infinite;
+    }
+    .sticker:nth-child(odd) { animation-duration: 7s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+      50%      { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+    }
+
+    /* ==========================================================
+       6. PROJECTS (flexbox wrap)
+       ========================================================== */
+    .project-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .card {
+      flex: 1 1 250px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .35s ease, border-color .35s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--pink); }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.1rem 1.2rem 1.2rem;
+    }
+    .card-body h3 { font-size: 1.25rem; color: var(--pink); }
+    .card-body p { color: var(--muted); font-size: .9rem; margin: 0 0 .9rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      list-style: none;
+      margin: auto 0 0;
+      padding: 0;
+    }
+    .tags li {
+      font-size: .72rem;
+      padding: .2rem .6rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================
+       7. EXPERIENCE (flexbox timeline)
+       ========================================================== */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 1.5rem;
+      border-left: 2px dashed var(--line);
+    }
+    .timeline li {
+      position: relative;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -2.02rem;
+      top: .45rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .timeline .role-title { font-weight: 600; color: var(--text); }
+    .timeline .meta { font-size: .82rem; color: var(--pink); margin-bottom: .2rem; }
+    .timeline p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+    /* ==========================================================
+       8. SKILLS: CERTIFICATIONS (flexbox wrap)
+       ========================================================== */
+    .cert-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .cert {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 220px;
+      gap: .4rem;
+    }
+
+    .cert .badge {
+      display: grid;
+      place-items: center;
+      width: 120px;
+      height: 120px;
+      margin-bottom: .4rem;
+      transition: transform .35s ease;
+    }
+    .cert:hover .badge { transform: translateY(-5px) scale(1.04); }
+    .cert .badge img { width: 100%; height: 100%; object-fit: contain; }
+
+    .cert .name {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--pink);
+      line-height: 1.35;
+    }
+    .cert .org {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    /* Hexagon-shaped badge */
+    .badge.hex {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: linear-gradient(160deg, #4a5366, #1c2231);
+    }
+
+    /* ==========================================================
+       9. FOOTER (flexbox row: left, center, right)
+       ========================================================== */
+    .site-footer {
+      margin-top: auto;
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+      padding: 1.6rem 0;
+      transition: background-color .4s ease;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+      font-size: .85rem;
+      color: var(--text);
+    }
+    .footer-left strong { font-weight: 600; color: var(--text); }
+
+    .to-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .to-top .circle {
+      display: grid;
+      place-items: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      transition: background-color .3s ease, color .3s ease;
+    }
+    .to-top:hover .circle { background: var(--pink); color: var(--bg); }
+    .to-top svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .socials {
+      display: flex;
+      gap: .7rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .socials a {
+      display: grid;
+      place-items: center;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      transition: background-color .3s ease, color .3s ease, transform .3s ease;
+    }
+    .socials a:hover { background: var(--pink); color: var(--bg); transform: translateY(-2px); }
+    .socials svg { width: 17px; height: 17px; fill: currentColor; }
+
+    /* ==========================================================
+       10. RESPONSIVE + ACCESSIBILITY
+       ========================================================== */
+    @media (max-width: 720px) {
+      .nav { justify-content: center; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .notebook { flex-direction: column; }
+      .notebook::before { display: none; }
+      .page { min-height: 0; }
+      .page.right { padding-left: 1.5rem; }
+      .sticker { font-size: 1.5rem; }
+      .pixel-art { margin: 0 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="grid-container">
+  <!-- ========================= HEADER ========================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- CUSTOMIZE: your site name -->
+      <a href="#top" class="logo">laylalilly.dev</a>
 
-<div class="header"><h1>Chania</h1></div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about" class="active">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
 
-<div class="menu">
-  <ul>
-    <li>The Flight</li>
-    <li>The City</li>
-    <li>The Island</li>
-    <li>The Food</li>
-  </ul>
-</div>
+        <!-- THEME TOGGLE: switches between dark and light mode -->
+        <button class="theme-btn" id="themeBtn" type="button"
+                aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="content">
-  <h1>The City</h1>
-  <p>Chania is the capital of the Chania region on the island of Crete.</p>
-  <p>The city can be divided in two parts, the old town and the modern city. The old town is situated next to the old harbour and is the matrix around which the whole urban area was developed.</p>
-  <p>Chania lies along the north west coast of the island Crete.</p>
-</div>  
+  <main id="top">
+    <div class="container">
 
-<div class="facts">
-  <h2>Facts:</h2>
-  <ul>
-    <li>Chania is a city on the island of Crete</li>
-    <li>Crete is a Greek island in the Mediterranean Sea</li>
-  </ul>
-</div>
-
-<div class="footer"><p>Resize the browser window to see the responsive effect.</p></div>
-
-    <header>
-        <h1>Nicole Paulo</h1>
-
-        <nav>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#interests">Hobbies</a>
-            <a href="#goals">Goals</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- GRID CONTAINER: every section below is a cell of the grid -->
-        <div class="container">
-
-            <!-- ABOUT ME -->
-            <section class="profile" id="about">
-
-                <div class="profile-info">
-                    <p class="subtitle">PERSONAL PROFILE</p>
-
-                    <h2>Hello, I'm LITH!</h2>
-
-                    <p>
-                        I am a BS Computer Science student with specialization in Cybersecurity and Forensics at APC.
-                    </p>
-                </div>
-
-            </section>
-
-            <!-- EDUCATION -->
-            <section id="education" class="content-card">
-
-                <p class="number">01 / EDUCATION</p>
-
-                <h2>Education & Achievements</h2>
-
-                <p>
-                    In my sophomore year at Asia Pacific College, 
-                </p>
-
-            </section>
-
-            <!-- EXPERIENCE -->
-            <section id="experience" class="content-card">
-
-                <p class="number">02 / EXPERIENCE</p>
-
-                <h2>IT Experience</h2>
-
-                <p>
-                    Currently Learning Kali Linux, Web development, Database design 
-                </p>
-
-            </section>
-
-            <!-- HOBBIES -->
-            <section id="interests" class="content-card">
-
-                <p class="number">03 / INTERESTS</p>
-
-                <h2>Hobbies & Interests</h2>
-
-                <p>
-                    Playing Musical Instruments, Quality Time with my cat,
-                    Watching movies/series & Traveling
-                </p>
-
-            </section>
-
-            <!-- GOALS -->
-            <section id="goals" class="content-card">
-
-                <p class="number">04 / </p>
-
-                <h2>Goals & Dreams</h2>
-
-                <p>
-                 Aspiring SOC Analyst
-                </p>
-
-            </section>
-
-            <!-- GALLERY -->
-            <section id="gallery">
-
-                <p class="number">05 / GALLERY</p>
-
-                <h2>Picture Gallery</h2>
-
-
-            </section>
-
+      <!-- ========================= HERO ========================= -->
+      <section class="hero" style="padding-bottom:0;">
+        <div>
+          <!-- CUSTOMIZE: your name and role -->
+          <h1>Hi, I'm Lilly</h1>
+          <p class="role">I am a <strong>Full-Stack Developer</strong></p>
+          <div class="hero-buttons">
+            <!-- CUSTOMIZE: link to your resume PDF -->
+            <a href="resume.pdf" class="pill">Resume →</a>
+            <a href="#contact" class="pill">Contact →</a>
+          </div>
+          <!-- CUSTOMIZE: a fun fact or note -->
+          <p class="note">(my real name is Layla, but I go by Lilly!)</p>
         </div>
 
-    </main>
+        <!-- Pixel-art heart drawn on a canvas by the script below -->
+        <canvas class="pixel-art" id="pixelArt" width="10" height="8" aria-hidden="true"></canvas>
+      </section>
 
-    <footer>
-        <p>© 2026 Juliane Lith Nicole Paulo</p>
-        <a href="#about">Back to top ↑</a>
-    </footer>
+      <!-- ========================= ABOUT: NOTEBOOK ========================= -->
+      <section id="about" style="padding-top:2rem;">
+        <div class="scene">
+
+          <!-- Decorative stickers. Swap the emoji for your own images if you like. -->
+          <span class="sticker" style="top:-14px; left:-18px; --r:-12deg;">📼</span>
+          <span class="sticker" style="top:38%; left:-26px; --r:8deg;">🍓</span>
+          <span class="sticker" style="bottom:18%; left:-6px; --r:-6deg;">🌀</span>
+          <span class="sticker" style="top:-10px; right:-10px; --r:10deg;">🧸</span>
+          <span class="sticker" style="top:44%; right:-18px; --r:-8deg;">🍄</span>
+          <span class="sticker" style="bottom:-10px; right:18%; --r:14deg;">⭐</span>
+
+          <div class="notebook">
+            <!-- LEFT PAGE: polaroid photo -->
+            <div class="page">
+              <div class="polaroid">
+                <!-- CUSTOMIZE: replace with your photo -->
+                <img src="https://placehold.co/400x500/3d2e2a/f2a7bd?text=Your+Photo" alt="Portrait of Lilly" />
+              </div>
+            </div>
+
+            <!-- RIGHT PAGE: handwritten note -->
+            <div class="page right">
+              <h2 class="handwriting-title">hi!</h2>
+              <!-- CUSTOMIZE: your introduction -->
+              <div class="handwriting">
+                <p>
+                  I'm a software engineer and computer science student at the University of
+                  Central Florida, passionate about developing innovative technologies that
+                  make a real impact and are built to be used.
+                </p>
+                <p style="margin-top:.8rem;">
+                  When I'm not programming, you'll probably find me traveling the world,
+                  designing pixel art, throwing pottery, or being a cat mom :)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= PROJECTS ========================= -->
+      <section id="projects">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="project-grid">
+          <!-- PROJECT CARD: copy this block for each project -->
+          <article class="card">
+            <img src="https://placehold.co/800x500/1c2540/f2a7bd?text=Project+One" alt="Project one screenshot" />
+            <div class="card-body">
+              <h3>Project One</h3>
+              <p>A short description of what this project does and what you built.</p>
+              <ul class="tags">
+                <li>React</li>
+                <li>Node.js</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/800x500/2a1f35/a7d8c0?text=Project+Two" alt="Project two screenshot" />
+            <div class="card-body">
+              <h3>Project Two</h3>
+              <p>A short description of what this project does and what you built.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>AWS</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/800x500/1d2b3a/f2a7bd?text=Project+Three" alt="Project three screenshot" />
+            <div class="card-body">
+              <h3>Project Three</h3>
+              <p>A short description of what this project does and what you built.</p>
+              <ul class="tags">
+                <li>Pixel Art</li>
+                <li>Design</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================= EXPERIENCE ========================= -->
+      <section id="experience">
+        <h2 class="section-title">Experience</h2>
+
+        <!-- CUSTOMIZE: your work history, newest first -->
+        <ul class="timeline">
+          <li>
+            <p class="meta">2025 – Present</p>
+            <p class="role-title">Software Engineering Intern</p>
+            <p>Company name · Brief description of your responsibilities and wins.</p>
+          </li>
+          <li>
+            <p class="meta">2023 – 2024</p>
+            <p class="role-title">Research Assistant</p>
+            <p>University lab · Brief description of the research and tools you used.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ========================= SKILLS / CERTIFICATIONS ========================= -->
+      <section id="skills">
+        <h2 class="section-title">Certifications &amp; Credentials</h2>
+
+        <!-- Row 1: hexagon and shield badges -->
+        <div class="cert-row">
+          <!-- CUSTOMIZE: replace each badge <img> with your certificate badge -->
+          <div class="cert">
+            <div class="badge">
+              <img src="https://placehold.co/200x240/3a4256/ffffff?text=Badge" alt="AWS Academy Cloud Foundations badge" />
+            </div>
+            <p class="name">AWS Academy Cloud Foundations</p>
+            <p class="org">Academy Graduate</p>
+          </div>
+
+          <div class="cert">
+            <div class="badge hex">
+              <img src="https://placehold.co/200x230/3a4256/ffffff?text=Badge" alt="AWS Certified Cloud Practitioner badge" />
+            </div>
+            <p class="name">AWS Certified Cloud Practitioner</p>
+            <p class="org">Amazon Web Services</p>
+          </div>
+        </div>
+
+        <!-- Row 2: training certificates -->
+        <div class="cert-row">
+          <div class="cert">
+            <div class="badge">
+              <img src="https://placehold.co/240x120/ffffff/2c6fa8?text=Certificate" alt="Certificate: Human Subjects Research" />
+            </div>
+            <p class="name">Social / Behavioral Research Investigator</p>
+            <p class="org">Human Subjects Research</p>
+          </div>
+
+          <div class="cert">
+            <div class="badge">
+              <img src="https://placehold.co/240x120/ffffff/2c6fa8?text=Certificate" alt="Certificate: Research and HIPAA Privacy" />
+            </div>
+            <p class="name">Research and HIPAA Privacy Protections</p>
+            <p class="org">Human Research</p>
+          </div>
+
+          <div class="cert">
+            <div class="badge">
+              <img src="https://placehold.co/240x120/ffffff/2c6fa8?text=Certificate" alt="Certificate: Good Clinical Practice" />
+            </div>
+            <p class="name">Investigational Drugs and Medical Devices</p>
+            <p class="org">Good Clinical Practice</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= CONTACT ========================= -->
+      <section id="contact" style="padding-top:0;">
+        <div class="card" style="flex:none; max-width:520px; margin:0 auto; padding:1.8rem; text-align:center; align-items:center;">
+          <h2 class="section-title" style="margin-bottom:.6rem;">Let's Connect</h2>
+          <!-- CUSTOMIZE: your email -->
+          <a href="mailto:hello@yourdomain.com" class="pill">hello@yourdomain.com</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>Made with ᓚᘏᗢ</strong>
+        <!-- CUSTOMIZE: your name and year -->
+        <span>© <span id="year"></span> Lilly. All rights reserved.</span>
+      </div>
+
+      <a href="#top" class="to-top" aria-label="Back to top">
+        <span class="circle">
+          <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </span>
+        back to top
+      </a>
+
+      <!-- CUSTOMIZE: your profile links -->
+      <ul class="socials">
+        <li>
+          <a href="https://github.com/yourhandle" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.4c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.1 2.1 2.1 0 010 4.1zM7.1 20.5H3.6V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- CUSTOMIZE: link to your resume -->
+          <a href="resume.pdf" aria-label="Resume">
+            <svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2zm8 0v6h6M9 13h6M9 17h6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle: switches data-theme and remembers the choice
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+
+    // Pixel-art heart drawn on the canvas. 1 = pink pixel, 0 = empty.
+    // Edit the rows to draw your own design.
+    (function () {
+      var art = [
+        "0110110",
+        "1111111",
+        "1111111",
+        "0111110",
+        "0011100",
+        "0001000"
+      ];
+      var canvas = document.getElementById('pixelArt');
+      var ctx = canvas.getContext('2d');
+      var size = 14;            // size of each pixel block
+      var gap = 3;              // space between pixels for a "dotted" look
+      canvas.width = art[0].length * size;
+      canvas.height = art.length * size;
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() || '#f2a7bd';
+      art.forEach(function (row, y) {
+        row.split('').forEach(function (cell, x) {
+          if (cell === '1') {
+            ctx.fillRect(x * size + gap / 2, y * size + gap / 2, size - gap, size - gap);
+          }
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
-
