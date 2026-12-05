@@ -1,9 +1,9 @@
-      <script>
-    // ==========================================================
-    // 1. PHOTOS: replace the src and caption of each entry with your own.
-    //    Any image URL works, such as "images/photo1.jpg".
-    //    Keep portrait photos close to 4:5 for the best fit.
-    // ==========================================================
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+    })();
+
     var PHOTOS = [
       { src: 'https://placehold.co/800x1000/f9c6d6/5b4150?text=Photo+1', alt: 'Photo 1', caption: 'first day of summer' },
       { src: 'https://placehold.co/800x1000/bfe6d3/5b4150?text=Photo+2', alt: 'Photo 2', caption: 'coffee & code' },
@@ -213,6 +213,3 @@
         });
       });
     })();
-  </script>
-</body>
-</html>
