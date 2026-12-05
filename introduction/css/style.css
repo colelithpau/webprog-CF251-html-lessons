@@ -1,77 +1,6 @@
-  /*  COLOR VARIABLES
-       Dark mode is the default. Edit these to change the palette. */
-    :root {
-      --bg:        #0b0f1c;   /* page background: deep navy */
-      --bg-2:      #0f1628;   /* header and footer */
-      --line:      #222b45;   /* borders and dividers */
-      --pink:      #f2a7bd;   /* primary accent */
-      --pink-deep: #e47f9d;   /* hover and emphasis */
-      --text:      #ece7ee;   /* main text */
-      --muted:     #9ba3bb;   /* secondary text */
-      --paper:     #f3f0eb;   /* notebook page */
-      --ink:       #4b3c44;   /* handwriting color on the paper */
-      --card:      #121a2e;   /* project and badge cards */
-      --shadow:    0 20px 40px -20px rgba(0, 0, 0, .7);
-    }
-
-    /* Light mode overrides */
-    [data-theme="light"] {
-      --bg:        #fff7f5;
-      --bg-2:      #fdeef1;
-      --line:      #f0d3da;
-      --pink:      #c94c74;
-      --pink-deep: #a93a5f;
-      --text:      #3a2a31;
-      --muted:     #7d6670;
-      --paper:     #fffdf9;
-      --ink:       #5a4048;
-      --card:      #ffffff;
-      --shadow:    0 20px 40px -22px rgba(170, 70, 100, .35);
-    }
-
-    /* BASE  */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 300;
-      line-height: 1.7;
-      color: var(--text);
-      background: var(--bg);
-      transition: background-color .4s ease, color .4s ease;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-
-    h1, h2, h3 {
-      font-family: 'Pixelify Sans', monospace;
-      font-weight: 600;
-      line-height: 1.2;
-      margin: 0 0 .5rem;
-    }
-
-    /* Central container: medium width, centered */
-    .container {
-      width: min(900px, 92%);
-      margin-inline: auto;
-    }
-
-    section { padding: 3.5rem 0; }
-
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.3rem);
-      text-align: center;
-      color: var(--text);
-      margin-bottom: 2rem;
-    }
-
-    /* HEADER / NAVIGATION (flexbox) */
+  /* ==========================================================
+       3. HEADER / NAVIGATION (flexbox)
+       ========================================================== */
     .site-header {
       position: sticky;
       top: 0;
@@ -130,7 +59,7 @@
       border-radius: 2px;
     }
 
-    /* Theme toggle button (moon in dark mode, sun in light mode) */
+    /* Theme toggle button */
     .theme-btn {
       display: grid;
       place-items: center;
@@ -150,7 +79,9 @@
     [data-theme="light"] .theme-btn .icon-moon { display: none; }
     [data-theme="light"] .theme-btn .icon-sun  { display: block; }
 
-    /*  HERO (flexbox row: text left, pixel art right) */
+    /* ==========================================================
+       4. HERO (flexbox row: text left, pixel art right)
+       ========================================================== */
     .hero {
       display: flex;
       flex-wrap: wrap;
@@ -158,7 +89,7 @@
       justify-content: space-between;
       gap: 2rem;
       padding-top: 3rem;
-      padding-bottom: 1rem;
+      padding-bottom: 0;
     }
 
     .hero h1 {
@@ -206,7 +137,6 @@
       margin: 1.4rem 0 0;
     }
 
-    /* Pixel art canvas */
     .pixel-art {
       width: 110px;
       height: 90px;
@@ -214,114 +144,379 @@
       opacity: .9;
       animation: bob 4s ease-in-out infinite;
     }
-
     @keyframes bob {
       0%, 100% { transform: translateY(0); }
       50%      { transform: translateY(-6px); }
     }
 
-    /*  ABOUT: OPEN NOTEBOOK SCENE */
+    /* ==========================================================
+       5. SCRAPBOOK SCENE
+       The scene has padding so stickers can sit in the margin
+       around the notebook without covering text or photos.
+       ========================================================== */
     .scene {
       position: relative;
-      margin-top: 1.5rem;
+      padding: 3.5rem 2.5rem;
     }
 
+    /* ---------- Notebook cover ---------- */
     .notebook {
       position: relative;
-      display: flex;
-      background: var(--paper);
-      border-radius: 6px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      border: 10px solid #c58f7d;   /* the brown leather cover */
-      border-radius: 10px;
-      z-index: 1;
+      z-index: 1;                         /* sits above the stickers */
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 14px 14px 16px 22px;
+      border-radius: 16px;
+      background:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 9px),
+        linear-gradient(160deg, var(--cover), var(--cover-edge));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .35),
+        0 30px 50px -22px rgba(60, 20, 40, .55),
+        0 8px 16px -8px rgba(60, 20, 40, .3);
     }
-
-    /* Spiral binding in the middle */
+    /* Left cover edge: a stitched binding strip */
     .notebook::before {
       content: "";
       position: absolute;
-      left: 50%;
-      top: 0; bottom: 0;
-      width: 14px;
-      transform: translateX(-50%);
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 14px,
-        #9d9d9d 14px 17px
-      );
+      left: 6px; top: 14px; bottom: 16px;
+      width: 6px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 4px, transparent 4px 9px);
+    }
+
+    /* ---------- Two pages + spine ---------- */
+    .spread {
+      display: flex;
+      min-height: 390px;
+      background: var(--paper);
       border-radius: 6px;
-      opacity: .9;
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(140, 90, 70, .10);
     }
 
     .page {
+      position: relative;
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 330px;
-      padding: 1.5rem;
-    }
-    .page.right {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      padding-left: 2.2rem;
-      font-family: 'Caveat', cursive;
-      color: var(--ink);
+      min-width: 0;
+      padding: 1.6rem 1.4rem;
     }
 
-    /* Polaroid photo */
+    /* Left page: dotted grid paper for the photo */
+    .page-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .9rem;
+      background-color: var(--paper);
+      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px);
+      background-size: 16px 16px;
+    }
+
+    /* Right page: lined paper with a pink margin line */
+    .page-right {
+      padding-top: 1.1rem;
+      padding-left: 3.4rem;
+      font-family: 'Caveat', cursive;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+      background-position: 0 1.1rem;
+    }
+    .page-right::before {
+      content: "";
+      position: absolute;
+      left: 2.6rem; top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(230, 120, 150, .55);
+    }
+
+    /* Spiral binding: rings drawn over the gutter */
+    .spine {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(0,0,0,.10), transparent 35%, transparent 65%, rgba(0,0,0,.10));
+    }
+    .ring {
+      display: block;
+      width: 34px;
+      height: 16px;
+      border: 3px solid #bfc4cc;
+      border-top-color: #eef0f4;
+      border-radius: 50%;
+      box-shadow: 0 2px 2px rgba(0, 0, 0, .25);
+    }
+
+    /* ---------- Photo area on the left page ---------- */
+    .stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      border-radius: 8px;
+      outline: none;
+    }
+    .stage:focus-visible { box-shadow: 0 0 0 2px var(--accent-ink); }
+
+    /* Polaroid */
     .polaroid {
       position: relative;
-      width: 200px;
-      padding: 10px 10px 32px;
-      background: #3d2e2a;
-      border: 6px solid #5a4339;
-      transform: rotate(-4deg);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, .35);
-      transition: transform .4s ease;
+      width: min(240px, 100%);
+      margin: 0;
+      padding: 12px 12px 40px;
+      background: #fffdf8;
+      transform: rotate(-3deg);
+      box-shadow:
+        0 14px 24px -10px rgba(80, 40, 60, .45),
+        0 2px 4px rgba(0, 0, 0, .08);
+      transition: transform .4s ease, box-shadow .4s ease;
     }
-    .polaroid:hover { transform: rotate(0deg) scale(1.03); }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 18px 30px -12px rgba(80, 40, 60, .5);
+    }
+
+    .polaroid-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+    }
     .polaroid img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
+      transition: opacity .3s ease;
+    }
+    .polaroid-open:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+
+    .polaroid figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 8px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--ink);
     }
 
-    .handwriting-title {
-      font-size: 2rem;
-      font-weight: 600;
-      color: var(--pink-deep);
-      margin: 0 0 .3rem;
+    /* Washi tape holding the polaroid in place */
+    .tape {
+      position: absolute;
+      width: 86px;
+      height: 24px;
+      opacity: .9;
+      background-color: var(--tape-a);
+      background-image: repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, .35) 7px 9px);
+      clip-path: polygon(3% 0, 97% 0, 100% 15%, 98% 30%, 100% 50%, 97% 70%, 100% 85%, 97% 100%, 3% 100%, 0 85%, 2% 70%, 0 50%, 2% 30%, 0 15%);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, .12);
+      pointer-events: none;
+    }
+    .tape-a { top: -12px; left: -22px; transform: rotate(-32deg); }
+    .tape-b { background-color: var(--tape-b); bottom: -10px; right: -20px; transform: rotate(28deg); }
+
+    /* Previous / next controls and dots */
+    .cycle {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .cycle-btn {
+      display: grid;
+      place-items: center;
+      width: 34px; height: 34px;
+      padding: 0 0 2px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-ink);
+      background: transparent;
+      color: var(--accent-ink);
+      font-size: 1.25rem;
       line-height: 1;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease, transform .25s ease;
+    }
+    .cycle-btn:hover { background: var(--accent-ink); color: #fff; transform: scale(1.08); }
+    .cycle-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+    .dots {
+      display: flex;
+      gap: .4rem;
+    }
+    .dot {
+      width: 9px; height: 9px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: inset 0 0 0 1px var(--accent-ink);
+      cursor: pointer;
+      transition: background-color .25s ease, transform .25s ease;
+    }
+    .dot[aria-current="true"] {
+      background: var(--accent-ink);
+      transform: scale(1.25);
     }
 
-    .handwriting p {
-      font-size: 1.2rem;
-      line-height: 1.4;
+    .counter {
       margin: 0;
-      max-width: 300px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--ink);
     }
 
-    /* Floating stickers around the scene */
+    /* ---------- Handwritten text on the right page ---------- */
+    .handwriting-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      margin: 0;
+    }
+    .handwriting p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      line-height: 32px;
+      margin: 0;
+      max-width: 340px;
+    }
+
+    /* ---------- Stickers (outside the notebook) ---------- */
     .sticker {
       position: absolute;
-      font-size: 2rem;
-      line-height: 1;
-      z-index: 2;
-      user-select: none;
-      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35));
-      animation: float 6s ease-in-out infinite;
+      width: var(--s, 80px);
+      transform: rotate(var(--r, 0deg));
+      pointer-events: none;   /* never blocks clicks on text or photos */
+      z-index: 0;
     }
-    .sticker:nth-child(odd) { animation-duration: 7s; }
+    .sticker-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      /* White die-cut border plus a soft shadow, so each sticker looks physical */
+      filter:
+        drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+        drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+        drop-shadow(0 8px 10px rgba(0, 0, 0, .35));
+      animation: float 7s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
     @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-      50%      { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
     }
 
-    /* PROJECTS (flexbox wrap) */
+    /* ==========================================================
+       6. PHOTO LIGHTBOX
+       ========================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(14, 10, 22, .75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .lightbox.open {
+      display: grid;
+      animation: fade .25s ease;
+    }
+
+    .lb-dialog {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      max-width: 100%;
+    }
+
+    .lb-figure {
+      position: relative;
+      margin: 0;
+      padding: 12px 12px 46px;
+      background: #fffdf8;
+      border-radius: 6px;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+      animation: pop .3s cubic-bezier(.2, .9, .3, 1.2);
+    }
+    .lb-figure img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(70vw, 720px);
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+    .lb-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 10px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: #5b4150;
+    }
+
+    .lb-nav {
+      flex: 0 0 auto;
+      width: 48px; height: 48px;
+      padding: 0 0 4px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color .2s ease, transform .2s ease;
+    }
+    .lb-nav:hover { background: var(--pink); transform: scale(1.06); }
+    .lb-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    .lb-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 42px; height: 42px;
+      padding: 0 0 3px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: var(--pink); }
+    .lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    .lb-counter {
+      position: absolute;
+      top: 1.35rem; left: 50%;
+      transform: translateX(-50%);
+      font-size: .9rem;
+      letter-spacing: .12em;
+      color: rgba(255, 255, 255, .85);
+    }
+
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pop  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+
+    /* ==========================================================
+       7. PROJECTS (flexbox wrap)
+       ========================================================== */
     .project-grid {
       display: flex;
       flex-wrap: wrap;
@@ -367,7 +562,9 @@
       color: var(--muted);
     }
 
-    /* EXPERIENCE (flexbox timeline) */
+    /* ==========================================================
+       8. EXPERIENCE (flexbox timeline)
+       ========================================================== */
     .timeline {
       display: flex;
       flex-direction: column;
@@ -377,9 +574,7 @@
       padding: 0 0 0 1.5rem;
       border-left: 2px dashed var(--line);
     }
-    .timeline li {
-      position: relative;
-    }
+    .timeline li { position: relative; }
     .timeline li::before {
       content: "";
       position: absolute;
@@ -394,7 +589,9 @@
     .timeline .meta { font-size: .82rem; color: var(--pink); margin-bottom: .2rem; }
     .timeline p { color: var(--muted); font-size: .92rem; margin: 0; }
 
-    /*  SKILLS: CERTIFICATIONS (flexbox wrap) */
+    /* ==========================================================
+       9. CERTIFICATIONS (flexbox wrap)
+       ========================================================== */
     .cert-row {
       display: flex;
       flex-wrap: wrap;
@@ -428,19 +625,23 @@
       font-weight: 600;
       color: var(--pink);
       line-height: 1.35;
+      margin: 0;
     }
-    .cert .org {
-      font-size: .82rem;
-      color: var(--muted);
-    }
+    .cert .org { font-size: .82rem; color: var(--muted); margin: 0; }
 
-    /* Hexagon-shaped badge */
     .badge.hex {
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       background: linear-gradient(160deg, #4a5366, #1c2231);
     }
 
-    /* FOOTER (flexbox row: left, center, right)  */
+    /* ==========================================================
+       10. BUTTONS
+       ========================================================== */
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* ==========================================================
+       11. FOOTER (flexbox row: left, center, right)
+       ========================================================== */
     .site-footer {
       margin-top: auto;
       background: var(--bg-2);
@@ -464,7 +665,7 @@
       font-size: .85rem;
       color: var(--text);
     }
-    .footer-left strong { font-weight: 600; color: var(--text); }
+    .footer-left strong { font-weight: 600; }
 
     .to-top {
       display: flex;
@@ -484,7 +685,11 @@
       transition: background-color .3s ease, color .3s ease;
     }
     .to-top:hover .circle { background: var(--pink); color: var(--bg); }
-    .to-top svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .to-top svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    }
 
     .socials {
       display: flex;
@@ -505,16 +710,23 @@
     .socials a:hover { background: var(--pink); color: var(--bg); transform: translateY(-2px); }
     .socials svg { width: 17px; height: 17px; fill: currentColor; }
 
-
+    /* ==========================================================
+       12. RESPONSIVE + ACCESSIBILITY
+       ========================================================== */
     @media (max-width: 720px) {
       .nav { justify-content: center; }
       .nav-right { width: 100%; justify-content: space-between; }
-      .notebook { flex-direction: column; }
-      .notebook::before { display: none; }
-      .page { min-height: 0; }
-      .page.right { padding-left: 1.5rem; }
-      .sticker { font-size: 1.5rem; }
-      .pixel-art { margin: 0 auto; }
+
+      /* Scrapbook: stack the pages and shrink the stickers */
+      .scene { padding: 2.5rem .4rem; }
+      .notebook { padding: 10px; }
+      .spread { flex-direction: column; min-height: 0; }
+      .spine { display: none; }
+      .page-left { padding: 1.8rem 1rem; }
+      .page-right { padding: 1.1rem 1.1rem 1.4rem 2.6rem; }
+      .page-right::before { left: 1.9rem; }
+      .sticker { width: calc(var(--s, 80px) * .55); }
+      .sticker.hide-mobile { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -524,3 +736,4 @@
         scroll-behavior: auto !important;
       }
     }
+  </style>
