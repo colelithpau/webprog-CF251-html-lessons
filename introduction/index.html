@@ -68,13 +68,14 @@
       <section id="about" style="padding-top:2rem;">
         <div class="scene">
 
-          <!-- Decorative stickers. Swap the emoji for your own images if you like. -->
-          <span class="sticker" style="top:-14px; left:-18px; --r:-12deg;">📼</span>
-          <span class="sticker" style="top:38%; left:-26px; --r:8deg;">🍓</span>
-          <span class="sticker" style="bottom:18%; left:-6px; --r:-6deg;">🌀</span>
-          <span class="sticker" style="top:-10px; right:-10px; --r:10deg;">🧸</span>
-          <span class="sticker" style="top:44%; right:-18px; --r:-8deg;">🍄</span>
-          <span class="sticker" style="bottom:-10px; right:18%; --r:14deg;">⭐</span>
+             <!-- Preload critical images with better sizing -->
+              <link rel="preload" as="image" href="/src/assets/aboutme_journal-400w.webp" type="image/webp" fetchpriority="high" media="(max-width: 768px)">
+              <link rel="preload" as="image" href="/src/assets/aboutme_journal-800w.webp" type="image/webp" fetchpriority="high" media="(min-width: 769px)">
+                        <!-- Preload first few stickers for above-the-fold content -->
+                        <link rel="preload" as="image" href="/src/assets/sticker_1.webp" type="image/webp">
+                        <link rel="preload" as="image" href="/src/assets/sticker_2.webp" type="image/webp">
+                        <link rel="preload" as="image" href="/src/assets/sticker_3.webp" type="image/webp">
+                        <link rel="preload" as="image" href="/src/assets/sticker_4.webp" type="image/webp">
 
           <div class="notebook">
             <!-- LEFT PAGE: polaroid photo -->
