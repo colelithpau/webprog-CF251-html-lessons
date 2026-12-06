@@ -225,32 +225,15 @@
     }
 
     .notebook {
-      position: relative;
-      display: flex;
-      background: var(--paper);
-      border-radius: 6px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      border: 10px solid #c58f7d;   /* the brown leather cover */
-      border-radius: 10px;
-      z-index: 1;
+      position: relative; display: flex; background: var(--paper);
+      border-radius: 6px; padding: 14px; box-shadow: var(--shadow); border: 10px solid #571b28;   /* the brown leather cover */border-radius: 10px; z-index: 1;
     }
 
     /* Spiral binding in the middle */
     .notebook::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0; bottom: 0;
-      width: 14px;
-      transform: translateX(-50%);
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 14px,
-        #9d9d9d 14px 17px
-      );
-      border-radius: 6px;
-      opacity: .9;
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 14px; transform: translateX(-50%); background: repeating-linear-gradient(  to bottom,  transparent 0 14px,  #9d9d9d 14px 17px);
+      border-radius: 6px; opacity: .9;
     }
 
     .page {
@@ -287,20 +270,31 @@
       aspect-ratio: 4 / 5;
       object-fit: cover;
     }
+    /* Handwriting colors on the right page */
+      :root {
+      --hand-ink: #5b4150;      /* light mode: plum ink */
+      --hand-title: #b03d62;    /* light mode: berry title */
+    }
+    [data-theme="dark"] {
+      --hand-ink: #4a2a3c;      /* dark mode: deep plum ink, readable on cream paper */
+      --hand-title: #8f2a50;    /* dark mode: deep berry title */
+    }
+      .spread .page-right,
+      .spread .page-right .handwriting,
+      .spread .page-right .handwriting p {
+      color: var(--hand-ink);
+      opacity: 1;
+    }
+      .spread .page-right .handwriting-title {
+      color: var(--hand-title); opacity: 1;
+    }
 
     .handwriting-title {
-      font-size: 2rem;
-      font-weight: 600;
-      color: var(--black-deep);
-      margin: 0 0 .3rem;
-      line-height: 1;
+      font-size: 2rem; font-weight: 600; color: var(--black-deep); margin: 0 0 .3rem; line-height: 1;
     }
 
     .handwriting p {
-      font-size: 1.4rem;
-      line-height: 1.4;
-      margin: 0;
-      max-width: 300px;
+      font-size: 1.4rem; line-height: 1.4; margin: 0; max-width: 300px;
     }
 
     /* Floating stickers around the scene */
@@ -516,6 +510,18 @@
       color: var(--ink);
     }
 
+    .page-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .handwriting-title,
+    .handwriting p {
+     text-align: center;
+     margin-inline: auto;
+    }
+
     .handwriting-title {
       font-family: 'Caveat', cursive;
       font-size: 2rem;
@@ -531,8 +537,7 @@
       margin: 0;
       max-width: 340px;
     }
-
-    /* Stickers */
+  /* Stickers */
     .sticker {
       position: absolute;
       width: var(--s, 80px);
