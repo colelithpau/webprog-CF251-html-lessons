@@ -291,13 +291,13 @@
     .handwriting-title {
       font-size: 2rem;
       font-weight: 600;
-      color: var(--pink-deep);
+      color: var(--black-deep);
       margin: 0 0 .3rem;
       line-height: 1;
     }
 
     .handwriting p {
-      font-size: 1.2rem;
+      font-size: 1.4rem;
       line-height: 1.4;
       margin: 0;
       max-width: 300px;
@@ -924,7 +924,7 @@
       padding: 1.2rem;
     }
 
-    /* ---------- Board ---------- */
+    /*  Board  */
     .tk-board {
       position: relative;
       flex: 0 0 auto;
@@ -961,7 +961,7 @@
     }
     .tk-over p { color: var(--tk-muted); margin-bottom: 1rem; font-size: .92rem; }
 
-    /* ---------- Side panels ---------- */
+    /*  Side panels */
     .tk-side {
       flex: 1 1 200px;
       max-width: 240px;
@@ -1055,7 +1055,7 @@
     }
     .tk-pad .tk-btn { padding: .55rem 0; font-size: 1rem; line-height: 1; }
 
-    /* ---------- The toolbox contents ---------- */
+    /* The toolbox contents */
     .tk-box {
       border-top: 1px solid var(--tk-line);
       padding: 1rem 1.2rem 1.2rem;
