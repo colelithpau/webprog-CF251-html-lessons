@@ -139,6 +139,423 @@
       }
     })();
 
+  // ==========================================================
+    // TOOLBOX: the pieces. Each entry is one tool from your box.
+    // shape: list of [row, col] cells. Color: the tile color.
+    // Edit names, colors, or shapes here.
+    // ==========================================================
+    var TECH = [
+      { name: 'SQL',    color: '#f7e08a', shape: [[0,0],[0,1],[1,0],[1,1]] },
+      { name: 'NoSQL',  color: '#a7dcc4', shape: [[0,0],[0,1],[0,2],[0,3]] },
+      { name: 'HTML',   color: '#f6b8a0', shape: [[0,1],[0,2],[1,0],[1,1]] },
+      { name: 'CSS',    color: '#9fd0e8', shape: [[0,0],[0,1],[1,1],[1,2]] },
+      { name: 'Git',    color: '#f08a8a', shape: [[0,0],[1,0],[2,0],[2,1]] },
+      { name: 'GitHub', color: '#d9c6f0', shape: [[0,1],[1,1],[2,1],[2,0]] },
+      { name: 'Java',   color: '#f2a7bd', shape: [[0,0],[0,1],[0,2],[1,1]] },
+      { name: 'Linux',  color: '#ffe3a3', shape: [[0,0],[0,1]] },
+      { name: 'Redis',  color: '#ffb4a2', shape: [[0,0],[1,0],[1,1]] },
+      { name: 'Python', color: '#bfe6d3', shape: [[0,0],[1,0],[2,0]] }
+    ];
+
+    (function () {
+      // ---------- Setup ----------
+      var COLS = 10, ROWS = 18, CELL = 34;
+      var DPR = window.devicePixelRatio || 1;
+
+      var box      = document.getElementById('tbBox');
+      var canvas   = document.getElementById('tbCanvas');
+      var ctx      = canvas.getContext('2d');
+      var nextCv   = document.getElementById('tbNext');
+      var nctx     = nextCv.getContext('2d');
+      var overlay  = document.getElementById('tbOverlay');
+      var ovTitle  = document.getElementById('tbOvTitle');
+      var ovText   = document.getElementById('tbOvText');
+      var ovBtn    = document.getElementById('tbOvBtn');
+      var scoreEl  = document.getElementById('tbScore');
+      var linesEl  = document.getElementById('tbLines');
+      var levelEl  = document.getElementById('tbLevel');
+      var bestEl   = document.getElementById('tbBest');
+      var bestTop  = document.getElementById('tbBestTop');
+      var kitEl    = document.getElementById('tbKit');
+      var pauseBtn = document.getElementById('tbPause');
+      var resetBtn = document.getElementById('tbReset');
+
+      canvas.width = 340 * DPR;
+      canvas.height = 612 * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      nextCv.width = 88 * DPR;
+      nextCv.height = 88 * DPR;
+      nctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      // ---------- State ----------
+      var board, cur, nextT;
+      var score = 0, lines = 0, level = 1, best = 0;
+      var state = 'ready';          // ready | playing | paused | over
+      var acc = 0, last = 0;
+      var clearRows = null, clearUntil = 0;
+
+      try { best = +localStorage.getItem('tbBest') || 0; } catch (e) {}
+
+      // ---------- Helpers ----------
+      function emptyBoard() {
+        var b = [];
+        for (var r = 0; r < ROWS; r++) b.push(new Array(COLS).fill(null));
+        return b;
+      }
+
+      function randTech() {
+        return TECH[Math.floor(Math.random() * TECH.length)];
+      }
+
+      // Shift a shape so its top-left cell sits at (0, 0)
+      function normalize(shape) {
+        var mr = Infinity, mc = Infinity;
+        shape.forEach(function (d) { mr = Math.min(mr, d[0]); mc = Math.min(mc, d[1]); });
+        return shape.map(function (d) { return [d[0] - mr, d[1] - mc]; });
+      }
+
+      // Rotate 90 degrees
+      function rotate(shape) {
+        return normalize(shape.map(function (d) { return [d[1], -d[0]]; }));
+      }
+
+      function width(shape)  { return Math.max.apply(null, shape.map(function (d) { return d[1]; })) + 1; }
+      function height(shape) { return Math.max.apply(null, shape.map(function (d) { return d[0]; })) + 1; }
+
+      // True when the shape fits at (r, c) without hitting walls or landed blocks
+      function fits(shape, r, c) {
+        return shape.every(function (d) {
+          var rr = r + d[0], cc = c + d[1];
+          return rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && !board[rr][cc];
+        });
+      }
+
+      // ---------- Piece actions ----------
+      function spawn() {
+        cur = {
+          tech: nextT,
+          shape: nextT.shape.map(function (d) { return d.slice(); }),
+          r: 0,
+          c: 0
+        };
+        cur.c = Math.floor((COLS - width(cur.shape)) / 2);
+        nextT = randTech();
+        if (!fits(cur.shape, cur.r, cur.c)) {
+          gameOver();
+          return;
+        }
+        drawNext();
+      }
+
+      function move(dc) {
+        if (cur && fits(cur.shape, cur.r, cur.c + dc)) cur.c += dc;
+      }
+
+      // Try the rotation, then nudge left or right if it hits a wall
+      function rotateCur() {
+        if (!cur) return;
+        var s = rotate(cur.shape);
+        var kicks = [0, -1, 1, -2, 2];
+        for (var i = 0; i < kicks.length; i++) {
+          if (fits(s, cur.r, cur.c + kicks[i])) {
+            cur.shape = s;
+            cur.c += kicks[i];
+            return;
+          }
+        }
+      }
+
+      // Move down one row. Locks the piece if it can't move.
+      function stepDown() {
+        if (!cur) return false;
+        if (fits(cur.shape, cur.r + 1, cur.c)) { cur.r++; return true; }
+        lock();
+        return false;
+      }
+
+      function softDrop() {
+        if (stepDown()) { score += 1; updateHud(); }
+      }
+
+      function hardDrop() {
+        if (!cur) return;
+        var n = 0;
+        while (fits(cur.shape, cur.r + 1, cur.c)) { cur.r++; n++; }
+        score += n * 2;
+        updateHud();
+        lock();
+      }
+
+      function ghostRow() {
+        var r = cur.r;
+        while (fits(cur.shape, r + 1, cur.c)) r++;
+        return r;
+      }
+
+      // Write the piece into the board, then check for full rows
+      function lock() {
+        cur.shape.forEach(function (d) {
+          board[cur.r + d[0]][cur.c + d[1]] = { name: cur.tech.name, color: cur.tech.color };
+        });
+        cur = null;
+
+        var full = [];
+        for (var r = 0; r < ROWS; r++) {
+          if (board[r].every(Boolean)) full.push(r);
+        }
+
+        if (full.length) {
+          // Short flash before the rows are removed
+          clearRows = full;
+          clearUntil = performance.now() + 260;
+        } else {
+          spawn();
+        }
+      }
+
+      // Remove the flashing rows, add score, and bring in the next piece
+      function finishClear() {
+        var n = clearRows.length;
+        board = board.filter(function (row, i) { return clearRows.indexOf(i) < 0; });
+        while (board.length < ROWS) board.unshift(new Array(COLS).fill(null));
+        clearRows = null;
+
+        lines += n;
+        level = Math.floor(lines / 8) + 1;
+        score += [0, 100, 300, 500, 800][n] * level;
+        updateHud();
+        spawn();
+      }
+
+      // ---------- Game flow ----------
+      function start() {
+        board = emptyBoard();
+        score = 0; lines = 0; level = 1;
+        clearRows = null; acc = 0;
+        nextT = randTech();
+        state = 'playing';
+        hideOverlay();
+        spawn();
+        updateHud();
+        box.focus({ preventScroll: true });
+      }
+
+      function togglePause() {
+        if (state === 'playing') {
+          state = 'paused';
+          showOverlay('Paused', 'Press P or Resume to keep stacking.', 'Resume ▶');
+        } else if (state === 'paused') {
+          state = 'playing';
+          hideOverlay();
+          last = performance.now();
+          acc = 0;
+        }
+        pauseBtn.textContent = state === 'paused' ? 'Resume' : 'Pause';
+      }
+
+      function gameOver() {
+        state = 'over';
+        cur = null;
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem('tbBest', best); } catch (e) {}
+        }
+        updateHud();
+        showOverlay('Out of space', 'Final score: ' + score, 'Play again ↻');
+      }
+
+      function showOverlay(title, text, btnLabel) {
+        ovTitle.textContent = title;
+        ovText.textContent = text;
+        ovBtn.textContent = btnLabel;
+        overlay.classList.add('show');
+      }
+      function hideOverlay() { overlay.classList.remove('show'); }
+
+      function updateHud() {
+        scoreEl.textContent = score;
+        linesEl.textContent = lines;
+        levelEl.textContent = level;
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem('tbBest', best); } catch (e) {}
+        }
+        bestEl.textContent = best;
+        bestTop.textContent = 'best ' + best;
+      }
+
+      // Central action handler: keyboard, touch pad, and buttons all use this
+      function act(a) {
+        if (a === 'start') {
+          if (state === 'paused') togglePause();
+          else start();
+          return;
+        }
+        if (a === 'pause') { if (state === 'playing' || state === 'paused') togglePause(); return; }
+        if (state !== 'playing' || clearRows) return;
+        if (a === 'left')   move(-1);
+        if (a === 'right')  move(1);
+        if (a === 'down')   softDrop();
+        if (a === 'rotate') rotateCur();
+        if (a === 'drop')   hardDrop();
+      }
+
+      // ---------- Drawing ----------
+      function drawBlock(g, x, y, size, color, label, alpha) {
+        g.save();
+        if (alpha != null) g.globalAlpha = alpha;
+        var pad = 1, s = size - pad * 2;
+
+        g.fillStyle = color;
+        g.beginPath();
+        g.roundRect(x + pad, y + pad, s, s, 6);
+        g.fill();
+
+        // Light stripe along the top for a tile look
+        g.fillStyle = 'rgba(255, 255, 255, .35)';
+        g.beginPath();
+        g.roundRect(x + pad + 2, y + pad + 2, s - 4, s * 0.22, 4);
+        g.fill();
+
+        g.fillStyle = '#2b1a24';
+        g.font = '600 ' + (size * 0.26).toFixed(1) + 'px Inter, sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(label, x + size / 2, y + size / 2 + 1);
+        g.restore();
+      }
+
+      function draw() {
+        var W = COLS * CELL, H = ROWS * CELL;
+        ctx.clearRect(0, 0, W, H);
+
+        // Faint grid
+        ctx.strokeStyle = 'rgba(155, 163, 187, .12)';
+        ctx.lineWidth = 1;
+        for (var c = 1; c < COLS; c++) {
+          ctx.beginPath(); ctx.moveTo(c * CELL + .5, 0); ctx.lineTo(c * CELL + .5, H); ctx.stroke();
+        }
+        for (var r = 1; r < ROWS; r++) {
+          ctx.beginPath(); ctx.moveTo(0, r * CELL + .5); ctx.lineTo(W, r * CELL + .5); ctx.stroke();
+        }
+
+        // Landed blocks
+        for (var rr = 0; rr < ROWS; rr++) {
+          for (var cc = 0; cc < COLS; cc++) {
+            var cell = board[rr][cc];
+            if (cell) drawBlock(ctx, cc * CELL, rr * CELL, CELL, cell.color, cell.name);
+          }
+        }
+
+        // Ghost outline showing where the piece will land
+        if (cur && state === 'playing') {
+          var gr = ghostRow();
+          if (gr !== cur.r) {
+            ctx.save();
+            ctx.globalAlpha = .55;
+            ctx.strokeStyle = cur.tech.color;
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 3]);
+            cur.shape.forEach(function (d) {
+              var x = (cur.c + d[1]) * CELL, y = (gr + d[0]) * CELL;
+              ctx.strokeRect(x + 3, y + 3, CELL - 6, CELL - 6);
+            });
+            ctx.restore();
+          }
+          // Falling piece
+          cur.shape.forEach(function (d) {
+            drawBlock(ctx, (cur.c + d[1]) * CELL, (cur.r + d[0]) * CELL, CELL, cur.tech.color, cur.tech.name);
+          });
+        }
+
+        // Flash rows that are about to clear
+        if (clearRows) {
+          var t = Math.max(0, (clearUntil - performance.now()) / 260);
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.7 * t).toFixed(2) + ')';
+          clearRows.forEach(function (row) { ctx.fillRect(0, row * CELL, W, CELL); });
+        }
+      }
+
+      function drawNext() {
+        var S = 22;
+        nctx.clearRect(0, 0, 88, 88);
+        if (!nextT) return;
+        var w = width(nextT.shape), h = height(nextT.shape);
+        var ox = (88 - w * S) / 2, oy = (88 - h * S) / 2;
+        nextT.shape.forEach(function (d) {
+          drawBlock(nctx, ox + d[1] * S, oy + d[0] * S, S, nextT.color, nextT.name);
+        });
+      }
+
+      // ---------- Main loop ----------
+      function frame(ts) {
+        if (state === 'playing') {
+          if (clearRows) {
+            if (ts >= clearUntil) finishClear();
+          } else {
+            // Speeds up every level, with a floor so it never gets too fast
+            var interval = Math.max(90, 800 - (level - 1) * 70);
+            acc += ts - last;
+            if (acc >= interval) {
+              acc = 0;
+              stepDown();
+            }
+          }
+        }
+        last = ts;
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      // ---------- Toolkit legend (the box contents) ----------
+      TECH.forEach(function (t) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="swatch" style="background:' + t.color + '"></span>' + t.name;
+        kitEl.appendChild(li);
+      });
+
+      // ---------- Input ----------
+      var KEYMAP = {
+        'ArrowLeft': 'left', 'ArrowRight': 'right', 'ArrowDown': 'down',
+        'ArrowUp': 'rotate', 'x': 'rotate', 'X': 'rotate', 'z': 'rotate', 'Z': 'rotate',
+        ' ': 'drop', 'p': 'pause', 'P': 'pause'
+      };
+
+      box.addEventListener('keydown', function (e) {
+        var a = KEYMAP[e.key];
+        if (!a) return;
+        e.preventDefault();
+        if (state !== 'playing' && state !== 'paused') {
+          // Space or Enter starts a new game from the start or game-over screen
+          if (e.key === ' ' || e.key === 'Enter') start();
+          return;
+        }
+        act(a);
+      });
+
+      // Pad buttons and the side buttons
+      document.querySelectorAll('[data-act]').forEach(function (b) {
+        b.addEventListener('click', function () { act(b.dataset.act); });
+      });
+
+      pauseBtn.addEventListener('click', function () { act('pause'); });
+      resetBtn.addEventListener('click', start);
+      ovBtn.addEventListener('click', function () {
+        if (state === 'paused') togglePause();
+        else start();
+      });
+
+      // ---------- Init ----------
+      board = emptyBoard();
+      nextT = randTech();
+      cur = null;
+      updateHud();
+      drawNext();
+      last = performance.now();
+      requestAnimationFrame(frame);
+    })();
+
 
     (function () {
       var SIZE = 8;
