@@ -662,174 +662,217 @@
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes pop  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 
+ 
     /* ==========================================================
-       7. TECH STACK: BLOCK BLAST
+       2. PAGE + TOOLBOX BOX
        ========================================================== */
-    .game-area {
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 1rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .toolbox {
+      width: min(740px, 100%);
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      outline: none;
+    }
+    .toolbox:focus-visible { border-color: var(--pink); }
+
+    .tb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .6rem 1rem;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--line);
+      font-family: 'Pixelify Sans', monospace;
+      font-size: .95rem;
+      color: var(--pink);
+    }
+    .tb-head span:last-child { color: var(--muted); font-size: .8rem; font-family: 'Inter', sans-serif; }
+
+    .tb-body {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 1.6rem;
+      gap: 1.25rem;
+      padding: 1.2rem;
     }
 
-    .board-wrap { position: relative; }
+    /* ==========================================================
+       3. BOARD
+       ========================================================== */
+    .board-wrap { position: relative; flex: 0 0 auto; }
 
-    .board {
-      --cell: 40px;
-      display: grid;
-      grid-template-columns: repeat(8, var(--cell));
-      gap: 4px;
-      padding: 8px;
-      background: var(--card);
+    #tbCanvas {
+      display: block;
+      width: 340px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 340 / 612;
+      border-radius: 12px;
+      background: var(--bg-2);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      touch-action: none;
     }
 
-    .cell {
-      width: var(--cell);
-      height: var(--cell);
-      border-radius: 6px;
-      background: color-mix(in oklab, var(--line) 55%, transparent);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .cell.ok  { background: color-mix(in oklab, var(--leaf) 60%, transparent); }
-    .cell.bad { background: color-mix(in oklab, #e0556f 50%, transparent); }
-
-    /* A placed tech tile. --c is set per tech in the script. */
-    .tile {
-      background: var(--c);
-      color: #2b1a24;
-      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15), inset 0 2px 0 rgba(255, 255, 255, .35);
-    }
-    .tile .ic { width: 16px; height: 16px; }
-    .lbl {
-      font-size: .5rem;
-      font-weight: 700;
-      line-height: 1;
-      white-space: nowrap;
-      margin-top: 2px;
-      pointer-events: none;
-    }
-
-    .cell.clear { animation: pop-out .35s ease forwards; }
-    @keyframes pop-out { to { transform: scale(.2); opacity: 0; } }
-
-    /* Icons: stroke-based, colored by currentColor */
-    .ic {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .bb-over {
+    .tb-overlay {
       position: absolute;
       inset: 0;
       display: none;
       place-items: center;
       text-align: center;
-      padding: 1rem;
-      border-radius: 14px;
-      background: rgba(18, 10, 22, .78);
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
       backdrop-filter: blur(3px);
-      color: #fff;
     }
-    .bb-over.show { display: grid; }
-    .bb-over h3 { color: var(--pink); font-size: 1.8rem; margin: 0; }
-    .bb-over p { margin: .2rem 0 1rem; color: #e9dfe6; }
+    .tb-overlay.show { display: grid; }
+    .tb-overlay h3 {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 1.6rem;
+      color: var(--pink);
+      margin: 0 0 .4rem;
+    }
+    .tb-overlay p { color: var(--muted); margin: 0 0 1rem; font-size: .92rem; }
 
-    .side {
+    /* ==========================================================
+       4. SIDE PANELS
+       ========================================================== */
+    .tb-side {
+      flex: 1 1 200px;
+      max-width: 240px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: .9rem;
-      width: 200px;
+      gap: .8rem;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .75rem .9rem;
+      background: var(--bg-2);
+    }
+    .panel h4 {
+      margin: 0 0 .5rem;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--pink);
     }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: .5rem;
-      width: 100%;
     }
     .stat {
-      padding: .45rem .6rem;
+      padding: .4rem .55rem;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--card);
-      font-size: .7rem;
-      color: var(--muted);
-      text-transform: uppercase;
+    }
+    .stat span {
+      display: block;
+      font-size: .64rem;
       letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
     .stat b {
-      display: block;
       font-family: 'Pixelify Sans', monospace;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: var(--pink);
-      letter-spacing: 0;
-      text-transform: none;
     }
 
-    .tray {
-      display: flex;
-      flex-direction: column;
-      gap: .7rem;
-      width: 100%;
+    #tbNext {
+      display: block;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto;
     }
 
-    .piece {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .5rem;
-      padding: .75rem;
+    .toolkit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .35rem .6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: .78rem;
+    }
+    .toolkit li { display: flex; align-items: center; gap: .4rem; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+
+    .keys {
+      margin: 0;
+      font-size: .76rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    kbd {
+      font-family: inherit;
+      font-size: .72rem;
+      padding: 0 .3rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
       background: var(--card);
-      border: 1px dashed var(--line);
-      border-radius: 12px;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      transition: transform .2s ease, border-color .2s ease, opacity .2s ease;
-    }
-    .piece:hover { border-color: var(--pink); transform: translateY(-2px); }
-    .piece.lifted { opacity: .25; }
-    .piece.empty { min-height: 84px; opacity: .35; border-style: solid; }
-
-    .mini { display: grid; gap: 3px; }
-    .mc { width: 14px; height: 14px; border-radius: 3px; }
-    .mc.on { background: var(--c); box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
-
-    .piece-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      font-size: .8rem;
-      font-weight: 600;
       color: var(--text);
     }
-    .piece-chip .ic { width: 14px; height: 14px; }
 
-    .ghost {
-      position: fixed;
-      z-index: 300;
-      pointer-events: none;
-      display: grid;
-      gap: 4px;
-      opacity: .92;
-      filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .35));
+    /* ==========================================================
+       5. BUTTONS
+       ========================================================== */
+    .btn {
+      flex: 1 1 auto;
+      padding: .5rem .8rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink);
+      background: transparent;
+      color: var(--pink);
+      font: 600 .82rem 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease, transform .25s ease;
+    }
+    .btn:hover { background: var(--pink); color: var(--bg); transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+    .btns { display: flex; gap: .5rem; }
+
+    /* On-screen controls for phones and touch screens */
+    .pad {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .4rem;
+    }
+    .pad .btn { padding: .55rem 0; font-size: 1rem; line-height: 1; }
+
+    /* ==========================================================
+       6. RESPONSIVE
+       ========================================================== */
+    @media (max-width: 640px) {
+      .tb-side { max-width: 340px; flex-basis: 100%; }
+      .pad { display: grid; }
+      .keys .desktop-only { display: none; }
     }
 
-    .btn-reset { width: 100%; justify-content: center; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
 
     /* ==========================================================
        8. MUSIC BOX (floating album covers)
