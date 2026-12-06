@@ -27,9 +27,7 @@
       --shadow:    0 20px 40px -22px rgba(170, 70, 100, .35);
     }
 
-    /* ==========================================================
-       2. BASE
-       ========================================================== */
+    /*  BASE  */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
@@ -71,9 +69,7 @@
       margin-bottom: 2rem;
     }
 
-    /* ==========================================================
-       3. HEADER / NAVIGATION (flexbox)
-       ========================================================== */
+    /* HEADER / NAVIGATION (flexbox) */
     .site-header {
       position: sticky;
       top: 0;
@@ -152,9 +148,7 @@
     [data-theme="light"] .theme-btn .icon-moon { display: none; }
     [data-theme="light"] .theme-btn .icon-sun  { display: block; }
 
-    /* ==========================================================
-       4. HERO (flexbox row: text left, pixel art right)
-       ========================================================== */
+    /*  HERO (flexbox row: text left, pixel art right) */
     .hero {
       display: flex;
       flex-wrap: wrap;
@@ -224,9 +218,7 @@
       50%      { transform: translateY(-6px); }
     }
 
-    /* ==========================================================
-       5. ABOUT: OPEN NOTEBOOK SCENE
-       ========================================================== */
+    /*  ABOUT: OPEN NOTEBOOK SCENE */
     .scene {
       position: relative;
       margin-top: 1.5rem;
@@ -327,9 +319,7 @@
       50%      { transform: translateY(-8px) rotate(var(--r, 0deg)); }
     }
 
-    /* ==========================================================
-       5. SCRAPBOOK SCENE
-       ========================================================== */
+    /*  SCRAPBOOK SCENE  */
     .scene {
       position: relative;
       padding: 3.5rem 2.5rem;
@@ -567,9 +557,7 @@
       50%      { transform: translateY(-5px); }
     }
 
-    /* ==========================================================
-       6. PHOTO LIGHTBOX
-       ========================================================== */
+    /*  PHOTO LIGHTBOX */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -663,9 +651,7 @@
     @keyframes pop  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 
  
-    /* ==========================================================
-       2. PAGE + TOOLBOX BOX
-       ========================================================== */
+    /* PAGE + TOOLBOX BOX */
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
@@ -713,9 +699,7 @@
       padding: 1.2rem;
     }
 
-    /* ==========================================================
-       3. BOARD
-       ========================================================== */
+    /*  BOARD */
     .board-wrap { position: relative; flex: 0 0 auto; }
 
     #tbCanvas {
@@ -749,9 +733,7 @@
     }
     .tb-overlay p { color: var(--muted); margin: 0 0 1rem; font-size: .92rem; }
 
-    /* ==========================================================
-       4. SIDE PANELS
-       ========================================================== */
+    /* SIDE PANELS */
     .tb-side {
       flex: 1 1 200px;
       max-width: 240px;
@@ -834,9 +816,7 @@
       color: var(--text);
     }
 
-    /* ==========================================================
-       5. BUTTONS
-       ========================================================== */
+    /* BUTTONS  */
     .btn {
       flex: 1 1 auto;
       padding: .5rem .8rem;
@@ -861,9 +841,7 @@
     }
     .pad .btn { padding: .55rem 0; font-size: 1rem; line-height: 1; }
 
-    /* ==========================================================
-       6. RESPONSIVE
-       ========================================================== */
+    /*  RESPONSIVE */
     @media (max-width: 640px) {
       .tb-side { max-width: 340px; flex-basis: 100%; }
       .pad { display: grid; }
@@ -1053,7 +1031,7 @@
       color: var(--tk-text);
     }
 
-    /* ---------- Buttons ---------- */
+    /*  Buttons  */
     .tk-btn {
       flex: 1 1 auto;
       padding: .5rem .8rem;
@@ -1117,7 +1095,7 @@
       color: var(--tk-muted);
     }
 
-    /* ---------- Standalone page background (not needed when pasted) ---------- */
+    /*  Standalone page background (not needed when pasted)  */
     .tk-page {
       min-height: 100vh;
       display: grid;
@@ -1127,7 +1105,7 @@
     }
     [data-theme="light"] .tk-page { background: #fff7f5; }
 
-    /* ---------- Responsive ---------- */
+    /*  Responsive  */
     @media (max-width: 640px) {
       .tk-side { max-width: 100%; flex-basis: 100%; }
       .tk-pad { display: grid; }
@@ -1138,9 +1116,7 @@
       .tk *, .tk *::before, .tk *::after { transition-duration: .01ms !important; }
     }
 
-    /* ==========================================================
-       8. MUSIC BOX (floating album covers)
-       ========================================================== */
+    /*  MUSIC BOX (floating album covers) */
     .music-box {
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -1266,9 +1242,7 @@
     }
     .mb-names strong { color: var(--text); font-weight: 600; }
 
-    /* ==========================================================
-       9. PROJECTS
-       ========================================================== */
+    /* PROJECTS */
     .project-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
     .card {
@@ -1310,9 +1284,7 @@
       color: var(--muted);
     }
 
-    /* ==========================================================
-       10. EXPERIENCE
-       ========================================================== */
+    /*  EXPERIENCE */
     .timeline {
       display: flex;
       flex-direction: column;
@@ -1337,9 +1309,7 @@
     .timeline .meta { font-size: .82rem; color: var(--pink); margin-bottom: .2rem; }
     .timeline p { color: var(--muted); font-size: .92rem; margin: 0; }
 
-    /* ==========================================================
-       11. CERTIFICATIONS
-       ========================================================== */
+    /*  CERTIFICATIONS */
     .cert-row {
       display: flex;
       flex-wrap: wrap;
@@ -1372,9 +1342,7 @@
       background: linear-gradient(160deg, #4a5366, #1c2231);
     }
 
-    /* ==========================================================
-       12. CONTACT
-       ========================================================== */
+    /*  CONTACT  */
     .contact-card {
       flex: none;
       max-width: 520px;
@@ -1384,9 +1352,7 @@
       align-items: center;
     }
 
-    /* ==========================================================
-       13. FOOTER
-       ========================================================== */
+    /*  FOOTER */
     .site-footer {
       margin-top: auto;
       background: var(--bg-2);
@@ -1446,9 +1412,7 @@
     .socials a:hover { background: var(--pink); color: var(--bg); transform: translateY(-2px); }
     .socials svg { width: 17px; height: 17px; fill: currentColor; }
 
-    /* ==========================================================
-       14. RESPONSIVE + ACCESSIBILITY
-       ========================================================== */
+    /*  RESPONSIVE + ACCESSIBILITY */
     @media (max-width: 720px) {
       .nav { justify-content: center; }
       .nav-right { width: 100%; justify-content: space-between; }
