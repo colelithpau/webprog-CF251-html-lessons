@@ -43,6 +43,7 @@
     </div>
   </header>
 
+
   <main id="top">
     <div class="container">
 
@@ -212,6 +213,73 @@
 
     </defs>
   </svg>
+      <main class="toolbox" id="tbBox" tabindex="0" aria-label="Toolbox stacking game. Use arrow keys to move the pieces.">
+    <div class="tb-head">
+      <span>toolbox.exe</span>
+      <span id="tbBestTop">best 0</span>
+    </div>
+
+    <div class="tb-body">
+
+      <!-- Board -->
+      <div class="board-wrap">
+        <canvas id="tbCanvas" aria-hidden="true"></canvas>
+        <div class="tb-overlay show" id="tbOverlay">
+          <div>
+            <h3 id="tbOvTitle">Toolbox Stack</h3>
+            <p id="tbOvText">Stack my tools and clear full rows.</p>
+            <button type="button" class="btn" id="tbOvBtn">Start ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side panels -->
+      <aside class="tb-side">
+
+        <div class="panel stats">
+          <div class="stat"><span>Score</span><b id="tbScore">0</b></div>
+          <div class="stat"><span>Lines</span><b id="tbLines">0</b></div>
+          <div class="stat"><span>Level</span><b id="tbLevel">1</b></div>
+          <div class="stat"><span>Best</span><b id="tbBest">0</b></div>
+        </div>
+
+        <div class="panel">
+          <h4>next</h4>
+          <canvas id="tbNext" width="88" height="88" aria-label="Next piece"></canvas>
+        </div>
+
+        <div class="panel">
+          <h4>in the box</h4>
+          <ul class="toolkit" id="tbKit"></ul>
+        </div>
+
+        <div class="panel">
+          <p class="keys">
+            <kbd>←</kbd> <kbd>→</kbd> move<br />
+            <kbd>↓</kbd> soft drop<br />
+            <kbd>↑</kbd> or <kbd>X</kbd> rotate<br />
+            <kbd>Space</kbd> hard drop<br />
+            <kbd>P</kbd> pause
+          </p>
+        </div>
+
+        <!-- Touch controls: shown on small screens -->
+        <div class="pad" aria-label="Touch controls">
+          <button type="button" class="btn" data-act="left" aria-label="Move left">◀</button>
+          <button type="button" class="btn" data-act="down" aria-label="Move down">▼</button>
+          <button type="button" class="btn" data-act="right" aria-label="Move right">▶</button>
+          <button type="button" class="btn" data-act="rotate" aria-label="Rotate">⟳</button>
+          <button type="button" class="btn" data-act="drop" aria-label="Hard drop">⤓</button>
+        </div>
+
+        <div class="btns">
+          <button type="button" class="btn" id="tbPause">Pause</button>
+          <button type="button" class="btn" id="tbReset">Reset ↻</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
 
            <!-- ABOUT: SCRAPBOOK NOTEBOOK -->
       <section id="about" style="padding-top:1rem;">
