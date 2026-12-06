@@ -352,11 +352,90 @@
         </div>
       </section>
 
-      <!-- EXPERIENCE -->
+         <!-- ========================= TECH STACK: BLOCK BLAST ========================= -->
+      <section id="stack">
+        <h2 class="section-title">Tech Stack Block Blast</h2>
+        <p class="intro">Drag a piece onto the grid. Fill a full row or column to clear it. The pieces are my tools, grouped as they come up in my work.</p>
+
+        <div class="game-area">
+          <div class="board-wrap">
+            <div class="board" id="bbBoard" aria-label="Block Blast board"></div>
+            <div class="bb-over" id="bbOver" role="dialog" aria-label="Game over">
+              <div>
+                <h3>Out of space</h3>
+                <p>Final score: <span id="bbOverScore">0</span></p>
+                <button type="button" class="pill" data-bb-reset>Play again ↻</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="stats">
+              <div class="stat">Score<b id="bbScore">0</b></div>
+              <div class="stat">Best<b id="bbBest">0</b></div>
+              <div class="stat">Lines<b id="bbLines">0</b></div>
+              <div class="stat">Pieces<b id="bbPieces">3</b></div>
+            </div>
+
+            <div class="tray" id="bbTray" aria-label="Pieces to place"></div>
+
+            <button type="button" class="pill btn-reset" data-bb-reset>Reset ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= MUSIC BOX ========================= -->
+      <section id="music">
+        <h2 class="section-title">Music Box</h2>
+        <p class="intro">Covers drift around the box. Hover to pause and see the track. Click to play a preview or open it.</p>
+
+        <div class="music-box">
+          <div class="mb-stage" id="mbStage">
+            <div class="mb-hud">
+              <p class="mb-hud-title">music.exe</p>
+              <p>hover: pause · click: play / open</p>
+              <label>speed
+                <input type="range" id="mbSpeed" min=".2" max="2" step=".1" value="1" aria-label="Cover movement speed" />
+              </label>
+            </div>
+
+            <div class="mb-now" aria-live="polite">
+              <p class="mb-now-label" id="mbNowLabel">now hovering</p>
+              <p class="mb-now-title" id="mbNowTitle">hover a cover</p>
+              <p class="mb-now-sub" id="mbNowSub">click to play a preview or open</p>
+              <div class="mb-now-actions">
+                <button type="button" class="pill" id="mbPlay" hidden>▶ preview</button>
+                <a class="pill" id="mbOpen" target="_blank" rel="noopener" hidden>open ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-legend">
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#f2a7bd;">OPM / Indie</span>
+              <span class="mb-names"><strong>Nicole</strong> · <strong>SB19</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#b9a2d8;">R&amp;B / Soul</span>
+              <span class="mb-names"><strong>Frank Ocean</strong> · <strong>Brent Faiyaz</strong> · <strong>Daniel Caesar</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#a7dcc4;">Pop / Indie Pop / Alt</span>
+              <span class="mb-names"><strong>Clairo</strong> · <strong>LANY</strong> · <strong>Olivia Rodrigo</strong> · <strong>Joji</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#f7d56b;">Hip-Hop</span>
+              <span class="mb-names"><strong>Kanye West</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= EXPERIENCE ========================= -->
       <section id="experience">
         <h2 class="section-title">Experience</h2>
 
-        <!-- CUSTOMIZE:  work history, newest first -->
+        <!-- CUSTOMIZE: your work history, newest first -->
         <ul class="timeline">
           <li>
             <p class="meta">2025 – Present</p>
@@ -371,11 +450,10 @@
         </ul>
       </section>
 
-      <!--  SKILLS / CERTIFICATIONS  -->
+      <!-- ========================= CERTIFICATIONS ========================= -->
       <section id="skills">
         <h2 class="section-title">Certifications &amp; Credentials</h2>
 
-        <!-- Row 1: hexagon and shield badges -->
         <div class="cert-row">
           <!-- CUSTOMIZE: replace each badge <img> with your certificate badge -->
           <div class="cert">
@@ -395,7 +473,6 @@
           </div>
         </div>
 
-        <!-- Row 2: training certificates -->
         <div class="cert-row">
           <div class="cert">
             <div class="badge">
@@ -423,25 +500,40 @@
         </div>
       </section>
 
-      <!-- CONTACT  -->
+      <!-- ========================= CONTACT ========================= -->
       <section id="contact" style="padding-top:0;">
-        <div class="card" style="flex:none; max-width:520px; margin:0 auto; padding:1.8rem; text-align:center; align-items:center;">
+        <div class="card contact-card">
           <h2 class="section-title" style="margin-bottom:.6rem;">Let's Connect</h2>
           <!-- CUSTOMIZE: your email -->
-          <a href="mailto:julianelithnicole@gmail.com" class="pill">julianelithnicole@gmail.com</a>
+          <a href="mailto:hello@yourdomain.com" class="pill">hello@yourdomain.com</a>
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- FOOTER  -->
+  <!-- ========================= LIGHTBOX ========================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lbCounter"></span>
+    <button type="button" class="lb-close" data-close aria-label="Close photo viewer">×</button>
+
+    <div class="lb-dialog">
+      <button type="button" class="lb-nav" id="lbPrev" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure" id="lbFigure">
+        <img id="lbImg" src="" alt="" />
+        <figcaption class="lb-caption" id="lbCaption"></figcaption>
+      </figure>
+      <button type="button" class="lb-nav" id="lbNext" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- ========================= FOOTER ========================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <strong>Made with Care hehe </strong>
-        <!-- name and year -->
-        <span>© <span id="year"></span> Lith All rights reserved.</span>
+        <strong>Made with ᓚᘏᗢ</strong>
+        <!-- CUSTOMIZE: your name -->
+        <span>© <span id="year"></span> Lilly. All rights reserved.</span>
       </div>
 
       <a href="#top" class="to-top" aria-label="Back to top">
@@ -450,7 +542,8 @@
         </span>
         back to top
       </a>
-      <!-- profile links -->
+
+      <!-- CUSTOMIZE: your profile links -->
       <ul class="socials">
         <li>
           <a href="https://github.com/yourhandle" target="_blank" rel="noopener" aria-label="GitHub">
@@ -460,6 +553,12 @@
         <li>
           <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.1 2.1 2.1 0 010 4.1zM7.1 20.5H3.6V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- CUSTOMIZE: link to your resume -->
+          <a href="resume.pdf" aria-label="Resume">
+            <svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2zm8 0v6h6M9 13h6M9 17h6"/></svg>
           </a>
         </li>
       </ul>
@@ -473,5 +572,7 @@
          <script src="js/tailwind.config.js"></script>
       <script src="js/postcss.config.js"></script>
   <script src="js/eslint.config.js"></script>
+
+          
 </body>
 </html>
