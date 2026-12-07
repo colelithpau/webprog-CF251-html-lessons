@@ -1170,173 +1170,181 @@
     }
     .cover:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
 
-// ==========================================================
-// ALBUM DATA
-// - Named songs are filled in. For the rest, use the "slots" helper,
-//   which creates numbered placeholders. Replace them with real
-//   titles, or write the array out in full, e.g.
-//   tracks: ['Track One', 'Track Two', ...]
-// - cover: replace the placeholder URL with the album art (for example "images/icon.jpg")
-// ==========================================================
-var ARTISTS = {
-  sb19:   'SB19',
-  brent:  'Brent Faiyaz',
-  caesar: 'Daniel Caesar',
-  clairo: 'Clairo'
-};
-
-// Creates numbered placeholder track names: "Track 1", "Track 2", ...
-function slots(n, named) {
-  named = named || [];
-  var list = [];
-  for (var i = 0; i < n; i++) {
-    list.push(named[i] || ('Track ' + (i + 1)));
-  }
-  return list;
+/* ==========================================================
+   albums.css: colors match the navy and strawberry theme
+   ========================================================== */
+:root {
+  --bg:      #0b0f1c;
+  --card:    #121a2e;
+  --line:    #222b45;
+  --pink:    #f2a7bd;
+  --pink-deep: #e47f9d;
+  --text:    #ece7ee;
+  --muted:   #9ba3bb;
+  --shadow:  0 20px 40px -20px rgba(0, 0, 0, .7);
 }
 
-var ALBUMS = [
-  // ---------- SB19 ----------
-  { artist: 'sb19', title: 'Get In The Zone', year: '2020 · Debut studio album',
-    cover: 'https://placehold.co/400x400/f2a7bd/2b1a24?text=Get+In+The+Zone',
-    tracks: slots(9) },
-  { artist: 'sb19', title: 'Pagsibol', year: '2021 · EP · written by Pablo',
-    cover: 'https://placehold.co/400x400/ffb4a2/2b1a24?text=Pagsibol',
-    tracks: slots(4, ['What?', 'Mapa', 'Bazinga']) },
-  { artist: 'sb19', title: 'Pagtatag!', year: '2023 · EP',
-    cover: 'https://placehold.co/400x400/bfe6d3/2b1a24?text=Pagtatag',
-    tracks: slots(4, ['GENTO']) },
-  { artist: 'sb19', title: 'Simula at Wakas', year: 'April 2025 · EP',
-    cover: 'https://placehold.co/400x400/d9c6f0/2b1a24?text=Simula+at+Wakas',
-    tracks: slots(5) },
-  { artist: 'sb19', title: 'Wakas at Simula', year: 'March 2026 · Full-length album',
-    cover: 'https://placehold.co/400x400/9fd0e8/2b1a24?text=Wakas+at+Simula',
-    tracks: slots(24) },
+* { box-sizing: border-box; }
 
-  // ---------- Brent Faiyaz ----------
-  { artist: 'brent', title: 'Icon', year: 'Album',
-    cover: 'https://placehold.co/400x400/b9a2d8/2b1a24?text=Icon',
-    tracks: slots(12) },
-  { artist: 'brent', title: 'CASE STUDY 01', year: 'Album',
-    cover: 'https://placehold.co/400x400/ffe3a3/2b1a24?text=Case+Study+01',
-    tracks: slots(12) },
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+}
 
-  // ---------- Daniel Caesar ----------
-  { artist: 'caesar', title: 'Freudian', year: 'Album',
-    cover: 'https://placehold.co/400x400/e58fa6/2b1a24?text=Freudian',
-    tracks: slots(14, ['Get You', 'Best Part (feat. H.E.R.)']) },
+.al-page {
+  width: min(1000px, 92%);
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
 
-  // ---------- Clairo ----------
-  { artist: 'clairo', title: 'Immunity', year: 'Debut studio album',
-    cover: 'https://placehold.co/400x400/a7dcc4/2b1a24?text=Immunity',
-    tracks: slots(11, ['Sofia', 'Bags']) },
-  { artist: 'clairo', title: 'Sling', year: 'Second studio album',
-    cover: 'https://placehold.co/400x400/f6e7a8/2b1a24?text=Sling',
-    tracks: slots(10, ['Blouse']) },
-  { artist: 'clairo', title: 'Charm', year: '2024 · Third studio album · Clairo Records',
-    cover: 'https://placehold.co/400x400/f9c6d6/2b1a24?text=Charm',
-    tracks: slots(10, ['Sexy to Someone', 'Nomad', 'Juna']) }
-];
+.al-header { text-align: center; margin-bottom: 2rem; }
+.al-header h1 {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--pink);
+  margin: 0 0 .4rem;
+}
+.al-header p { color: var(--muted); margin: 0; }
 
-(function () {
-  var grid = document.getElementById('alGrid');
-  var chips = document.querySelectorAll('.al-chip');
-  var dialog = document.getElementById('alDialog');
-  var closeBtn = document.getElementById('alClose');
-  var detailCover = document.getElementById('alDetailCover');
-  var detailArtist = document.getElementById('alDetailArtist');
-  var detailTitle = document.getElementById('alDialogTitle');
-  var detailMeta = document.getElementById('alDetailMeta');
-  var trackList = document.getElementById('alTracks');
+/* ---------- Filter chips (flex row) ---------- */
+.al-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin-bottom: 2.2rem;
+}
+.al-chip {
+  padding: .45rem 1rem;
+  border: 1.5px solid var(--pink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pink);
+  font: 600 .85rem 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+.al-chip:hover,
+.al-chip.is-active { background: var(--pink); color: var(--bg); }
+.al-chip:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 
-  var activeFilter = 'all';
-  var playingLi = null;
+/* ---------- Album grid ---------- */
+.al-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
 
-  // Build one card per album, shown or hidden by the filter
-  function renderGrid() {
-    grid.innerHTML = '';
-    ALBUMS.forEach(function (album, index) {
-      if (activeFilter !== 'all' && album.artist !== activeFilter) return;
+.al-card {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, border-color .3s ease;
+}
+.al-card:hover { transform: translateY(-4px); border-color: var(--pink); }
+.al-card:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 
-      var card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'al-card';
-      card.dataset.index = index;
-      card.innerHTML =
-        '<img src="' + album.cover + '" alt="' + album.title + ' cover" loading="lazy" />' +
-        '<div class="al-card-body">' +
-          '<p class="al-card-title"></p>' +
-          '<p class="al-card-sub"></p>' +
-        '</div>';
-      card.querySelector('.al-card-title').textContent = album.title;
-      card.querySelector('.al-card-sub').textContent = ARTISTS[album.artist] + ' · ' + album.tracks.length + ' tracks';
-      grid.appendChild(card);
-    });
-  }
+.al-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.al-card-body { padding: .8rem .9rem 1rem; }
+.al-card-title {
+  margin: 0;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.al-card-sub { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); }
 
-  // Fill and open the dialog for one album
-  function openAlbum(album) {
-    detailCover.src = album.cover;
-    detailCover.alt = album.title + ' cover';
-    detailArtist.textContent = ARTISTS[album.artist];
-    detailTitle.textContent = album.title;
-    detailMeta.textContent = album.year + ' · ' + album.tracks.length + ' tracks';
+/* ---------- Detail dialog ---------- */
+.al-dialog {
+  width: min(720px, 92vw);
+  max-height: 88vh;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
+}
+.al-dialog::backdrop {
+  background: rgba(8, 6, 14, .7);
+  backdrop-filter: blur(4px);
+}
 
-    trackList.innerHTML = '';
-    album.tracks.forEach(function (name) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      // Opens a search for the track. Swap in direct links if you have them.
-      a.href = 'https://open.spotify.com/search/' + encodeURIComponent(name + ' ' + ARTISTS[album.artist]);
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = name;
-      li.appendChild(a);
-      trackList.appendChild(li);
-    });
+.al-close {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.al-close:hover { background: var(--pink); color: var(--bg); }
 
-    dialog.showModal();
-  }
+.al-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.al-detail-cover {
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.al-detail-info { flex: 1 1 260px; min-width: 0; }
+.al-detail-info h2 {
+  margin: .2rem 0 .3rem;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.6rem;
+  color: var(--pink);
+}
+.al-eyebrow {
+  margin: 0;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.al-meta { margin: 0 0 1rem; font-size: .85rem; color: var(--muted); }
 
-  // Highlight a track when it is clicked, so visitors can see what they picked
-  trackList.addEventListener('click', function (e) {
-    var li = e.target.closest('li');
-    if (!li) return;
-    if (playingLi) playingLi.classList.remove('is-playing');
-    li.classList.add('is-playing');
-    playingLi = li;
-  });
+.al-tracks {
+  margin: 0;
+  padding-left: 1.6rem;
+  max-height: 340px;
+  overflow-y: auto;
+  font-size: .9rem;
+}
+.al-tracks li { padding: .3rem 0; border-bottom: 1px dashed var(--line); }
+.al-tracks a { color: var(--text); text-decoration: none; }
+.al-tracks a:hover { color: var(--pink); }
+.al-tracks li.is-playing a { color: var(--pink); font-weight: 600; }
 
-  // Filter chips
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      activeFilter = chip.dataset.artist;
-      chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
-      renderGrid();
-    });
-  });
-
-  // Open a card
-  grid.addEventListener('click', function (e) {
-    var card = e.target.closest('.al-card');
-    if (!card) return;
-    openAlbum(ALBUMS[+card.dataset.index]);
-  });
-
-  // Close button, and click on the backdrop
-  closeBtn.addEventListener('click', function () { dialog.close(); });
-  dialog.addEventListener('click', function (e) {
-    if (e.target === dialog) dialog.close();
-  });
-
-  // Clear the highlighted track when the dialog closes
-  dialog.addEventListener('close', function () {
-    if (playingLi) playingLi.classList.remove('is-playing');
-    playingLi = null;
-  });
-
-  renderGrid();
-})();
+@media (max-width: 520px) {
+  .al-detail-cover { width: 100%; }
+}
 
     /* PROJECTS */
     .project-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; }
