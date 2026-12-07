@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lith | CS Student</title>
   <meta name="description" content="Personal portfolio of Lith." />
   <link rel="stylesheet" href="css/style.css?version=0.1">
@@ -20,17 +19,15 @@
   <header class="site-header">
     <div class="container nav">
       <!-- site name -->
-      <a href="#top" class="logo">callithpaulo.dev</a>
+      <a href="#top" class="logo">lith.dev</a>
 
-      <div class="nav-right">
-        <ul class="nav-links">
+  <header class="nav">
+    <div class="wrap nav-inner">
           <li><a href="#about" class="active">About</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
         </ul>
-
-        <!-- THEME TOGGLE: switches between dark and light mode -->
         <button class="theme-btn" id="themeBtn" type="button"
                 aria-label="Toggle light and dark mode" title="Toggle theme">
           <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
@@ -305,32 +302,32 @@
             </div>
           </div>
         </div>
-      </main>
 
     <section class="sk" id="skills" aria-labelledby="skTitle">
       <div class="sk-wrap">
 
+   <section class="sk" id="skills" aria-labelledby="skTitle">
+      <div class="wrap">
+
         <header class="sk-head">
-          <span class="sk-kicker">my toolkit</span>
+          <span class="kicker">my toolkit</span>
           <h1 id="skTitle">Skills</h1>
-          <p>The seven tools I reach for most. Hover to pause the sphere, then click any icon to zoom in.</p>
+          <p>The seven tools I reach for most. Hover the sphere to pause it, then click any icon to zoom in.</p>
         </header>
 
-        <!-- The 3D sphere is built by skills.js. Each icon is a button. -->
-        <div class="sk-scene" id="skScene">
-          <div class="sk-sphere" id="skSphere"></div>
-          <div class="sk-glow" aria-hidden="true"></div>
+        <!-- The sphere is built by the script at the bottom of the page -->
+        <div class="scene" id="scene">
+          <div class="sphere" id="sphere"></div>
         </div>
 
-        <p class="sk-hint"><span></span> Click an icon to zoom in <span></span></p>
+        <p class="hint"><span></span> Click an icon to zoom in <span></span></p>
 
-        <!-- Tool cards. Built by skills.js, and they zoom in the same way. -->
-        <ul class="sk-grid" id="skGrid" aria-label="Tools"></ul>
+        <!-- Tool cards, also built by the script -->
+        <div class="grid" id="grid"></div>
+
       </div>
     </section>
-
-  <!-- Zoom layer: skills.js fills this when an icon is clicked -->
-  <div class="zoom-layer" id="zoomLayer" aria-live="polite"></div>
+           <script src="script.js"></script>
 
       <!--  PROJECTS  -->
       <section id="projects">
