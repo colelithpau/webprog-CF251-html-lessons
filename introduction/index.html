@@ -3,28 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CUSTOMIZE: your site title and description -->
-  <title>Lith | CS-Cybersec Student</title>
-  <meta name="description" content="Personal portfolio of Lith." />
-  <link rel="stylesheet" href="css/style.css?version=0.1">
-  <link rel="stylesheet" href="css/colors.ts?version=0.1">
-  <link rel="stylesheet" href="css/certifications.css" />
-  <!-- Fonts: Pixelify Sans for headings, Caveat for handwritten notes, Inter for body text -->
+  <!-- CUSTOMIZE: site title and description -->
+  <title>Lith | CS Cybersecurity Student</title>
+  <meta name="description" content="Portfolio of Lith, a computer science student specializing in cybersecurity and forensics." />
+
+  <!-- Fonts: Pixelify Sans (headings), Caveat (handwriting), Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;500;600&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" /> 
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;500;600&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets: main theme first, then feature styles that override it -->
+  <link rel="stylesheet" href="css/style.css?v=0.2" />
+  <link rel="stylesheet" href="css/albums.css" />
+  <link rel="stylesheet" href="css/certifications.css" />
+
+  <!-- Apply the saved theme before paint so there is no flash -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+    })();
+  </script>
 </head>
 
 <body>
 
-  <!-- ========================= SVG SPRITE =========================
-       Sticker artwork and tech-stack icons are defined once here as
-       <symbol> elements and reused with <use>.
-       ============================================================== -->
+  <!-- ============================================================
+       SVG SPRITE: sticker artwork, used with <use href="#id">
+       ============================================================ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-
-      <!-- ---------- Scrapbook stickers ---------- -->
       <symbol id="s-kitty" viewBox="0 0 100 100">
         <path d="M14 46 L12 10 L38 28 Z" fill="#fff" stroke="#e5d3da" stroke-width="2" stroke-linejoin="round"/>
         <path d="M86 46 L88 10 L62 28 Z" fill="#fff" stroke="#e5d3da" stroke-width="2" stroke-linejoin="round"/>
@@ -38,10 +47,8 @@
         <ellipse cx="26" cy="68" rx="5" ry="3" fill="#f7a3b8" opacity=".7"/>
         <ellipse cx="74" cy="68" rx="5" ry="3" fill="#f7a3b8" opacity=".7"/>
         <g stroke="#8a7a86" stroke-width="1.5" stroke-linecap="round">
-          <line x1="22" y1="64" x2="6" y2="60"/>
-          <line x1="22" y1="70" x2="6" y2="72"/>
-          <line x1="78" y1="64" x2="94" y2="60"/>
-          <line x1="78" y1="70" x2="94" y2="72"/>
+          <line x1="22" y1="64" x2="6" y2="60"/><line x1="22" y1="70" x2="6" y2="72"/>
+          <line x1="78" y1="64" x2="94" y2="60"/><line x1="78" y1="70" x2="94" y2="72"/>
         </g>
       </symbol>
 
@@ -145,67 +152,27 @@
         <circle cx="25" cy="64" r="4" fill="#fff" opacity=".6"/>
         <circle cx="61" cy="62" r="4" fill="#fff" opacity=".6"/>
       </symbol>
-
-      <!-- ---------- Tech stack icons (24x24, stroke-based) ---------- -->
-      <symbol id="i-sql" viewBox="0 0 24 24">
-        <ellipse cx="12" cy="5" rx="7" ry="3"/>
-        <path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/>
-        <path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>
-      </symbol>
-      <symbol id="i-nosql" viewBox="0 0 24 24">
-        <path d="M12 3l9 4.5-9 4.5-9-4.5z"/>
-        <path d="M3 12l9 4.5 9-4.5"/>
-        <path d="M3 16.5l9 4.5 9-4.5"/>
-      </symbol>
-      <symbol id="i-html" viewBox="0 0 24 24">
-        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
-      </symbol>
-      <symbol id="i-css" viewBox="0 0 24 24">
-        <path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>
-      </symbol>
-      <symbol id="i-git" viewBox="0 0 24 24">
-        <circle cx="6" cy="5" r="2"/>
-        <circle cx="6" cy="19" r="2"/>
-        <circle cx="18" cy="6" r="2"/>
-        <path d="M6 7v10M18 8c0 6-12 3-12 9"/>
-      </symbol>
-      <symbol id="i-github" viewBox="0 0 24 24">
-        <path fill="currentColor" stroke="none" d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.4c0 .3.2.7.8.6A12 12 0 0012 .3z"/>
-      </symbol>
-      <symbol id="i-java" viewBox="0 0 24 24">
-        <path d="M7 10h9v4a4 4 0 01-4 4h-1a4 4 0 01-4-4z"/>
-        <path d="M16 11h1.5a2 2 0 010 4H16"/>
-        <path d="M9 3c1 1.2-.5 2 .5 3.2M13 3c1 1.2-.5 2 .5 3.2"/>
-      </symbol>
-      <symbol id="i-linux" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="16" rx="2"/>
-        <path d="M7 9l3 3-3 3M12 16h5"/>
-      </symbol>
-      <symbol id="i-redis" viewBox="0 0 24 24">
-        <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
-      </symbol>
-      <symbol id="i-python" viewBox="0 0 24 24">
-        <rect x="4" y="3" width="10" height="8" rx="2"/>
-        <rect x="10" y="13" width="10" height="8" rx="2"/>
-      </symbol>
-
     </defs>
   </svg>
 
-  <!-- ========================= HEADER ========================= -->
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       ============================================================ -->
   <header class="site-header">
     <div class="container nav">
       <!-- CUSTOMIZE: your site name -->
-      <a href="#top" class="logo">laylalilly.dev</a>
+      <a href="#top" class="logo">laylalilly<span>.</span>dev</a>
 
       <div class="nav-right">
         <ul class="nav-links">
           <li><a href="#about" class="active">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#stack">Stack</a></li>
+          <li><a href="#toolbox">Toolbox</a></li>
           <li><a href="#music">Music</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Certs</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
 
         <button class="theme-btn" id="themeBtn" type="button"
@@ -221,74 +188,85 @@
   </header>
 
   <main id="top">
-    <div class="container">
 
-      <!-- ========================= HERO ========================= -->
-      <section class="hero" style="padding-bottom:0;">
-        <div>
-          <!-- CUSTOMIZE: your name and role -->
-          <h1>Hi, I'm Lilly</h1>
-          <p class="role">I am a <strong>Full-Stack Developer</strong></p>
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <!-- CUSTOMIZE: name and role -->
+          <h1>Hi, I'm <span class="accent">Lith</span></h1>
+          <p class="role">I'm a <strong>Full-Stack Developer</strong> and cybersecurity student.</p>
           <div class="hero-buttons">
             <!-- CUSTOMIZE: link to your resume PDF -->
             <a href="resume.pdf" class="pill">Resume →</a>
             <a href="#contact" class="pill">Contact →</a>
           </div>
-          <!-- CUSTOMIZE: a fun fact or note -->
-          <p class="note">(my real name is Layla, but I go by Lilly!)</p>
+          <p class="note">(my real name is Juliane Lith Nicole Paulo, but I go by Lith!)</p>
         </div>
 
+        <!-- Pixel-art shape drawn by js/script.js -->
         <canvas class="pixel-art" id="pixelArt" width="10" height="8" aria-hidden="true"></canvas>
-      </section>
+      </div>
+    </section>
 
-      <!-- ========================= ABOUT: SCRAPBOOK NOTEBOOK ========================= -->
-      <section id="about" style="padding-top:1rem;">
+    <!-- ============================================================
+         ABOUT: scrapbook notebook with photo gallery
+         ============================================================ -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">about me</span>
+          <h2>A little scrapbook</h2>
+        </header>
+
         <div class="scene">
-
+          <!-- Stickers: decorative, ignore clicks, sit in the margins -->
           <span class="sticker" style="top:-30px; right:6%; --r:9deg; --s:92px;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-camera"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-camera"/></svg>
           </span>
           <span class="sticker" style="top:12%; left:-34px; --r:-10deg; --s:96px; --d:-1s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-kitty"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-kitty"/></svg>
           </span>
           <span class="sticker hide-mobile" style="top:44%; right:-30px; --r:12deg; --s:70px; --d:-3s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-strawberry"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-strawberry"/></svg>
           </span>
           <span class="sticker" style="bottom:14%; right:-40px; --r:-8deg; --s:90px; --d:-2s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-kuromi"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-kuromi"/></svg>
           </span>
           <span class="sticker" style="bottom:-22px; left:8%; --r:-12deg; --s:72px; --d:-4s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-kiwi"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-kiwi"/></svg>
           </span>
           <span class="sticker" style="bottom:-30px; right:14%; --r:10deg; --s:88px; --d:-5s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-bear"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-bear"/></svg>
           </span>
           <span class="sticker hide-mobile" style="top:-16px; left:26%; --r:-6deg; --s:60px; --d:-1.5s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-cherry"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-cherry"/></svg>
           </span>
           <span class="sticker hide-mobile" style="bottom:34%; left:-42px; --r:16deg; --s:96px; --d:-2.5s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-watermelon"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-watermelon"/></svg>
           </span>
           <span class="sticker hide-mobile" style="top:66%; left:-14px; --r:-18deg; --s:62px; --d:-3.5s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-peach"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-peach"/></svg>
           </span>
           <span class="sticker hide-mobile" style="top:6px; left:42%; --r:14deg; --s:34px; --d:-.5s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
           </span>
           <span class="sticker hide-mobile" style="bottom:6%; right:24%; --r:-10deg; --s:28px; --d:-4.5s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
           </span>
           <span class="sticker hide-mobile" style="top:56%; left:-6px; --r:8deg; --s:26px; --d:-2s;">
-            <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
           </span>
 
           <div class="notebook">
             <div class="spread">
 
-              <!-- LEFT PAGE: photo gallery -->
+              <!-- Left page: photo gallery -->
               <div class="page page-left">
                 <div class="stage" id="stage" tabindex="0" role="group"
-                     aria-roledescription="carousel" aria-label="Photo gallery. Use the left and right arrow keys to browse.">
+                     aria-roledescription="carousel" aria-label="Photo gallery. Use the arrow keys to browse.">
                   <figure class="polaroid">
                     <span class="tape tape-a" aria-hidden="true"></span>
                     <span class="tape tape-b" aria-hidden="true"></span>
@@ -309,19 +287,18 @@
 
               <div class="spine" id="spine" aria-hidden="true"></div>
 
-              <!-- RIGHT PAGE: handwritten note -->
+              <!-- Right page: handwritten note -->
               <div class="page page-right">
-                <h2 class="handwriting-title">hi!</h2>
+                <h3 class="handwriting-title">hi!</h3>
                 <!-- CUSTOMIZE: your introduction -->
                 <div class="handwriting">
                   <p>
-                    I'm a cs student with specialization in cybersecurity and forensics
-                    at NU - Asia Pacific College, passionate about developing innovative technologies that
-                    make a real impact and are built to be used.
+                    I'm a CS student specializing in cybersecurity and forensics at NU, Asia Pacific College.
+                    I love building technologies that are useful and built to be used.
                   </p>
-                  <p style="margin-top:.4rem;">
-                    When I'm not programming, you'll probably find me traveling,
-                    star gazing, playing musical instruments, or having quality time with my cat :)
+                  <p>
+                    When I'm not programming, you'll find me traveling, stargazing, playing musical
+                    instruments, or spending quality time with my cat :)
                   </p>
                 </div>
               </div>
@@ -329,88 +306,101 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ========================= PROJECTS ========================= -->
-      <section id="projects">
-        <h2 class="section-title">Projects</h2>
-
-        <div class="project-grid">
-          <!-- PROJECT CARD: copy this block for each project -->
-          <article class="card">
-            <img src="https://placehold.co/800x500/1c2540/f2a7bd?text=Project+One" alt="Project one screenshot" />
-            <div class="card-body">
-              <h3>Project One</h3>
-              <p>A short description of what this project does and what you built.</p>
-              <ul class="tags">
-                <li>React</li>
-                <li>Node.js</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="https://placehold.co/800x500/2a1f35/a7d8c0?text=Project+Two" alt="Project two screenshot" />
-            <div class="card-body">
-              <h3>Project Two</h3>
-              <p>A short description of what this project does and what you built.</p>
-              <ul class="tags">
-                <li>Python</li>
-                <li>AWS</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="https://placehold.co/800x500/1d2b3a/f2a7bd?text=Project+Three" alt="Project three screenshot" />
-            <div class="card-body">
-              <h3>Project Three</h3>
-              <p>A short description of what this project does and what you built.</p>
-              <ul class="tags">
-                <li>Pixel Art</li>
-                <li>Design</li>
-              </ul>
-            </div>
-          </article>
+        <!-- Quick facts and a fun-fact shuffle -->
+        <div class="about-info">
+          <div class="facts">
+            <!-- CUSTOMIZE: each fact -->
+            <div class="fact"><small>Study</small><span>CS · Cybersecurity &amp; Forensics</span></div>
+            <div class="fact"><small>School</small><span>NU, Asia Pacific College</span></div>
+            <div class="fact"><small>Currently</small><span>Building web apps and learning cloud</span></div>
+            <div class="fact"><small>Into</small><span>Pixel art, music, and cat videos</span></div>
+          </div>
+          <div class="fun-fact">
+            <b>Fun fact shuffle ✦</b>
+            <p id="funText"></p>
+            <button type="button" id="funBtn">Another one</button>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ========================= TECH STACK: BLOCK BLAST ========================= -->
-      <section id="stack">
-        <h2 class="section-title">Tech Stack Block Blast</h2>
-        <p class="intro">Drag a piece onto the grid. Fill a full row or column to clear it. The pieces are my tools, grouped as they come up in my work.</p>
+    <!-- ============================================================
+         TOOLBOX: block puzzle game with the seven tools
+         ============================================================ -->
+    <section id="toolbox" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">play</span>
+          <h2>The <span class="accent">Toolbox</span> Stack</h2>
+          <p>Each block is one of my tools. Fill a full row to clear it.
+             Arrow keys move, up rotates, space drops.</p>
+        </header>
 
-        <div class="game-area">
-          <div class="board-wrap">
-            <div class="board" id="bbBoard" aria-label="Block Blast board"></div>
-            <div class="bb-over" id="bbOver" role="dialog" aria-label="Game over">
+        <div class="card game" id="gameWrap" tabindex="0" aria-label="Toolbox stacking game">
+          <div class="game-board">
+            <canvas id="gBoard" aria-label="Game board"></canvas>
+            <div class="game-over show" id="gOver">
               <div>
-                <h3>Out of space</h3>
-                <p>Final score: <span id="bbOverScore">0</span></p>
-                <button type="button" class="pill" data-bb-reset>Play again ↻</button>
+                <h3 id="gOvTitle">Ready?</h3>
+                <p id="gOvText">Stack my tools and clear full rows.</p>
+                <button type="button" class="btn" id="gOvBtn">Start ▶</button>
               </div>
             </div>
           </div>
 
-          <div class="side">
-            <div class="stats">
-              <div class="stat">Score<b id="bbScore">0</b></div>
-              <div class="stat">Best<b id="bbBest">0</b></div>
-              <div class="stat">Lines<b id="bbLines">0</b></div>
-              <div class="stat">Pieces<b id="bbPieces">3</b></div>
+          <aside class="game-side">
+            <div class="score-grid">
+              <div><span>Score</span><b id="gScore">0</b></div>
+              <div><span>Lines</span><b id="gLines">0</b></div>
+              <div><span>Level</span><b id="gLevel">1</b></div>
+              <div><span>Best</span><b id="gBest">0</b></div>
             </div>
 
-            <div class="tray" id="bbTray" aria-label="Pieces to place"></div>
+            <div class="panel">
+              <h4>next</h4>
+              <canvas id="gNext" width="88" height="88" aria-label="Next block"></canvas>
+            </div>
 
-            <button type="button" class="pill btn-reset" data-bb-reset>Reset ↻</button>
-          </div>
+            <div class="panel">
+              <p class="keys">
+                <kbd>←</kbd> <kbd>→</kbd> move · <kbd>↓</kbd> drop faster<br />
+                <kbd>↑</kbd> or <kbd>X</kbd> rotate · <kbd>Space</kbd> instant drop<br />
+                <kbd>P</kbd> pause
+              </p>
+            </div>
+
+            <!-- Touch controls: shown on small screens -->
+            <div class="pad" aria-label="Touch controls">
+              <button type="button" data-act="left" aria-label="Move left">◀</button>
+              <button type="button" data-act="down" aria-label="Move down">▼</button>
+              <button type="button" data-act="right" aria-label="Move right">▶</button>
+              <button type="button" data-act="rotate" aria-label="Rotate">⟳</button>
+              <button type="button" data-act="drop" aria-label="Drop">⤓</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn ghost" id="gPause">Pause</button>
+              <button type="button" class="btn ghost" id="gReset">Reset ↻</button>
+            </div>
+          </aside>
         </div>
-      </section>
 
-      <!-- ========================= MUSIC BOX ========================= -->
-      <section id="music">
-        <h2 class="section-title">Music Box</h2>
-        <p class="intro">Covers drift around the box. Hover to pause and see the track. Click to play a preview or open it.</p>
+        <!-- Tool list, filled by js/script.js -->
+        <ul class="toolbox-list" id="toolList" aria-label="Tools in the box"></ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MUSIC: floating covers and album browser
+         ============================================================ -->
+    <section id="music" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">on repeat</span>
+          <h2>My <span class="accent">music</span> taste</h2>
+          <p>Covers drift around the box. Hover to pause, click to see the tracklist.</p>
+        </header>
 
         <div class="music-box">
           <div class="mb-stage" id="mbStage">
@@ -452,212 +442,206 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ========================= EXPERIENCE ========================= -->
-      <section id="experience">
-        <h2 class="section-title">Experience</h2>
+        <!-- Album browser: filters and grid, filled by js/albums.js -->
+        <nav class="al-filters" aria-label="Filter by artist">
+          <button type="button" class="al-chip is-active" data-artist="all">All</button>
+          <button type="button" class="al-chip" data-artist="sb19">SB19</button>
+          <button type="button" class="al-chip" data-artist="brent">Brent Faiyaz</button>
+          <button type="button" class="al-chip" data-artist="caesar">Daniel Caesar</button>
+          <button type="button" class="al-chip" data-artist="clairo">Clairo</button>
+        </nav>
 
-        <!-- CUSTOMIZE: your work history, newest first -->
+        <div class="al-grid" id="alGrid" aria-live="polite"></div>
+      </div>
+
+      <!-- Album details dialog, opened by clicking a card -->
+      <dialog class="al-dialog" id="alDialog" aria-labelledby="alDialogTitle">
+        <button type="button" class="al-close" id="alClose" aria-label="Close">×</button>
+        <div class="al-detail">
+          <img class="al-detail-cover" id="alDetailCover" src="" alt="" />
+          <div class="al-detail-info">
+            <p class="al-eyebrow" id="alDetailArtist"></p>
+            <h3 id="alDialogTitle"></h3>
+            <p class="al-meta" id="alDetailMeta"></p>
+            <ol class="al-tracks" id="alTracks"></ol>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS
+         ============================================================ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">selected work</span>
+          <h2>Things I've <span class="accent">built</span></h2>
+        </header>
+
+        <div class="project-grid">
+          <!-- CUSTOMIZE: copy one <article> per project -->
+          <article class="card project">
+            <img src="https://placehold.co/800x500/1c2540/f2a7bd?text=SensorySync" alt="SensorySync project screenshot" />
+            <div class="card-body">
+              <h3>SensorySync</h3>
+              <p>A project built with HTML, CSS, and TypeScript.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>TypeScript</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/colelithpau/sensory-sync" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://canva.link/4zix88bkozzz05r" target="_blank" rel="noopener">About ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <img src="https://placehold.co/800x500/2a1f35/a7d8c0?text=StackIT" alt="StackIT project screenshot" />
+            <div class="card-body">
+              <h3>A Traveling Itinerary: StackIT</h3>
+              <p>A trip-planning app built with HTML, CSS, Python, and JavaScript.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>Python</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/colelithpau/StackIt-A-Travel-Itinerary" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://docs.google.com/document/d/1S9B0Kh7jKAwBlzIN0KtXVBkrqBP8EdEAyix26Awhtc0/edit?tab=t.0" target="_blank" rel="noopener">About ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <img src="https://placehold.co/800x500/1d2b3a/f2a7bd?text=Inventory" alt="Inventory management system screenshot" />
+            <div class="card-body">
+              <h3>Inventory Management System</h3>
+              <p>Tracks food donations so they don't go to waste, a digital backbone for food banks and community pantries.</p>
+              <ul class="tags"><li>Java</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/colelithpau/inventory-management-system" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE
+         ============================================================ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">my journey</span>
+          <h2>Experience</h2>
+        </header>
+
+        <!-- CUSTOMIZE: newest first -->
         <ul class="timeline">
           <li>
-            <p class="meta">2025 – Present</p>
-            <p class="role-title">Software Engineering Intern</p>
-            <p>Company name · Brief description of your responsibilities and wins.</p>
-          </li>
-          <li>
-            <p class="meta">2023 – 2024</p>
-            <p class="role-title">Research Assistant</p>
-            <p>University lab · Brief description of the research and tools you used.</p>
+            <div class="card exp">
+              <p class="when">2025 – Present</p>
+              <h3>Computer Science Student</h3>
+              <p class="where">NU, Asia Pacific College</p>
+              <p class="desc">Studying cybersecurity and digital forensics while building web projects and learning cloud computing.</p>
+            </div>
           </li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-  <!-- CERTIFICATIONS -->
-<section id="skills">
-  <h2 class="section-title">Certifications &amp; Credentials</h2>
+    <!-- ============================================================
+         CERTIFICATIONS
+         Images live in the images/ folder, next to index.html.
+         ============================================================ -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">proof of learning</span>
+          <h2>Certifications &amp; <span class="accent">Credentials</span></h2>
+        </header>
 
-  <div class="cert-row">
+        <div class="cert-row">
+          <!-- CUSTOMIZE: course name and hours -->
+          <article class="cert">
+            <a href="images/AI_ETHICS_CERT.png" target="_blank" rel="noopener" class="badge doc course">
+              <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
+            </a>
+            <p class="name">AI Ethics</p>
+            <p class="org">Course Complete · 1 hr</p>
+          </article>
 
-    <div class="cert">
-      <a href="introduction/images/AI_ETHICS_CERT.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
-      </a>
-      <p class="name">AI Ethics</p>
-      <p class="org">Course Complete · 1 hr</p>
-    </div>
-    <div class="cert">
-      <a href="introduction/images/CLOUD_CERT.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/CLOUD_CERT.png" alt="Understanding Cloud Computing course completion badge" loading="lazy" />
-      </a>
-      <p class="name">Understanding Cloud Computing</p>
-      <p class="org">Course Complete · 2 hr</p>
-    </div>
-    <div class="cert">
-      <a href="introduction/images/Java_Professional_Certificate.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/Java_Professional_Certificate.png" alt="Java Foundations Professional Certificate by JetBrains" loading="lazy" />
-      </a>
-      <p class="name">Java Foundations Professional Certificate by JetBrains</p>
-      <p class="org">LinkedIn Learning · Jan 31, 2026</p>
-    </div>
-    <div class="cert">
-      <a href="introduction/images/certificate.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/certificate.png" alt="AWS Community Day Philippines 2026 certificate of participation" loading="lazy" />
-      </a>
-      <p class="name">AWS Community Day Philippines 2026</p>
-      <p class="org">Certificate of Participation</p>
-    </div>
+          <article class="cert">
+            <a href="images/CLOUD_CERT.png" target="_blank" rel="noopener" class="badge doc course">
+              <img src="images/CLOUD_CERT.png" alt="Understanding Cloud Computing course completion badge" loading="lazy" />
+            </a>
+            <p class="name">Understanding Cloud Computing</p>
+            <p class="org">Course Complete · 2 hr</p>
+          </article>
 
-  </div>
-</section>
-     
-        <header class="sk-head">
+          <article class="cert">
+            <a href="images/Java_Professional_Certificate.png" target="_blank" rel="noopener" class="badge doc">
+              <img src="images/Java_Professional_Certificate.png" alt="Java Foundations Professional Certificate by JetBrains" loading="lazy" />
+            </a>
+            <p class="name">Java Foundations Professional Certificate by JetBrains</p>
+            <p class="org">LinkedIn Learning · Jan 31, 2026</p>
+          </article>
+
+          <article class="cert">
+            <a href="images/certificate.png" target="_blank" rel="noopener" class="badge doc">
+              <img src="images/certificate.png" alt="AWS Community Day Philippines 2026 certificate of participation" loading="lazy" />
+            </a>
+            <p class="name">AWS Community Day Philippines 2026</p>
+            <p class="org">Certificate of Participation</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS: 3D sphere of tools (built by js/script.js)
+         ============================================================ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-head">
           <span class="kicker">my toolkit</span>
-          <h1 id="skTitle">Skills</h1>
+          <h2>Skills</h2>
           <p>The seven tools I reach for most. Hover the sphere to pause it, then click any icon to zoom in.</p>
         </header>
 
-        <!-- The sphere is built by the script at the bottom of the page -->
         <div class="scene" id="scene">
           <div class="sphere" id="sphere"></div>
         </div>
 
         <p class="hint"><span></span> Click an icon to zoom in <span></span></p>
 
-        <!-- Tool cards, also built by the script -->
+        <!-- Tool cards, built by js/script.js -->
         <div class="grid" id="grid"></div>
-
       </div>
     </section>
-           <script src="script.js"></script>
 
-      <!--  PROJECTS  -->
-      <section id="projects">
-        <h2 class="section-title">Projects</h2>
-
-        <div class="project-grid">
-          <article class="card">
-            <img src="https://placehold.co/800x500/1c2540/f2a7bd?text=Project+One" alt="SensorySync" />
-             <a href="https://github.com/colelithpau/sensory-sync"></a>
-            <div class="card-body">
-              <h3>SensorySync</h3>
-              <a href="https://canva.link/4zix88bkozzz05r">About SensorySync</a>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>TypeScript</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="https://placehold.co/800x500/2a1f35/a7d8c0?text=Project+Two" alt="StackIT" />
-            <div class="card-body">
-            <a href="https://github.com/colelithpau/StackIt-A-Travel-Itinerary"></a>
-              <h3>A Traveling Itinerary: StackIT</h3>
-              <a href="https://docs.google.com/document/d/1S9B0Kh7jKAwBlzIN0KtXVBkrqBP8EdEAyix26Awhtc0/edit?tab=t.0">About StackIT</a>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>PYTHON</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="https://placehold.co/800x500/1d2b3a/f2a7bd?text=Project+Three" alt="inventory-management-system" />
-            <a href="https://github.com/colelithpau/inventory-management-system"></a>
-            <div class="card-body">
-              <h3>Inventory Managent System</h3>
-              <p>Designed to handle and tackle the Social Issue of World Hunger. 
-                  It provides a structured way to track food donations so that they don’t go to waste. 
-                  It is considered a “Digital backbone” for a food bank or community pantry. </p>
-              <ul class="tags">
-                <li>JAVA</li>
-              </ul>
-            </div>
-          </article>
+    <!-- ============================================================
+         CONTACT
+         ============================================================ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card contact-card">
+          <h2>Let's connect</h2>
+          <!-- CUSTOMIZE: your email -->
+          <a href="mailto:hello@yourdomain.com" class="pill">hello@yourdomain.com</a>
         </div>
-      </section>
-
-      <!-- MUSIC BOX  -->
-      <section id="music">
-        <h2 class="section-title">Music Box</h2>
-        <p class="intro">Covers drift around the box. Hover to pause and see the track. Click to play a preview or open it.</p>
-
-        <div class="music-box">
-          <div class="mb-stage" id="mbStage">
-            <div class="mb-hud">
-              <p class="mb-hud-title">music.apple.com</p>
-              <p>hover: pause · click: play / open</p>
-              <label>speed
-                <input type="range" id="mbSpeed" min=".2" max="2" step=".1" value="1" aria-label="Cover movement speed" />
-              </label>
-            </div>
-
-            <div class="mb-now" aria-live="polite">
-              <p class="mb-now-label" id="mbNowLabel">now hovering</p>
-              <p class="mb-now-title" id="mbNowTitle">hover a cover</p>
-              <p class="mb-now-sub" id="mbNowSub">click to play a preview or open</p>
-              <div class="mb-now-actions">
-                <button type="button" class="pill" id="mbPlay" hidden>▶ preview</button>
-                <a class="pill" id="mbOpen" target="_blank" rel="noopener" hidden>open ↗</a>
-              </div>
-            </div>
-          </div>
-
-           <!-- Artist filter buttons. The data-artist value must match an artist id in albums.js -->
-    <nav class="al-filters" aria-label="Filter by artist">
-      <button type="button" class="al-chip is-active" data-artist="all">All</button>
-      <button type="button" class="al-chip" data-artist="sb19">SB19</button>
-      <button type="button" class="al-chip" data-artist="brent">Brent Faiyaz</button>
-      <button type="button" class="al-chip" data-artist="caesar">Daniel Caesar</button>
-      <button type="button" class="al-chip" data-artist="clairo">Clairo</button>
-    </nav>
-
-    <!-- Album grid, filled in by albums.js -->
-    <section class="al-grid" id="alGrid" aria-live="polite"></section>
-  </main>
-
-  <!-- Album details, opened by clicking a card -->
-  <dialog class="al-dialog" id="alDialog" aria-labelledby="alDialogTitle">
-    <button type="button" class="al-close" id="alClose" aria-label="Close">×</button>
-    <div class="al-detail">
-      <img class="al-detail-cover" id="alDetailCover" src="" alt="" />
-      <div class="al-detail-info">
-        <p class="al-eyebrow" id="alDetailArtist"></p>
-        <h2 id="alDialogTitle"></h2>
-        <p class="al-meta" id="alDetailMeta"></p>
-        <ol class="al-tracks" id="alTracks"></ol>
       </div>
-    </div>
-  </dialog>
-  <script src="albums.js"></script>
-            
-      <!--  EXPERIENCE -->
-      <section id="experience">
-        <h2 class="section-title">Experience</h2>
+    </section>
 
-        <!-- HISTORY -->
-        <ul class="timeline">
-          <li>
-            <p class="meta">2025 – Present</p>
-            <p class="role-title">Computer Science Student</p>
-            <p>School · NU - Asia Pacific College</p>
-          </li>
-        </ul>
-      </section>
-
-
-    </div>
   </main>
 
-  <!--  LIGHTBOX  -->
+  <!-- ============================================================
+       ZOOM OVERLAY (skills) and PHOTO LIGHTBOX (about)
+       ============================================================ -->
+  <div class="zoom" id="zoom" aria-hidden="true">
+    <div class="zoom-card" id="zoomCard" role="dialog" aria-modal="true"></div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <span class="lb-counter" id="lbCounter"></span>
     <button type="button" class="lb-close" data-close aria-label="Close photo viewer">×</button>
-
     <div class="lb-dialog">
       <button type="button" class="lb-nav" id="lbPrev" aria-label="Previous photo">‹</button>
       <figure class="lb-figure" id="lbFigure">
@@ -668,12 +652,14 @@
     </div>
   </div>
 
-  <!--  FOOTER  -->
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
+        <!-- CUSTOMIZE: name -->
         <strong>Made with JLNP</strong>
-        <!--  name -->
         <span>© <span id="year"></span> Lith. All rights reserved.</span>
       </div>
 
@@ -684,7 +670,7 @@
         back to top
       </a>
 
-      <!-- profile links -->
+      <!-- CUSTOMIZE: your profile links -->
       <ul class="socials">
         <li>
           <a href="https://github.com/colelithpau" rel="noopener" aria-label="GitHub">
@@ -692,23 +678,19 @@
           </a>
         </li>
         <li>
-          <a href="https://www.linkedin.com/in/juliane-lith-nicole-paulo-69a42b378/?trk=PROFILE_DROP_DOWN" rel="noopener" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/juliane-lith-nicole-paulo-69a42b378/" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.1 2.1 2.1 0 010 4.1zM7.1 20.5H3.6V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
           </a>
         </li>
-
       </ul>
     </div>
   </footer>
-    <div id="root"></div>
-        <script type="module" src="/src/main.tsx"></script>
-          <script src="js/script.js"></script>
-             <script src="js/index.js"></script>
-            <script src="js/scripts.js"></script>
-         <script src="js/tailwind.config.js"></script>
-      <script src="js/postcss.config.js"></script>
-  <script src="js/eslint.config.js"></script>
 
-          
+  <!-- ============================================================
+       SCRIPTS (at the end so the page loads first)
+       ============================================================ -->
+  <script src="js/albums.js"></script>
+  <script src="js/script.js"></script>
+
 </body>
 </html>
