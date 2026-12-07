@@ -276,321 +276,222 @@
           return rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && !board[rr][cc];
         });
       }
+var TOOLS = [
+  {
+    name: 'HTML', label: 'HTML',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
+    blurb: 'The structure behind everything I build.'
+  },
+  {
+    name: 'CSS', label: 'CSS',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
+    blurb: 'Layout, color, and motion that make pages feel alive.'
+  },
+  {
+    name: 'JavaScript', label: 'JS',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+    blurb: 'Interactive logic, from games to galleries.'
+  },
+  {
+    name: 'Java', label: 'Java',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
+    blurb: 'Object-oriented programming and data structures.'
+  },
+  {
+    name: 'Python', label: 'Py',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
+    blurb: 'Scripts, automation, and data work.'
+  },
+  {
+    name: 'Redis', label: 'Redis',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg',
+    blurb: 'Fast in-memory data for caching and real-time features.'
+  },
+  {
+    name: 'MySQL', label: 'SQL',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+    blurb: 'Relational databases, tables, and queries.'
+  }
+];
 
-      // ---------- Piece actions ----------
-      function spawn() {
-        cur = {
-          tool: nextT,
-          shape: nextT.shape.map(function (d) { return d.slice(); }),
-          r: 0,
-          c: 0
-        };
-        cur.c = Math.floor((COLS - width(cur.shape)) / 2);
-        nextT = randTool();
-        if (!fits(cur.shape, cur.r, cur.c)) { gameOver(); return; }
-      }
+(function () {
+  var sphere = document.getElementById('skSphere');
+  var scene  = document.getElementById('skScene');
+  var grid   = document.getElementById('skGrid');
+  var layer  = document.getElementById('zoomLayer');
+  var zoomed = null;
 
-      function move(dc) {
-        if (cur && fits(cur.shape, cur.r, cur.c + dc)) cur.c += dc;
-      }
+  document.getElementById('skYear').textContent = new Date().getFullYear();
 
-      function rotateCur() {
-        if (!cur) return;
-        var s = rotate(cur.shape);
-        var kicks = [0, -1, 1, -2, 2];
-        for (var i = 0; i < kicks.length; i++) {
-          if (fits(s, cur.r, cur.c + kicks[i])) {
-            cur.shape = s;
-            cur.c += kicks[i];
-            return;
-          }
-        }
-      }
+  // Fallback for a missing logo: show the tool's short label instead
+  function makeIcon(tool) {
+    var img = document.createElement('img');
+    img.src = tool.icon;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', function () {
+      var s = document.createElement('span');
+      s.className = 'sk-fallback';
+      s.textContent = tool.label;
+      img.replaceWith(s);
+    });
+    return img;
+  }
 
-      function stepDown() {
-        if (!cur) return false;
-        if (fits(cur.shape, cur.r + 1, cur.c)) { cur.r++; return true; }
-        lock();
-        return false;
-      }
+  // ---------- Place icons on a sphere ----------
+  // The Fibonacci sphere spreads points evenly. Each point becomes a
+  // rotation (lon, lat), then the icon is pushed out to the radius.
+  var N = 28;                                   // icons on the sphere
+  var R = Math.min(150, scene.clientWidth * .36);
+  var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  var RAD = 180 / Math.PI;
 
-      function softDrop() {
-        if (stepDown()) { score += 1; updateHud(); }
-      }
+  sphere.style.setProperty('--r', R + 'px');
 
-      function hardDrop() {
-        if (!cur) return;
-        var n = 0;
-        while (fits(cur.shape, cur.r + 1, cur.c)) { cur.r++; n++; }
-        score += n * 2;
-        updateHud();
-        lock();
-      }
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2;              // from top (1) to bottom (-1)
+    var ring = Math.sqrt(1 - y * y);
+    var theta = GOLDEN * i;
+    var x = Math.cos(theta) * ring;
+    var z = Math.sin(theta) * ring;
 
-      function ghostRow() {
-        var r = cur.r;
-        while (fits(cur.shape, r + 1, cur.c)) r++;
-        return r;
-      }
+    var lon = Math.atan2(x, z) * RAD;
+    var lat = -Math.asin(y) * RAD;
 
-      function lock() {
-        cur.shape.forEach(function (d) {
-          board[cur.r + d[0]][cur.c + d[1]] = cur.tool;
-        });
-        cur = null;
+    var tool = TOOLS[i % TOOLS.length];         // cycle through the seven tools
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sk-item';
+    btn.setAttribute('aria-label', tool.name + '. Click to zoom in.');
+    btn.style.setProperty('--lon', lon.toFixed(2) + 'deg');
+    btn.style.setProperty('--lat', lat.toFixed(2) + 'deg');
+    btn.appendChild(makeIcon(tool));
+    btn.addEventListener('click', makeZoomHandler(btn, tool));
+    sphere.appendChild(btn);
+  }
 
-        var full = [];
-        for (var r = 0; r < ROWS; r++) {
-          if (board[r].every(Boolean)) full.push(r);
-        }
+  // ---------- Tool cards below the sphere ----------
+  TOOLS.forEach(function (tool) {
+    var li = document.createElement('li');
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'sk-card';
+    card.setAttribute('aria-label', tool.name + '. Click to zoom in.');
 
-        if (full.length) {
-          clearRows = full;
-          clearUntil = performance.now() + 260;
-        } else {
-          spawn();
-        }
-      }
+    var tile = document.createElement('span');
+    tile.className = 'sk-tile';
+    tile.appendChild(makeIcon(tool));
 
-      function finishClear() {
-        var n = clearRows.length;
-        board = board.filter(function (row, i) { return clearRows.indexOf(i) < 0; });
-        while (board.length < ROWS) board.unshift(new Array(COLS).fill(null));
-        clearRows = null;
+    var text = document.createElement('span');
+    var name = document.createElement('span');
+    name.className = 'sk-card-name';
+    name.textContent = tool.name;
+    var blurb = document.createElement('span');
+    blurb.className = 'sk-card-blurb';
+    blurb.textContent = tool.blurb;
+    text.appendChild(name);
+    text.appendChild(blurb);
 
-        lines += n;
-        level = Math.floor(lines / 8) + 1;
-        score += [0, 100, 300, 500, 800][n] * level;
-        updateHud();
-        spawn();
-      }
+    card.appendChild(tile);
+    card.appendChild(text);
+    card.addEventListener('click', makeZoomHandler(card, tool));
+    li.appendChild(card);
+    grid.appendChild(li);
+  });
 
-      // ---------- Game flow ----------
-      function start() {
-        board = emptyBoard();
-        score = 0; lines = 0; level = 1;
-        clearRows = null; acc = 0;
-        nextT = randTool();
-        state = 'playing';
-        hideOverlay();
-        spawn();
-        updateHud();
-        win.focus({ preventScroll: true });
-      }
+  // ---------- Zoom in from the clicked element ----------
+  function makeZoomHandler(el, tool) {
+    return function () { zoomIn(el, tool); };
+  }
 
-      function togglePause() {
-        if (state === 'playing') {
-          state = 'paused';
-          showOverlay('Paused', 'Press P or Resume to keep stacking.', 'Resume ▶');
-        } else if (state === 'paused') {
-          state = 'playing';
-          hideOverlay();
-          last = performance.now();
-          acc = 0;
-        }
-        pauseBtn.textContent = state === 'paused' ? 'Resume' : 'Pause';
-      }
+  function zoomIn(from, tool) {
+    if (zoomed) return;
 
-      function gameOver() {
-        state = 'over';
-        cur = null;
-        updateHud();
-        showOverlay('Out of space', 'Final score: ' + score, 'Play again ↻');
-      }
+    var r = from.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
 
-      function showOverlay(title, text, btn) {
-        ovTitle.textContent = title;
-        ovText.textContent = text;
-        ovBtn.textContent = btn;
-        overlay.classList.add('show');
-      }
-      function hideOverlay() { overlay.classList.remove('show'); }
+    // Final size: a large card in the middle of the screen
+    var W = Math.min(320, vw * .82);
+    var H = Math.min(W * 1.15, vh * .84);
+    var end = {
+      left: (vw - W) / 2,
+      top: (vh - H) / 2,
+      width: W,
+      height: H
+    };
+    var start = { left: r.left, top: r.top, width: r.width, height: r.height };
 
-      function updateHud() {
-        if (score > best) {
-          best = score;
-          try { localStorage.setItem('tkBest', best); } catch (e) {}
-        }
-        scoreEl.textContent = score;
-        linesEl.textContent = lines;
-        levelEl.textContent = level;
-        bestEl.textContent = best;
-        bestTop.textContent = best;
-      }
+    var card = document.createElement('div');
+    card.className = 'zoom-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', tool.name);
+    card.style.left = end.left + 'px';
+    card.style.top = end.top + 'px';
+    card.style.width = end.width + 'px';
+    card.style.height = end.height + 'px';
 
-      // One action handler for keyboard, touch pad, and buttons
-      function act(a) {
-        if (a === 'start') {
-          if (state === 'paused') togglePause();
-          else start();
-          return;
-        }
-        if (a === 'pause') {
-          if (state === 'playing' || state === 'paused') togglePause();
-          return;
-        }
-        if (state !== 'playing' || clearRows) return;
-        if (a === 'left')   move(-1);
-        if (a === 'right')  move(1);
-        if (a === 'down')   softDrop();
-        if (a === 'rotate') rotateCur();
-        if (a === 'drop')   hardDrop();
-      }
+    var logo = document.createElement('img');
+    logo.src = tool.icon;
+    logo.alt = tool.name + ' logo';
+    logo.onerror = function () { logo.style.display = 'none'; };
 
-      // ---------- Drawing ----------
-      // Draws one block: a rounded tile, the logo, and a short label
-      function drawBlock(g, x, y, s, tool, withLabel) {
-        var pad = 1.5, w = s - pad * 2;
+    var h = document.createElement('h2');
+    h.textContent = tool.name;
+    var p = document.createElement('p');
+    p.textContent = tool.blurb;
+    var tag = document.createElement('span');
+    tag.className = 'zoom-tag';
+    tag.textContent = 'in my toolkit';
+    var hint = document.createElement('span');
+    hint.className = 'zoom-hint';
+    hint.textContent = 'click anywhere to close';
 
-        g.fillStyle = tool.color;
-        g.beginPath();
-        g.roundRect(x + pad, y + pad, w, w, 6);
-        g.fill();
+    card.appendChild(logo);
+    card.appendChild(h);
+    card.appendChild(tag);
+    card.appendChild(p);
+    card.appendChild(hint);
+    layer.appendChild(card);
 
-        g.strokeStyle = tool.edge;
-        g.lineWidth = 1.5;
-        g.stroke();
+    layer.classList.add('open');
+    document.body.classList.add('zooming');
+    zoomed = card;
 
-        var img = imgs[tool.key];
-        var ls = s * (withLabel ? 0.5 : 0.62);
-        var ly = withLabel ? y + s * 0.1 : y + (s - ls) / 2;
-        if (img && img.complete && img.naturalWidth) {
-          g.drawImage(img, x + (s - ls) / 2, ly, ls, ls);
-        }
+    // Grow from the clicked icon to the center of the screen
+    var grow = card.animate([
+      { left: start.left + 'px', top: start.top + 'px', width: start.width + 'px', height: start.height + 'px', borderRadius: '16px' },
+      { left: end.left + 'px',   top: end.top + 'px',   width: end.width + 'px',   height: end.height + 'px',   borderRadius: '26px' }
+    ], { duration: 520, easing: 'cubic-bezier(.2, .8, .2, 1)' });
 
-        if (withLabel) {
-          g.fillStyle = '#2b1a24';
-          g.font = '700 ' + (s * 0.17).toFixed(1) + 'px Inter, sans-serif';
-          g.textAlign = 'center';
-          g.textBaseline = 'alphabetic';
-          g.fillText(tool.label, x + s / 2, y + s * 0.9);
-        }
-      }
+    layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+    card.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 380 });
+  }
 
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
+  // Shrink the card and fade out the layer
+  function zoomOut() {
+    if (!zoomed) return;
+    var card = zoomed;
+    zoomed = null;
 
-        // Faint grid
-        ctx.strokeStyle = 'rgba(155, 163, 187, .12)';
-        ctx.lineWidth = 1;
-        for (var c = 1; c < COLS; c++) {
-          ctx.beginPath(); ctx.moveTo(c * CELL + .5, 0); ctx.lineTo(c * CELL + .5, H); ctx.stroke();
-        }
-        for (var r = 1; r < ROWS; r++) {
-          ctx.beginPath(); ctx.moveTo(0, r * CELL + .5); ctx.lineTo(W, r * CELL + .5); ctx.stroke();
-        }
+    var shrink = card.animate([
+      { transform: 'scale(1)', opacity: 1 },
+      { transform: 'scale(.7)', opacity: 0 }
+    ], { duration: 260, easing: 'ease-in' });
 
-        // Landed blocks
-        for (var rr = 0; rr < ROWS; rr++) {
-          for (var cc = 0; cc < COLS; cc++) {
-            var cell = board[rr][cc];
-            if (cell) drawBlock(ctx, cc * CELL, rr * CELL, CELL, cell, true);
-          }
-        }
+    layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
 
-        if (cur && state === 'playing') {
-          // Dashed outline showing where the piece will land
-          var gr = ghostRow();
-          if (gr !== cur.r) {
-            ctx.save();
-            ctx.globalAlpha = .55;
-            ctx.strokeStyle = cur.tool.edge;
-            ctx.lineWidth = 2;
-            ctx.setLineDash([4, 3]);
-            cur.shape.forEach(function (d) {
-              ctx.strokeRect((cur.c + d[1]) * CELL + 3, (gr + d[0]) * CELL + 3, CELL - 6, CELL - 6);
-            });
-            ctx.restore();
-          }
+    shrink.onfinish = function () {
+      card.remove();
+      layer.classList.remove('open');
+      document.body.classList.remove('zooming');
+    };
+  }
 
-          // Falling piece
-          cur.shape.forEach(function (d) {
-            drawBlock(ctx, (cur.c + d[1]) * CELL, (cur.r + d[0]) * CELL, CELL, cur.tool, true);
-          });
-        }
-
-        // White flash on rows that are about to clear
-        if (clearRows) {
-          var t = Math.max(0, (clearUntil - performance.now()) / 260);
-          ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.7 * t).toFixed(2) + ')';
-          clearRows.forEach(function (row) { ctx.fillRect(0, row * CELL, W, CELL); });
-        }
-      }
-
-      function drawNext() {
-        nctx.clearRect(0, 0, 88, 88);
-        if (!nextT) return;
-        var S = 24;
-        var w = width(nextT.shape), h = height(nextT.shape);
-        var ox = (88 - w * S) / 2, oy = (88 - h * S) / 2;
-        nextT.shape.forEach(function (d) {
-          drawBlock(nctx, ox + d[1] * S, oy + d[0] * S, S, nextT, false);
-        });
-      }
-
-      // ---------- Main loop ----------
-      function frame(ts) {
-        if (state === 'playing') {
-          if (clearRows) {
-            if (ts >= clearUntil) finishClear();
-          } else {
-            // Gets faster each level, with a floor so it stays playable
-            var interval = Math.max(90, 800 - (level - 1) * 70);
-            acc += ts - last;
-            if (acc >= interval) {
-              acc = 0;
-              stepDown();
-            }
-          }
-        }
-        last = ts;
-        draw();
-        drawNext();
-        requestAnimationFrame(frame);
-      }
-
-      // ---------- Toolbox list ----------
-      TOOLS.forEach(function (t) {
-        var li = document.createElement('li');
-        var img = document.createElement('img');
-        img.src = logoUrl(t.logo);
-        img.alt = '';
-        var span = document.createElement('span');
-        span.textContent = t.name;
-        li.appendChild(img);
-        li.appendChild(span);
-        kitEl.appendChild(li);
-      });
-
-      // ---------- Input ----------
-      var KEYMAP = {
-        'ArrowLeft': 'left', 'ArrowRight': 'right', 'ArrowDown': 'down',
-        'ArrowUp': 'rotate', 'x': 'rotate', 'X': 'rotate',
-        ' ': 'drop', 'p': 'pause', 'P': 'pause'
-      };
-
-      win.addEventListener('keydown', function (e) {
-        var a = KEYMAP[e.key];
-        if (!a) return;
-        e.preventDefault();
-        if (state !== 'playing' && state !== 'paused') {
-          if (e.key === ' ' || e.key === 'Enter') start();
-          return;
-        }
-        act(a);
-      });
-
-      win.querySelectorAll('[data-act]').forEach(function (b) {
-        b.addEventListener('click', function () { act(b.dataset.act); });
-      });
-
-      pauseBtn.addEventListener('click', function () { act('pause'); });
-      resetBtn.addEventListener('click', start);
-      ovBtn.addEventListener('click', function () {
-        if (state === 'paused') togglePause();
-        else start();
-      });
-
+  layer.addEventListener('click', zoomOut);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') zoomOut();
+  });
+})();
       // ---------- Init ----------
       board = emptyBoard();
       nextT = randTool();
