@@ -1314,50 +1314,32 @@
     .timeline .meta { font-size: .82rem; color: var(--pink); margin-bottom: .2rem; }
     .timeline p { color: var(--muted); font-size: .92rem; margin: 0; }
 
- /* Certificate images and PDF card */
+/* Force the certificate cards to the wider size */
 .cert .badge.doc {
-  width: 220px;
-  height: auto;
+  display: block;
+  width: 220px !important;
+  height: auto !important;
   aspect-ratio: 4 / 3;
-  margin-bottom: .4rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  padding: 0;
   overflow: hidden;
-  background: var(--card);
-  box-shadow: var(--shadow);
   clip-path: none;
+  background: var(--card);
 }
 .cert .badge.doc img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 .cert .badge.pdf {
-  display: flex;
+  display: flex !important;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: .5rem;
   padding: 1rem;
-  text-decoration: none;
-  color: var(--tk-text, var(--text));
   background: linear-gradient(160deg, var(--cover), var(--cover-edge));
 }
-.cert .pdf-label {
-  font-size: .72rem;
-  letter-spacing: .2em;
-  font-weight: 600;
-  color: #fff;
-}
-.cert .pdf-title {
-  font-family: 'Pixelify Sans', monospace;
-  font-size: 1rem;
-  line-height: 1.3;
-  text-align: center;
-  color: #fff;
-}
-.cert .badge.doc:hover { border-color: var(--pink); }
-
     /*  CONTACT  */
     .contact-card {
       flex: none;
