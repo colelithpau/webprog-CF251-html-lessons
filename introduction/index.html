@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lith | CS Student</title>
+  <!-- CUSTOMIZE: your site title and description -->
+  <title>Lith | CS-Cybersec Student</title>
   <meta name="description" content="Personal portfolio of Lith." />
   <link rel="stylesheet" href="css/style.css?version=0.1">
   <link rel="stylesheet" href="css/colors.ts?version=0.1">
   <link rel="stylesheet" href="css/certifications.css" />
-
   <!-- Fonts: Pixelify Sans for headings, Caveat for handwritten notes, Inter for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,58 +16,15 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <!-- site name -->
-      <a href="#top" class="logo">lith.dev</a>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-          <li><a href="#about" class="active">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-        </ul>
-        <button class="theme-btn" id="themeBtn" type="button"
-                aria-label="Toggle light and dark mode" title="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-
-  <main id="top">
-    <div class="container">
-
-      <section class="hero" style="padding-bottom:0;">
-        <div>
-          <!-- name and role -->
-          <h1>Hi, I'm Lith</h1>
-          <p class="role">I am a <strong>Computer Science with specialization in Cybersecurity and Forensics Student</strong></p>
-          <div class="hero-buttons">
-            <a href="#contact" class="pill">Contact →</a>
-          </div>
-          <!-- a fun fact or note -->
-          <p class="note">You can call me Lith!</p>
-        </div>
-
-        <!-- Pixel-art heart drawn on a canvas by the script below -->
-        <canvas class="pixel-art" id="pixelArt" width="10" height="8" aria-hidden="true"></canvas>
-      </section>
-
-      <!--  ABOUT: NOTEBOOK  -->
-      <section id="about" style="padding-top:2rem;">
-        <div class="scene">
-
-             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- ========================= SVG SPRITE =========================
+       Sticker artwork and tech-stack icons are defined once here as
+       <symbol> elements and reused with <use>.
+       ============================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
 
-      <!-- Hello Kitty -->
+      <!-- ---------- Scrapbook stickers ---------- -->
       <symbol id="s-kitty" viewBox="0 0 100 100">
         <path d="M14 46 L12 10 L38 28 Z" fill="#fff" stroke="#e5d3da" stroke-width="2" stroke-linejoin="round"/>
         <path d="M86 46 L88 10 L62 28 Z" fill="#fff" stroke="#e5d3da" stroke-width="2" stroke-linejoin="round"/>
@@ -88,7 +45,6 @@
         </g>
       </symbol>
 
-      <!-- Kuromi -->
       <symbol id="s-kuromi" viewBox="0 0 100 100">
         <path d="M10 50 L6 8 L38 26 Z" fill="#3b3150" stroke="#2d2438" stroke-width="2" stroke-linejoin="round"/>
         <path d="M90 50 L94 8 L62 26 Z" fill="#3b3150" stroke="#2d2438" stroke-width="2" stroke-linejoin="round"/>
@@ -104,7 +60,6 @@
         <ellipse cx="75" cy="66" rx="4" ry="2.6" fill="#f49ac1"/>
       </symbol>
 
-      <!-- Cute bear -->
       <symbol id="s-bear" viewBox="0 0 100 100">
         <circle cx="22" cy="26" r="14" fill="#c98d5a"/>
         <circle cx="78" cy="26" r="14" fill="#c98d5a"/>
@@ -120,7 +75,6 @@
         <path d="M44 72 Q50 78 56 72" fill="none" stroke="#3d2b24" stroke-width="2.2" stroke-linecap="round"/>
       </symbol>
 
-      <!-- Retro camera -->
       <symbol id="s-camera" viewBox="0 0 100 100">
         <rect x="10" y="28" width="80" height="52" rx="8" fill="#f6d6df" stroke="#b97a8c" stroke-width="2"/>
         <rect x="30" y="18" width="24" height="12" rx="3" fill="#e88fa8"/>
@@ -132,13 +86,11 @@
         <rect x="72" y="36" width="10" height="8" rx="2" fill="#fff6c2"/>
       </symbol>
 
-      <!-- Star -->
       <symbol id="s-star" viewBox="0 0 100 100">
         <polygon points="50,4 61,38 96,38 68,59 79,94 50,72 21,94 32,59 4,38 39,38"
                  fill="#ffe38a" stroke="#f2c14e" stroke-width="3" stroke-linejoin="round"/>
       </symbol>
 
-      <!-- Watermelon slice -->
       <symbol id="s-watermelon" viewBox="0 0 100 100">
         <path d="M6 40 Q50 104 94 40 Z" fill="#3f9d5a"/>
         <path d="M9 41 Q50 100 91 41 Z" fill="#dff5d0"/>
@@ -150,45 +102,32 @@
         <ellipse cx="50" cy="70" rx="2" ry="3.5" fill="#2d2438"/>
       </symbol>
 
-      <!-- Kiwi -->
       <symbol id="s-kiwi" viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="44" fill="#7b5b3c"/>
         <circle cx="50" cy="50" r="39" fill="#9bcf5a"/>
         <circle cx="50" cy="50" r="31" fill="#d8ef8e"/>
         <circle cx="50" cy="50" r="12" fill="#f7f5d8"/>
         <g fill="#2d2a24">
-          <circle cx="74" cy="50" r="2.2"/>
-          <circle cx="70.8" cy="62" r="2.2"/>
-          <circle cx="62" cy="70.8" r="2.2"/>
-          <circle cx="50" cy="74" r="2.2"/>
-          <circle cx="38" cy="70.8" r="2.2"/>
-          <circle cx="29.2" cy="62" r="2.2"/>
-          <circle cx="26" cy="50" r="2.2"/>
-          <circle cx="29.2" cy="38" r="2.2"/>
-          <circle cx="38" cy="29.2" r="2.2"/>
-          <circle cx="50" cy="26" r="2.2"/>
-          <circle cx="62" cy="29.2" r="2.2"/>
-          <circle cx="70.8" cy="38" r="2.2"/>
+          <circle cx="74" cy="50" r="2.2"/><circle cx="70.8" cy="62" r="2.2"/>
+          <circle cx="62" cy="70.8" r="2.2"/><circle cx="50" cy="74" r="2.2"/>
+          <circle cx="38" cy="70.8" r="2.2"/><circle cx="29.2" cy="62" r="2.2"/>
+          <circle cx="26" cy="50" r="2.2"/><circle cx="29.2" cy="38" r="2.2"/>
+          <circle cx="38" cy="29.2" r="2.2"/><circle cx="50" cy="26" r="2.2"/>
+          <circle cx="62" cy="29.2" r="2.2"/><circle cx="70.8" cy="38" r="2.2"/>
         </g>
       </symbol>
 
-      <!-- Strawberry -->
       <symbol id="s-strawberry" viewBox="0 0 100 100">
         <path d="M50 92 C20 74 8 52 14 34 C20 18 40 14 50 26 C60 14 80 18 86 34 C92 52 80 74 50 92 Z" fill="#ff5f72"/>
         <path d="M30 22 L40 32 L50 26 L60 32 L70 22 L60 36 L50 30 L40 36 Z" fill="#6fbf73"/>
         <g fill="#ffe9a8">
-          <ellipse cx="34" cy="44" rx="1.6" ry="2.6"/>
-          <ellipse cx="50" cy="44" rx="1.6" ry="2.6"/>
-          <ellipse cx="66" cy="44" rx="1.6" ry="2.6"/>
-          <ellipse cx="42" cy="60" rx="1.6" ry="2.6"/>
-          <ellipse cx="58" cy="60" rx="1.6" ry="2.6"/>
-          <ellipse cx="30" cy="62" rx="1.6" ry="2.6"/>
-          <ellipse cx="70" cy="62" rx="1.6" ry="2.6"/>
-          <ellipse cx="50" cy="74" rx="1.6" ry="2.6"/>
+          <ellipse cx="34" cy="44" rx="1.6" ry="2.6"/><ellipse cx="50" cy="44" rx="1.6" ry="2.6"/>
+          <ellipse cx="66" cy="44" rx="1.6" ry="2.6"/><ellipse cx="42" cy="60" rx="1.6" ry="2.6"/>
+          <ellipse cx="58" cy="60" rx="1.6" ry="2.6"/><ellipse cx="30" cy="62" rx="1.6" ry="2.6"/>
+          <ellipse cx="70" cy="62" rx="1.6" ry="2.6"/><ellipse cx="50" cy="74" rx="1.6" ry="2.6"/>
         </g>
       </symbol>
 
-      <!-- Peach -->
       <symbol id="s-peach" viewBox="0 0 100 100">
         <path d="M56 22 Q72 2 88 10 Q74 28 56 22 Z" fill="#8bc98a"/>
         <path d="M50 92 C18 92 6 66 10 48 C14 28 32 18 50 26 C68 18 86 28 90 48 C94 66 82 92 50 92 Z" fill="#ffb3a1"/>
@@ -197,7 +136,6 @@
         <ellipse cx="72" cy="62" rx="6" ry="4" fill="#ff8f8f" opacity=".5"/>
       </symbol>
 
-      <!-- Cherries -->
       <symbol id="s-cherry" viewBox="0 0 100 100">
         <path d="M32 52 Q40 22 56 14" fill="none" stroke="#5b8c4a" stroke-width="3" stroke-linecap="round"/>
         <path d="M68 50 Q62 28 56 14" fill="none" stroke="#5b8c4a" stroke-width="3" stroke-linecap="round"/>
@@ -208,15 +146,105 @@
         <circle cx="61" cy="62" r="4" fill="#fff" opacity=".6"/>
       </symbol>
 
+      <!-- ---------- Tech stack icons (24x24, stroke-based) ---------- -->
+      <symbol id="i-sql" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="7" ry="3"/>
+        <path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/>
+        <path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>
+      </symbol>
+      <symbol id="i-nosql" viewBox="0 0 24 24">
+        <path d="M12 3l9 4.5-9 4.5-9-4.5z"/>
+        <path d="M3 12l9 4.5 9-4.5"/>
+        <path d="M3 16.5l9 4.5 9-4.5"/>
+      </symbol>
+      <symbol id="i-html" viewBox="0 0 24 24">
+        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
+      </symbol>
+      <symbol id="i-css" viewBox="0 0 24 24">
+        <path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>
+      </symbol>
+      <symbol id="i-git" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2"/>
+        <circle cx="6" cy="19" r="2"/>
+        <circle cx="18" cy="6" r="2"/>
+        <path d="M6 7v10M18 8c0 6-12 3-12 9"/>
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.4c0 .3.2.7.8.6A12 12 0 0012 .3z"/>
+      </symbol>
+      <symbol id="i-java" viewBox="0 0 24 24">
+        <path d="M7 10h9v4a4 4 0 01-4 4h-1a4 4 0 01-4-4z"/>
+        <path d="M16 11h1.5a2 2 0 010 4H16"/>
+        <path d="M9 3c1 1.2-.5 2 .5 3.2M13 3c1 1.2-.5 2 .5 3.2"/>
+      </symbol>
+      <symbol id="i-linux" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M7 9l3 3-3 3M12 16h5"/>
+      </symbol>
+      <symbol id="i-redis" viewBox="0 0 24 24">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+      </symbol>
+      <symbol id="i-python" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="10" height="8" rx="2"/>
+        <rect x="10" y="13" width="10" height="8" rx="2"/>
+      </symbol>
+
     </defs>
   </svg>
 
+  <!-- ========================= HEADER ========================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- CUSTOMIZE: your site name -->
+      <a href="#top" class="logo">laylalilly.dev</a>
 
-<!-- ABOUT: SCRAPBOOK NOTEBOOK -->
-      <main id="about" style="padding-top:1rem;">
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about" class="active">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#music">Music</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+
+        <button class="theme-btn" id="themeBtn" type="button"
+                aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+
+      <!-- ========================= HERO ========================= -->
+      <section class="hero" style="padding-bottom:0;">
+        <div>
+          <!-- CUSTOMIZE: your name and role -->
+          <h1>Hi, I'm Lilly</h1>
+          <p class="role">I am a <strong>Full-Stack Developer</strong></p>
+          <div class="hero-buttons">
+            <!-- CUSTOMIZE: link to your resume PDF -->
+            <a href="resume.pdf" class="pill">Resume →</a>
+            <a href="#contact" class="pill">Contact →</a>
+          </div>
+          <!-- CUSTOMIZE: a fun fact or note -->
+          <p class="note">(my real name is Layla, but I go by Lilly!)</p>
+        </div>
+
+        <canvas class="pixel-art" id="pixelArt" width="10" height="8" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- ========================= ABOUT: SCRAPBOOK NOTEBOOK ========================= -->
+      <section id="about" style="padding-top:1rem;">
         <div class="scene">
 
-          <!-- STICKERS -->
           <span class="sticker" style="top:-30px; right:6%; --r:9deg; --s:92px;">
             <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-camera"/></svg>
           </span>
@@ -254,19 +282,16 @@
             <svg class="sticker-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
           </span>
 
-          <!-- THE NOTEBOOK -->
           <div class="notebook">
             <div class="spread">
 
-              <!-- photo gallery -->
+              <!-- LEFT PAGE: photo gallery -->
               <div class="page page-left">
-                <!-- Swipe or use arrow keys here to browse the photos -->
                 <div class="stage" id="stage" tabindex="0" role="group"
                      aria-roledescription="carousel" aria-label="Photo gallery. Use the left and right arrow keys to browse.">
                   <figure class="polaroid">
                     <span class="tape tape-a" aria-hidden="true"></span>
                     <span class="tape tape-b" aria-hidden="true"></span>
-                    <!-- Click to open the lightbox -->
                     <button type="button" class="polaroid-open" id="openLightbox" aria-label="Enlarge photo">
                       <img id="polaroidImg" src="" alt="" />
                     </button>
@@ -282,17 +307,19 @@
                 <p class="counter" id="counter" aria-live="polite"></p>
               </div>
 
-              <!-- SPINE: spiral rings are generated by the script -->
               <div class="spine" id="spine" aria-hidden="true"></div>
 
-                <!--  introduction -->
+              <!-- RIGHT PAGE: handwritten note -->
+              <div class="page page-right">
+                <h2 class="handwriting-title">hi!</h2>
+                <!-- CUSTOMIZE: your introduction -->
                 <div class="handwriting">
                   <p>
                     I'm a cs student with specialization in cybersecurity and forensics
                     at NU - Asia Pacific College, passionate about developing innovative technologies that
                     make a real impact and are built to be used.
                   </p>
-                    <p style="margin-center: .6rem; text-align: center;">
+                  <p style="margin-top:.4rem;">
                     When I'm not programming, you'll probably find me traveling,
                     star gazing, playing musical instruments, or having quality time with my cat :)
                   </p>
@@ -302,13 +329,188 @@
             </div>
           </div>
         </div>
+      </section>
 
-    <section class="sk" id="skills" aria-labelledby="skTitle">
-      <div class="sk-wrap">
+      <!-- ========================= PROJECTS ========================= -->
+      <section id="projects">
+        <h2 class="section-title">Projects</h2>
 
-   <section class="sk" id="skills" aria-labelledby="skTitle">
-      <div class="wrap">
+        <div class="project-grid">
+          <!-- PROJECT CARD: copy this block for each project -->
+          <article class="card">
+            <img src="https://placehold.co/800x500/1c2540/f2a7bd?text=Project+One" alt="Project one screenshot" />
+            <div class="card-body">
+              <h3>Project One</h3>
+              <p>A short description of what this project does and what you built.</p>
+              <ul class="tags">
+                <li>React</li>
+                <li>Node.js</li>
+              </ul>
+            </div>
+          </article>
 
+          <article class="card">
+            <img src="https://placehold.co/800x500/2a1f35/a7d8c0?text=Project+Two" alt="Project two screenshot" />
+            <div class="card-body">
+              <h3>Project Two</h3>
+              <p>A short description of what this project does and what you built.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>AWS</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/800x500/1d2b3a/f2a7bd?text=Project+Three" alt="Project three screenshot" />
+            <div class="card-body">
+              <h3>Project Three</h3>
+              <p>A short description of what this project does and what you built.</p>
+              <ul class="tags">
+                <li>Pixel Art</li>
+                <li>Design</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================= TECH STACK: BLOCK BLAST ========================= -->
+      <section id="stack">
+        <h2 class="section-title">Tech Stack Block Blast</h2>
+        <p class="intro">Drag a piece onto the grid. Fill a full row or column to clear it. The pieces are my tools, grouped as they come up in my work.</p>
+
+        <div class="game-area">
+          <div class="board-wrap">
+            <div class="board" id="bbBoard" aria-label="Block Blast board"></div>
+            <div class="bb-over" id="bbOver" role="dialog" aria-label="Game over">
+              <div>
+                <h3>Out of space</h3>
+                <p>Final score: <span id="bbOverScore">0</span></p>
+                <button type="button" class="pill" data-bb-reset>Play again ↻</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="stats">
+              <div class="stat">Score<b id="bbScore">0</b></div>
+              <div class="stat">Best<b id="bbBest">0</b></div>
+              <div class="stat">Lines<b id="bbLines">0</b></div>
+              <div class="stat">Pieces<b id="bbPieces">3</b></div>
+            </div>
+
+            <div class="tray" id="bbTray" aria-label="Pieces to place"></div>
+
+            <button type="button" class="pill btn-reset" data-bb-reset>Reset ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= MUSIC BOX ========================= -->
+      <section id="music">
+        <h2 class="section-title">Music Box</h2>
+        <p class="intro">Covers drift around the box. Hover to pause and see the track. Click to play a preview or open it.</p>
+
+        <div class="music-box">
+          <div class="mb-stage" id="mbStage">
+            <div class="mb-hud">
+              <p class="mb-hud-title">music.exe</p>
+              <p>hover: pause · click: play / open</p>
+              <label>speed
+                <input type="range" id="mbSpeed" min=".2" max="2" step=".1" value="1" aria-label="Cover movement speed" />
+              </label>
+            </div>
+
+            <div class="mb-now" aria-live="polite">
+              <p class="mb-now-label" id="mbNowLabel">now hovering</p>
+              <p class="mb-now-title" id="mbNowTitle">hover a cover</p>
+              <p class="mb-now-sub" id="mbNowSub">click to play a preview or open</p>
+              <div class="mb-now-actions">
+                <button type="button" class="pill" id="mbPlay" hidden>▶ preview</button>
+                <a class="pill" id="mbOpen" target="_blank" rel="noopener" hidden>open ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-legend">
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#f2a7bd;">OPM / Indie</span>
+              <span class="mb-names"><strong>Nicole</strong> · <strong>SB19</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#b9a2d8;">R&amp;B / Soul</span>
+              <span class="mb-names"><strong>Frank Ocean</strong> · <strong>Brent Faiyaz</strong> · <strong>Daniel Caesar</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#a7dcc4;">Pop / Indie Pop / Alt</span>
+              <span class="mb-names"><strong>Clairo</strong> · <strong>LANY</strong> · <strong>Olivia Rodrigo</strong> · <strong>Joji</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#f7d56b;">Hip-Hop</span>
+              <span class="mb-names"><strong>Kanye West</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= EXPERIENCE ========================= -->
+      <section id="experience">
+        <h2 class="section-title">Experience</h2>
+
+        <!-- CUSTOMIZE: your work history, newest first -->
+        <ul class="timeline">
+          <li>
+            <p class="meta">2025 – Present</p>
+            <p class="role-title">Software Engineering Intern</p>
+            <p>Company name · Brief description of your responsibilities and wins.</p>
+          </li>
+          <li>
+            <p class="meta">2023 – 2024</p>
+            <p class="role-title">Research Assistant</p>
+            <p>University lab · Brief description of the research and tools you used.</p>
+          </li>
+        </ul>
+      </section>
+
+  <!-- CERTIFICATIONS -->
+<section id="skills">
+  <h2 class="section-title">Certifications &amp; Credentials</h2>
+
+  <div class="cert-row">
+
+    <div class="cert">
+      <a href="introduction/images/AI_ETHICS_CERT.png" target="_blank" rel="noopener" class="badge doc">
+        <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
+      </a>
+      <p class="name">AI Ethics</p>
+      <p class="org">Course Complete · 1 hr</p>
+    </div>
+    <div class="cert">
+      <a href="introduction/images/CLOUD_CERT.png" target="_blank" rel="noopener" class="badge doc">
+        <img src="images/CLOUD_CERT.png" alt="Understanding Cloud Computing course completion badge" loading="lazy" />
+      </a>
+      <p class="name">Understanding Cloud Computing</p>
+      <p class="org">Course Complete · 2 hr</p>
+    </div>
+    <div class="cert">
+      <a href="introduction/images/Java_Professional_Certificate.png" target="_blank" rel="noopener" class="badge doc">
+        <img src="images/Java_Professional_Certificate.png" alt="Java Foundations Professional Certificate by JetBrains" loading="lazy" />
+      </a>
+      <p class="name">Java Foundations Professional Certificate by JetBrains</p>
+      <p class="org">LinkedIn Learning · Jan 31, 2026</p>
+    </div>
+    <div class="cert">
+      <a href="introduction/images/certificate.png" target="_blank" rel="noopener" class="badge doc">
+        <img src="images/certificate.png" alt="AWS Community Day Philippines 2026 certificate of participation" loading="lazy" />
+      </a>
+      <p class="name">AWS Community Day Philippines 2026</p>
+      <p class="org">Certificate of Participation</p>
+    </div>
+
+  </div>
+</section>
+     
         <header class="sk-head">
           <span class="kicker">my toolkit</span>
           <h1 id="skTitle">Skills</h1>
@@ -447,43 +649,6 @@
         </ul>
       </section>
 
-<!-- CERTIFICATIONS -->
-<section id="skills">
-  <h2 class="section-title">Certifications &amp; Credentials</h2>
-
-  <div class="cert-row">
-
-    <div class="cert">
-      <a href="introduction/images/AI_ETHICS_CERT.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
-      </a>
-      <p class="name">AI Ethics</p>
-      <p class="org">Course Complete · 1 hr</p>
-    </div>
-    <div class="cert">
-      <a href="introduction/images/CLOUD_CERT.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/CLOUD_CERT.png" alt="Understanding Cloud Computing course completion badge" loading="lazy" />
-      </a>
-      <p class="name">Understanding Cloud Computing</p>
-      <p class="org">Course Complete · 2 hr</p>
-    </div>
-    <div class="cert">
-      <a href="introduction/images/Java_Professional_Certificate.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/Java_Professional_Certificate.png" alt="Java Foundations Professional Certificate by JetBrains" loading="lazy" />
-      </a>
-      <p class="name">Java Foundations Professional Certificate by JetBrains</p>
-      <p class="org">LinkedIn Learning · Jan 31, 2026</p>
-    </div>
-    <div class="cert">
-      <a href="introduction/images/certificate.png" target="_blank" rel="noopener" class="badge doc">
-        <img src="images/certificate.png" alt="AWS Community Day Philippines 2026 certificate of participation" loading="lazy" />
-      </a>
-      <p class="name">AWS Community Day Philippines 2026</p>
-      <p class="org">Certificate of Participation</p>
-    </div>
-
-  </div>
-</section>
 
     </div>
   </main>
