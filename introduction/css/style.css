@@ -1581,3 +1581,25 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ==========================================================
+   18. DARK MODE: pure black background
+   ========================================================== */
+
+[data-theme="dark"],
+[data-theme="dark"] body {
+  --bg: #000000;
+  --bg-2: #0a0a0a;
+  --card: #111111;
+  --line: #262626;
+}
+
+[data-theme="dark"] body {
+  background-color: #000000;
+  background-image: none;
+}
+
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .site-footer {
+  background: #0a0a0a;
+}
