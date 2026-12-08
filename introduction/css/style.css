@@ -605,6 +605,15 @@ h1, h2, h3, h4 {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-5px); }
 }
+/* Photo stickers (webp images) */
+.sticker-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3));
+  animation: sticker-float 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
 
 /* Photo lightbox (a <div> toggled with .open) */
 .lightbox {
