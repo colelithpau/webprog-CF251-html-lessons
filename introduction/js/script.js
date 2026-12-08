@@ -139,6 +139,13 @@
       });
       if (isOpen()) showInLightbox();
     }
+     var PHOTOS = [
+  { src: 'images/scrapbook/selfie.jpeg',     alt: 'Selfie in a floral top', caption: 'mood of the day' },
+  { src: 'images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
+  { src: 'images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
+  { src: 'images/scrapbook/taal-view.jpeg',  alt: 'View of Taal Lake from the hills', caption: 'Taal view' },
+  { src: 'images/scrapbook/beach-dress.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+];
 
     function openLightbox() {
       lastFocus = document.activeElement;
