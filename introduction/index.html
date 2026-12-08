@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CUSTOMIZE: site title and description -->
+  <!-- site title and description -->
   <title>Lith | CS Cybersecurity Student</title>
   <meta name="description" content="Portfolio of Lith, a computer science student specializing in cybersecurity and forensics." />
 
@@ -12,12 +12,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;500;600&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Stylesheets: main theme first, then feature styles that override it -->
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=0.2" />
   <link rel="stylesheet" href="css/albums.css" />
   <link rel="stylesheet" href="css/certifications.css" />
 
-  <!-- Apply the saved theme before paint so there is no flash -->
   <script>
     (function () {
       var saved = null;
@@ -28,10 +27,6 @@
 </head>
 
 <body>
-
-  <!-- ============================================================
-       SVG SPRITE: sticker artwork, used with <use href="#id">
-       ============================================================ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="s-kitty" viewBox="0 0 100 100">
@@ -160,7 +155,6 @@
        ============================================================ -->
   <header class="site-header">
     <div class="container nav">
-      <!-- CUSTOMIZE: your site name -->
       <a href="#top" class="logo">laylalilly<span>.</span>dev</a>
 
       <div class="nav-right">
@@ -195,12 +189,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <!-- CUSTOMIZE: name and role -->
           <h1>Hi, I'm <span class="accent">Lith</span></h1>
-          <p class="role">I'm a <strong>Full-Stack Developer</strong> and cybersecurity student.</p>
+          <p class="role">I'm a <strong>Computer Science</strong> with specialization in cybersecurity and forensics student.</p>
           <div class="hero-buttons">
-            <!-- CUSTOMIZE: link to your resume PDF -->
-            <a href="resume.pdf" class="pill">Resume →</a>
             <a href="#contact" class="pill">Contact →</a>
           </div>
           <p class="note">(my real name is Juliane Lith Nicole Paulo, but I go by Lith!)</p>
@@ -211,18 +202,16 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         ABOUT: scrapbook notebook with photo gallery
-         ============================================================ -->
+    <!--  ABOUT: scrapbook notebook with photo gallery -->
     <section id="about" class="section">
       <div class="container">
         <header class="section-head">
           <span class="kicker">about me</span>
-          <h2>A little scrapbook</h2>
+          <h2>✦ ₊ ⊹ my mini scrapbook ⊹ ₊ ✦</h2>
         </header>
 
         <div class="scene">
-          <!-- Stickers: decorative, ignore clicks, sit in the margins -->
+          <!-- Stickers -->
           <span class="sticker" style="top:-30px; right:6%; --r:9deg; --s:92px;">
             <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-camera"/></svg>
           </span>
@@ -329,10 +318,8 @@
 
               <div class="spine" id="spine" aria-hidden="true"></div>
 
-              <!-- Right page: handwritten note -->
               <div class="page page-right">
                 <h3 class="handwriting-title">hi!</h3>
-                <!-- CUSTOMIZE: your introduction -->
                 <div class="handwriting">
                   <p>
                     I'm a CS student specializing in cybersecurity and forensics at NU, Asia Pacific College.
@@ -367,9 +354,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         TOOLBOX: block puzzle game with the seven tools
-         ============================================================ -->
+    <!--  TOOLBOX: block puzzle game with the seven tools-->
     <section id="toolbox" class="section">
       <div class="container">
         <header class="section-head">
@@ -433,9 +418,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         MUSIC: floating covers and album browser
-         ============================================================ -->
+    <!-- MUSIC: floating covers and album browser -->
     <section id="music" class="section">
       <div class="container">
         <header class="section-head">
@@ -512,9 +495,7 @@
       </dialog>
     </section>
 
-    <!-- ============================================================
-         PROJECTS
-         ============================================================ -->
+    <!--  PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
         <header class="section-head">
@@ -523,7 +504,6 @@
         </header>
 
         <div class="project-grid">
-          <!-- CUSTOMIZE: copy one <article> per project -->
           <article class="card project">
             <img src="https://placehold.co/800x500/1c2540/f2a7bd?text=SensorySync" alt="SensorySync project screenshot" />
             <div class="card-body">
@@ -574,8 +554,6 @@
           <span class="kicker">my journey</span>
           <h2>Experience</h2>
         </header>
-
-        <!-- CUSTOMIZE: newest first -->
         <ul class="timeline">
           <li>
             <div class="card exp">
@@ -588,11 +566,8 @@
         </ul>
       </div>
     </section>
-
-    <!-- ============================================================
-         CERTIFICATIONS
-         Images live in the images/ folder, next to index.html.
-         ============================================================ -->
+    <!--  CERTIFICATIONS
+         Images live in the images/ folder, next to index.html. -->
     <section id="certifications" class="section">
       <div class="container">
         <header class="section-head">
@@ -601,7 +576,6 @@
         </header>
 
         <div class="cert-row">
-          <!-- CUSTOMIZE: course name and hours -->
           <article class="cert">
             <a href="images/AI_ETHICS_CERT.png" target="_blank" rel="noopener" class="badge doc course">
               <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
@@ -659,24 +633,20 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         CONTACT
-         ============================================================ -->
+    <!--  CONTACT -->
     <section id="contact" class="section">
       <div class="container">
         <div class="card contact-card">
           <h2>Let's connect</h2>
           <!-- CUSTOMIZE: your email -->
-          <a href="mailto:hello@yourdomain.com" class="pill">hello@yourdomain.com</a>
+          <a href="mailto:jppaulo@student.apc.edu.ph" class="pill">jppaulo@student.apc.edu.ph</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================================
-       ZOOM OVERLAY (skills) and PHOTO LIGHTBOX (about)
-       ============================================================ -->
+  <!-- ZOOM OVERLAY (skills) and PHOTO LIGHTBOX (about) -->
   <div class="zoom" id="zoom" aria-hidden="true">
     <div class="zoom-card" id="zoomCard" role="dialog" aria-modal="true"></div>
   </div>
@@ -694,25 +664,20 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
+  <!--  FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <!-- CUSTOMIZE: name -->
-        <strong>Made with JLNP</strong>
+        <strong>made with ♥</strong>
         <span>© <span id="year"></span> Lith. All rights reserved.</span>
       </div>
-
       <a href="#top" class="to-top" aria-label="Back to top">
         <span class="circle">
           <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </span>
         back to top
       </a>
-
-      <!-- CUSTOMIZE: your profile links -->
+      <!-- profile links -->
       <ul class="socials">
         <li>
           <a href="https://github.com/colelithpau" rel="noopener" aria-label="GitHub">
@@ -728,9 +693,7 @@
     </div>
   </footer>
 
-  <!-- ============================================================
-       SCRIPTS (at the end so the page loads first)
-       ============================================================ -->
+  <!--   SCRIPTS (at the end so the page loads first) -->
   <script src="js/albums.js"></script>
   <script src="js/script.js"></script>
 
