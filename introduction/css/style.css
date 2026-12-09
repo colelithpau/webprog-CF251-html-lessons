@@ -1603,3 +1603,22 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 [data-theme="dark"] .site-footer {
   background: #0a0a0a;
 }
+
+.divider-art {
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  margin: -1.5rem 0 .5rem;
+}
+.divider-art img {
+  width: min(680px, 100%);
+  height: auto;
+  opacity: .85;
+  filter: drop-shadow(0 0 6px rgba(201, 76, 116, .15));
+}
+
+/* The original art is pink, so it is slightly dimmed in dark mode */
+[data-theme="dark"] .divider-art img {
+  opacity: .7;
+  filter: brightness(1.1) drop-shadow(0 0 6px rgba(242, 167, 189, .2));
+}
