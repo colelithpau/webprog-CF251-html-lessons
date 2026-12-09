@@ -11,10 +11,8 @@
    ========================================================== */
 
 
-/* ==========================================================
-   1. THEME VARIABLES
-   Dark is the default. [data-theme="light"] overrides it.
-   ========================================================== */
+/*  1. THEME VARIABLES
+   Dark is the default. [data-theme="light"] overrides it.  */
 :root {
   /* Base colors */
   --bg:         #0b0f1c;
@@ -67,10 +65,7 @@
   --tape-b:     #d9c6f0;
 }
 
-
-/* ==========================================================
-   2. BASE
-   ========================================================== */
+/*  2. BASE */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
@@ -180,9 +175,7 @@ h1, h2, h3, h4 {
 .card:hover { transform: translateY(-3px); border-color: var(--pink); }
 
 
-/* ==========================================================
-   3. NAVIGATION
-   ========================================================== */
+/*  3. NAVIGATION */
 .site-header {
   position: sticky;
   top: 0;
@@ -256,9 +249,7 @@ h1, h2, h3, h4 {
 [data-theme="light"] .theme-btn .icon-sun { display: block; }
 
 
-/* ==========================================================
-   4. HERO
-   ========================================================== */
+/*  4. HERO */
 .hero { padding: 3.5rem 0 1rem; }
 
 .hero-grid {
@@ -299,10 +290,7 @@ h1, h2, h3, h4 {
   50%      { transform: translateY(-6px); }
 }
 
-
-/* ==========================================================
-   5. ABOUT: SCRAPBOOK NOTEBOOK
-   ========================================================== */
+/* 5. ABOUT: SCRAPBOOK NOTEBOOK */
 .scene {
   position: relative;
   padding: 3.5rem 2.5rem;
@@ -708,9 +696,7 @@ h1, h2, h3, h4 {
 @keyframes pop  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 
 
-/* ==========================================================
-   6. TOOLBOX GAME
-   ========================================================== */
+/* 6. TOOLBOX GAME */
 .game {
   display: flex;
   flex-wrap: wrap;
@@ -842,9 +828,7 @@ kbd {
 .toolbox-list img { width: 28px; height: 28px; flex: none; }
 
 
-/* ==========================================================
-   7. MUSIC BOX (floating covers)
-   ========================================================== */
+/*  7. MUSIC BOX (floating covers) */
 .music-box {
   margin-bottom: 2.5rem;
   border: 1px solid var(--line);
@@ -969,9 +953,7 @@ kbd {
 .mb-names strong { color: var(--text); font-weight: 600; }
 
 
-/* ==========================================================
-   8. ALBUM BROWSER
-   ========================================================== */
+/*   8. ALBUM BROWSER */
 .al-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1104,9 +1086,7 @@ kbd {
 .al-tracks li.is-playing a { color: var(--pink); font-weight: 600; }
 
 
-/* ==========================================================
-   9. PROJECTS
-   ========================================================== */
+/* 9. PROJECTS */
 .project-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1158,9 +1138,7 @@ kbd {
 .project-links a:hover { color: var(--pink-deep); text-decoration: underline; }
 
 
-/* ==========================================================
-   10. EXPERIENCE
-   ========================================================== */
+/*  10. EXPERIENCE */
 .timeline {
   max-width: 760px;
   margin: 0 auto;
@@ -1196,9 +1174,7 @@ kbd {
 .desc { font-size: .93rem; color: var(--muted); margin-top: .5rem; }
 
 
-/* ==========================================================
-   11. CERTIFICATIONS
-   ========================================================== */
+/*  11. CERTIFICATIONS */
 .cert-row {
   display: flex;
   flex-wrap: wrap;
@@ -1252,11 +1228,9 @@ kbd {
 .cert .org { font-size: .8rem; color: var(--muted); }
 
 
-/* ==========================================================
-   12. SKILLS: 3D SPHERE + TOOL CARDS
+/*  12. SKILLS: 3D SPHERE + TOOL CARDS
    The sphere is scoped to #skills so it doesn't affect the
-   scrapbook .scene in the About section.
-   ========================================================== */
+   scrapbook .scene in the About section. */
 #skills .scene {
   height: 380px;
   max-width: 620px;
@@ -1374,9 +1348,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .grid .card small { display: block; font-size: .78rem; color: var(--muted); }
 
 
-/* ==========================================================
-   13. ZOOM OVERLAY (skills)
-   ========================================================== */
+/*  13. ZOOM OVERLAY (skills) */
 .zoom {
   position: fixed;
   inset: 0;
@@ -1447,9 +1419,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 }
 
 
-/* ==========================================================
-   14. CONTACT
-   ========================================================== */
+/*  14. CONTACT */
 .contact-card {
   max-width: 520px;
   margin: 0 auto;
@@ -1465,9 +1435,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .contact-card .pill:hover { background: #2b1a24; color: #fff; }
 
 
-/* ==========================================================
-   15. FOOTER
-   ========================================================== */
+/*  15. FOOTER */
 .site-footer {
   margin-top: auto;
   padding: 1.6rem 0;
@@ -1533,9 +1501,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .socials svg { width: 17px; height: 17px; fill: currentColor; }
 
 
-/* ==========================================================
-   16. RESPONSIVE
-   ========================================================== */
+/* 16. RESPONSIVE */
 .hide-mobile { display: block; }
 
 @media (max-width: 760px) {
@@ -1570,9 +1536,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   .hero h1 { font-size: 2.3rem; }
 }
 
-/* ==========================================================
-   17. REDUCED MOTION
-   ========================================================== */
+/* 17. REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -1582,9 +1546,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ==========================================================
-   18. DARK MODE: pure black background
-   ========================================================== */
+/*  18. DARK MODE: pure black background */
 
 [data-theme="dark"],
 [data-theme="dark"] body {
@@ -1617,8 +1579,22 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   filter: drop-shadow(0 0 6px rgba(201, 76, 116, .15));
 }
 
-/* The original art is pink, so it is slightly dimmed in dark mode */
 [data-theme="dark"] .divider-art img {
   opacity: .7;
   filter: brightness(1.1) drop-shadow(0 0 6px rgba(242, 167, 189, .2));
+}
+
+/* CUSTOM CURSOR (pink heart) */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z' fill='%23f2a7bd' stroke='%23b03d62' stroke-width='1'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* Links and buttons use the same heart, so the hover state still shows */
+a, button, [role="button"], .cover, .tile, .al-card, .card {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z' fill='%23e47f9d' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E") 12 12, pointer;
+}
+
+/* Text fields keep the normal I-beam so typing stays easy */
+input, textarea {
+  cursor: text;
 }
