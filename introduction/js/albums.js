@@ -40,15 +40,15 @@
 
     { artist: 'caesar', title: 'Freudian', year: 'Album',
       cover: 'https://placehold.co/400x400/e58fa6/2b1a24?text=Freudian',
-      tracks: slots(14, ['Get You', 'Best Part (feat. H.E.R.)']) },
+      tracks: slots(14, ['Get You', 'Best Part (feat. H.E.R.)', 'Hold Me Down', 'Neu Roses', 'Loose', 'We Find Love', 'Blessed', 'Transoform', 'Freudian']) },
 
     { artist: 'clairo', title: 'Immunity', year: 'Debut studio album',
-      cover: 'https://placehold.co/400x400/a7dcc4/2b1a24?text=Immunity', tracks: slots(11, ['Sofia', 'Bags']) },
+      cover: 'https://placehold.co/400x400/a7dcc4/2b1a24?text=Immunity', tracks: slots(11, ['Sofia', 'Bags', 'Closer to you', 'North', 'Softly', 'White Flag', 'Feel Something']) },
     { artist: 'clairo', title: 'Sling', year: 'Second studio album',
       cover: 'https://placehold.co/400x400/f6e7a8/2b1a24?text=Sling', tracks: slots(10, ['Blouse']) },
     { artist: 'clairo', title: 'Charm', year: '2024 · Third studio album · Clairo Records',
       cover: 'https://placehold.co/400x400/f9c6d6/2b1a24?text=Charm',
-      tracks: slots(10, ['Sexy to Someone', 'Nomad', 'Juna']) }
+      tracks: slots(10, ['Sexy to Someone', 'Nomad', 'Juna', 'Second Nature', 'Slow Dance', 'Echo', 'Glory of the Snow']) }
   ];
 
   var grid = document.getElementById('alGrid');
