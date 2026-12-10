@@ -1590,13 +1590,9 @@ html, body {
 
 /* Links and buttons use the same cat so the hover state still shows */
 a, button, [role="button"], .cover, .tile, .al-card, .card {
-  cursor: url("introduction/favicon.png") 16 16, pointer;
+  cursor: url("images/cat-cursor.svg") 16 16, pointer;
 }
 
-/* Text fields keep the normal I-beam so typing stays easy */
-input, textarea {
-  cursor: text;
-}
 /* Text fields keep the normal I-beam so typing stays easy */
 input, textarea {
   cursor: text;
