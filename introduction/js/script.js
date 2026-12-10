@@ -879,6 +879,206 @@
     update();
   }
 
+/* ---------- 9. Typing test (Ctrl + Shift + T) ---------- */
+function initTyping() {
+  var root = $('tt');
+  if (!root) return;
+
+  var WORD_LIST = (
+    'the quick brown fox jumps over lazy dog and then runs far into the ' +
+    'quiet forest where small birds sing softly every morning light falls ' +
+    'through leaves while a river moves slowly past old stones and tall ' +
+    'trees keep watch over the valley people walk home with bread and ' +
+    'stories about rain coffee code music cats stars and little dreams'
+  ).split(' ');
+
+  var panel = root.querySelector('.tt-panel');
+  var modes = root.querySelectorAll('.tt-mode');
+  var wordsEl = $('ttWords');
+  var input = $('ttInput');
+  var timeEl = $('ttTime');
+  var wpmEl = $('ttWpm');
+  var accEl = $('ttAcc');
+  var result = $('ttResult');
+  var resBig = $('ttResBig');
+  var resSub = $('ttResSub');
+
+  var duration = 30, words = [], typed = '', started = false;
+  var startTime = 0, timer = null, open = false;
+  var correct = 0, wrong = 0, totalTyped = 0;
+
+  function shuffleWords() {
+    var pool = WORD_LIST.slice(), out = [];
+    while (out.length < 120) {
+      var i = Math.floor(Math.random() * pool.length);
+      out.push(pool[i]);
+    }
+    return out;
+  }
+
+  function render() {
+    wordsEl.innerHTML = '';
+    words.forEach(function (w) {
+      var span = document.createElement('span');
+      span.className = 'w';
+      w.split('').forEach(function (ch) {
+        var c = document.createElement('span');
+        c.className = 'ch';
+        c.textContent = ch;
+        span.appendChild(c);
+      });
+      wordsEl.appendChild(span);
+    });
+    paint();
+  }
+
+  // Colors each typed character and moves the caret
+  function paint() {
+    var chars = wordsEl.querySelectorAll('.ch');
+    var full = words.join(' ');
+    var pos = typed.length;
+    chars.forEach(function (c) { c.className = 'ch'; });
+
+    var idx = 0;
+    words.forEach(function (w, wi) {
+      for (var i = 0; i < w.length; i++, idx++) {
+        if (idx < typed.length) {
+          chars[idx].classList.add(typed[idx] === full[idx] ? 'ok' : 'bad');
+        }
+      }
+      idx++;
+    });
+    if (pos < chars.length) chars[pos].classList.add('cur');
+
+    // Keep the current word near the top of the box
+    var cur = chars[pos];
+    if (cur) {
+      var lineTop = cur.offsetTop;
+      wordsEl.scrollTop = Math.max(0, lineTop - wordsEl.offsetHeight / 3);
+    }
+  }
+
+  function stats() {
+    var elapsed = started ? (Date.now() - startTime) / 60000 : 0;
+    var wpm = elapsed > 0 ? Math.round((correct / 5) / elapsed) : 0;
+    var acc = totalTyped ? Math.round((correct / totalTyped) * 100) : 100;
+    wpmEl.textContent = wpm;
+    accEl.textContent = acc + '%';
+  }
+
+  function reset() {
+    clearInterval(timer);
+    timer = null;
+    words = shuffleWords();
+    typed = '';
+    started = false;
+    correct = 0; wrong = 0; totalTyped = 0;
+    timeEl.textContent = duration;
+    wpmEl.textContent = 0;
+    accEl.textContent = '100%';
+    result.hidden = true;
+    input.value = '';
+    render();
+  }
+
+  function finish() {
+    clearInterval(timer);
+    timer = null;
+    started = false;
+    var minutes = duration / 60;
+    var wpm = Math.round((correct / 5) / minutes);
+    var acc = totalTyped ? Math.round((correct / totalTyped) * 100) : 100;
+    resBig.textContent = wpm + ' wpm';
+    resSub.textContent = 'accuracy ' + acc + '%  ·  ' + correct + ' correct  ·  ' + wrong + ' wrong';
+    result.hidden = false;
+  }
+
+  function startTimer() {
+    started = true;
+    startTime = Date.now();
+    var end = startTime + duration * 1000;
+    timer = setInterval(function () {
+      var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      timeEl.textContent = left;
+      stats();
+      if (left <= 0) finish();
+    }, 250);
+  }
+
+  // Recount correct and wrong keystrokes from scratch
+  function recount() {
+    var full = words.join(' ');
+    correct = 0; wrong = 0;
+    for (var i = 0; i < typed.length; i++) {
+      if (typed[i] === full[i]) correct++;
+      else wrong++;
+    }
+    totalTyped = typed.length;
+  }
+
+  function openTest() {
+    open = true;
+    root.hidden = false;
+    reset();
+    input.focus();
+  }
+
+  function closeTest() {
+    open = false;
+    root.hidden = true;
+    clearInterval(timer);
+    timer = null;
+  }
+
+  input.addEventListener('input', function () {
+    if (!open || result.hidden === false) return;
+    if (!started) startTimer();
+    typed = input.value;
+    recount();
+    paint();
+    stats();
+    // Finish early if the whole text has been typed
+    if (typed.length >= words.join(' ').length) {
+      finish();
+    }
+  });
+
+  // Keep the caret in the hidden input
+  root.addEventListener('click', function (e) {
+    if (e.target === root || panel.contains(e.target)) input.focus();
+  });
+
+  modes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      modes.forEach(function (m) { m.classList.toggle('is-on', m === b); });
+      duration = +b.dataset.time;
+      reset();
+      input.focus();
+    });
+  });
+
+  $('ttClose').addEventListener('click', closeTest);
+  $('ttAgain').addEventListener('click', function () { reset(); input.focus(); });
+
+  // Shortcut: hold Ctrl + Shift, then press T
+  var ctrlShift = false;
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'T' || e.key === 't')) {
+      e.preventDefault();
+      open ? closeTest() : openTest();
+      return;
+    }
+    if (!open) return;
+    if (e.key === 'Escape') { closeTest(); return; }
+    // Tab + Enter restarts, as in Monkeytype
+    if (e.key === 'Tab') { e.preventDefault(); ctrlShift = true; return; }
+    if (e.key === 'Enter' && ctrlShift) { e.preventDefault(); reset(); input.focus(); ctrlShift = false; }
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.key === 'Tab') ctrlShift = false;
+  });
+}
+
   /* ---------- Init ---------- */
   function init() {
     initTheme();
