@@ -9,10 +9,7 @@
    5. About notebook     10. Experience         15. Responsive
                          Certifications, Skills and motion below
    ========================================================== */
-
-
-/*  1. THEME VARIABLES
-   Dark is the default. [data-theme="light"] overrides it.  */
+/*  1. THEME VARIABLES / Dark is the default. [data-theme="light"] overrides it.  */
 :root {
   /* Base colors */
   --bg:         #0b0f1c;
@@ -1011,80 +1008,6 @@ kbd {
   font-size: 1.05rem;
 }
 .al-card-sub { margin-top: .2rem; font-size: .8rem; color: var(--muted); }
-
-/* Album detail dialog */
-.al-dialog {
-  position: relative;
-  width: min(740px, 94vw);
-  max-height: 88vh;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
-  color: var(--text);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
-}
-.al-dialog::backdrop {
-  background: rgba(8, 6, 14, .72);
-  backdrop-filter: blur(4px);
-}
-.al-close {
-  position: absolute;
-  top: .8rem;
-  right: .8rem;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--line);
-  color: var(--text);
-  font-size: 1.3rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.al-close:hover { background: var(--pink); color: var(--bg); }
-
-.al-detail { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.al-detail-cover {
-  width: 200px;
-  max-width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-}
-.al-detail-info { flex: 1 1 260px; min-width: 0; }
-.al-detail-info h3 {
-  font-size: 1.7rem;
-  color: var(--pink);
-  margin: .2rem 0;
-}
-.al-eyebrow {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--leaf);
-}
-.al-meta { font-size: .85rem; color: var(--muted); margin-bottom: .8rem; }
-
-.al-tracks {
-  list-style: none;
-  max-height: 340px;
-  overflow-y: auto;
-  font-size: .92rem;
-}
-.al-tracks li {
-  padding: .42rem .3rem;
-  border-bottom: 1px dashed var(--line);
-  border-radius: 6px;
-  transition: background-color .2s ease;
-}
-.al-tracks li:hover { background: color-mix(in oklab, var(--pink) 10%, transparent); }
-.al-tracks a { color: var(--text); }
-.al-tracks a:hover { color: var(--pink); }
-.al-tracks li.is-playing a { color: var(--pink); font-weight: 600; }
-
 
 /* 9. PROJECTS */
 .project-grid {
