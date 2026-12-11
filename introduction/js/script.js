@@ -1079,6 +1079,85 @@ function initTyping() {
   });
 }
 
+   /* ---------- Hero name: cipher decode effect ---------- */
+function initHeroScramble() {
+  var h1 = document.querySelector('.hero h1');
+  if (!h1 || reduceMotion) return;
+
+  // Read the heading's text, keeping the .accent span for "Lith"
+  var segments = [];
+  h1.childNodes.forEach(function (node) {
+    if (node.nodeType === 3) {
+      segments.push({ text: node.textContent, accent: false });
+    } else if (node.classList && node.classList.contains('accent')) {
+      segments.push({ text: node.textContent, accent: true });
+    }
+  });
+
+  var original = h1.innerHTML;
+  var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
+  var CIPHER = '?>!_]=-/\\#*<>[]{}+%';
+  var DURATION = 1400;
+  var running = false;
+
+  function randomCipher() {
+    return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
+  }
+
+  // Draw the heading for a progress value from 0 to 1
+  function draw(progress) {
+    h1.textContent = '';
+    var index = 0;
+
+    segments.forEach(function (seg) {
+      var parent = h1;
+      if (seg.accent) {
+        parent = document.createElement('span');
+        parent.className = 'accent';
+        h1.appendChild(parent);
+      }
+      for (var i = 0; i < seg.text.length; i++, index++) {
+        var ch = seg.text.charAt(i);
+        var span = document.createElement('span');
+        var resolved = index < Math.floor(progress * total);
+        if (ch === ' ' || resolved) {
+          span.textContent = ch;
+        } else {
+          span.textContent = randomCipher();
+          span.style.opacity = '.7';
+        }
+        parent.appendChild(span);
+      }
+    });
+  }
+
+  function run() {
+    if (running) return;
+    running = true;
+    var startTime = null;
+
+    function step(ts) {
+      if (startTime === null) startTime = ts;
+      var progress = Math.min(1, (ts - startTime) / DURATION);
+      if (progress < 1) {
+        draw(progress);
+        requestAnimationFrame(step);
+      } else {
+        h1.innerHTML = original;
+        running = false;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Start with the cipher on screen, then decode
+  draw(0);
+  run();
+
+  // Replay the decode when the visitor hovers over the name
+  h1.addEventListener('mouseenter', run);
+}
+
   /* ---------- Init ---------- */
   function init() {
     initTheme();
@@ -1092,10 +1171,24 @@ function initTyping() {
     initSkills();
     initNav();
   }
+   function init() {
+     initTheme();
+     initYear();
+     initPixelArt();
+     initRings();
+     initScrapbook();
+     initFunFacts();
+     initGame();
+     initMusic();
+     initSkills();
+     initNav();
+     initTyping();
+     initHeroScramble();
+}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
-  }
+  }   
 })();
