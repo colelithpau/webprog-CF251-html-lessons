@@ -12,7 +12,7 @@
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. Helpers ---------- */
+  /*  1. Helpers  */
   function $(id) { return document.getElementById(id); }
 
   function storeGet(key) {
@@ -43,7 +43,7 @@
     return img;
   }
 
-  /* ---------- 2. Theme, footer, hero, rings ---------- */
+  /* 2. Theme, footer, hero, rings */
   function initTheme() {
     var root = document.documentElement;
     $('themeBtn').addEventListener('click', function () {
@@ -83,7 +83,7 @@
     }
   }
 
-  /* ---------- 3. Scrapbook photos + lightbox ---------- */
+  /* 3. Scrapbook photos  */
   // Replace these with your own photos. src can be a file path like "images/photo1.jpg".
   var PHOTOS = [
     { src: 'https://placehold.co/800x1000/f9c6d6/5b4150?text=Photo+1', alt: 'Photo 1', caption: 'first day of summer' },
@@ -200,14 +200,15 @@
     go(0);
   }
 
-  /* ---------- 4. Fun facts ---------- */
+  /* 4. Fun facts */
   // Placeholder facts. Edit these to say something about you.
   var FUN_FACTS = [
     'I think the best part of a project is the first time it finally runs.',
     'My cat is basically my project manager.',
-    'Pixel art is my favorite way to unwind after a long coding day.',
+    'Walking outside is my favorite way to unwind after a study session.',
     'I will always pick a window seat for the view.',
     'I can stargaze for hours and still want to stay out longer.'
+    'I join 8 organizations during my freshman year'
   ];
 
   function initFunFacts() {
@@ -220,8 +221,8 @@
     next();
   }
 
-  /* ---------- 5. Toolbox game ---------- */
-  // The seven blocks in the puzzle. shape is a list of [row, col] cells.
+  /* 5. Toolbox game  */
+ 
   var GAME_TOOLS = [
     { name: 'HTML', label: 'HTML', color: '#ffd9c9', edge: '#e34f26',
       logo: '<path d="M3 2l1.8 17.2L12 22l7.2-2.8L21 2z" fill="#e34f26"/><text x="12" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#fff">5</text>',
@@ -571,7 +572,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- 6. Music covers ---------- */
+  /* 6. Music covers */
   var GENRES = {
     opm: { label: 'OPM / Indie' },
     rnb: { label: 'R&B / Soul' },
@@ -742,7 +743,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- 7. Skills sphere + tool cards ---------- */
+  /*  7. Skills sphere + tool cards */
   var SKILL_TOOLS = [
     { name: 'HTML', label: 'HTML', blurb: 'The structure behind everything I build.',
       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
@@ -856,7 +857,7 @@
     });
   }
 
-  /* ---------- 8. Nav highlight ---------- */
+  /* 8. Nav highlight  */
   function initNav() {
     var links = document.querySelectorAll('.nav-links a');
     var sections = ['about', 'toolbox', 'music', 'projects', 'experience',
@@ -879,7 +880,7 @@
     update();
   }
 
-/* ---------- 9. Typing test (Ctrl + Shift + T) ---------- */
+/*  9. Typing test (Ctrl + Shift + T)  */
 function initTyping() {
   var root = $('tt');
   if (!root) return;
@@ -1079,7 +1080,7 @@ function initTyping() {
   });
 }
 
-   /* ---------- Hero name: cipher decode effect ---------- */
+   /* cipher decode effect  */
 function initHeroScramble() {
   var h1 = document.querySelector('.hero h1');
   if (!h1 || reduceMotion) return;
