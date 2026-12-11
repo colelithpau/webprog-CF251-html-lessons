@@ -17,7 +17,7 @@
   gap: .45rem;
 }
 
-/* Image card: the certificate image sits in a framed box */
+
 .cert .badge.doc {
   display: block;
   width: 100%;
@@ -40,7 +40,6 @@
   background: #fff;        /* white behind certificates with transparent edges */
 }
 
-/* Course badges (the navy diamonds) look better with cover fit */
 .cert .badge.doc img[src*="CLOUD_CERT"],
 .cert .badge.doc img[src*="AI_ETHICS_CERT"] {
   object-fit: cover;
@@ -66,7 +65,6 @@
   color: var(--muted, #9ba3bb);
 }
 
-/* Keep the cards readable on small screens */
 @media (max-width: 480px) {
   .cert { width: 100%; }
 }
