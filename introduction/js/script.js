@@ -12,7 +12,7 @@
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /*  1. Helpers  */
+  /* ---------- 1. Helpers ---------- */
   function $(id) { return document.getElementById(id); }
 
   function storeGet(key) {
@@ -43,7 +43,7 @@
     return img;
   }
 
-  /* 2. Theme, footer, hero, rings */
+  /* ---------- 2. Theme, footer, hero, rings ---------- */
   function initTheme() {
     var root = document.documentElement;
     $('themeBtn').addEventListener('click', function () {
@@ -83,7 +83,7 @@
     }
   }
 
-  /* 3. Scrapbook photos  */
+  /* ---------- 3. Scrapbook photos + lightbox ---------- */
   // Replace these with your own photos. src can be a file path like "images/photo1.jpg".
   var PHOTOS = [
     { src: 'https://placehold.co/800x1000/f9c6d6/5b4150?text=Photo+1', alt: 'Photo 1', caption: 'first day of summer' },
@@ -200,15 +200,14 @@
     go(0);
   }
 
-  /* 4. Fun facts */
+  /* ---------- 4. Fun facts ---------- */
   // Placeholder facts. Edit these to say something about you.
   var FUN_FACTS = [
     'I think the best part of a project is the first time it finally runs.',
     'My cat is basically my project manager.',
-    'Walking outside is my favorite way to unwind after a study session.',
+    'Pixel art is my favorite way to unwind after a long coding day.',
     'I will always pick a window seat for the view.',
     'I can stargaze for hours and still want to stay out longer.'
-    'I join 8 organizations during my freshman year'
   ];
 
   function initFunFacts() {
@@ -221,8 +220,8 @@
     next();
   }
 
-  /* 5. Toolbox game  */
- 
+  /* ---------- 5. Toolbox game ---------- */
+  // The seven blocks in the puzzle. shape is a list of [row, col] cells.
   var GAME_TOOLS = [
     { name: 'HTML', label: 'HTML', color: '#ffd9c9', edge: '#e34f26',
       logo: '<path d="M3 2l1.8 17.2L12 22l7.2-2.8L21 2z" fill="#e34f26"/><text x="12" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#fff">5</text>',
@@ -572,7 +571,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* 6. Music covers */
+  /* ---------- 6. Music covers ---------- */
   var GENRES = {
     opm: { label: 'OPM / Indie' },
     rnb: { label: 'R&B / Soul' },
@@ -743,7 +742,7 @@
     requestAnimationFrame(frame);
   }
 
-  /*  7. Skills sphere + tool cards */
+  /* ---------- 7. Skills sphere + tool cards ---------- */
   var SKILL_TOOLS = [
     { name: 'HTML', label: 'HTML', blurb: 'The structure behind everything I build.',
       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
@@ -857,7 +856,7 @@
     });
   }
 
-  /* 8. Nav highlight  */
+  /* ---------- 8. Nav highlight ---------- */
   function initNav() {
     var links = document.querySelectorAll('.nav-links a');
     var sections = ['about', 'toolbox', 'music', 'projects', 'experience',
@@ -880,618 +879,7 @@
     update();
   }
 
-/*  9. Typing test (Ctrl + Shift + T)  */
-function initTyping() {
-  var root = $('tt');
-  if (!root) return;
-
-  var WORD_LIST = (
-    'the quick brown fox jumps over lazy dog and then runs far into the ' +
-    'quiet forest where small birds sing softly every morning light falls ' +
-    'through leaves while a river moves slowly past old stones and tall ' +
-    'trees keep watch over the valley people walk home with bread and ' +
-    'stories about rain coffee code music cats stars and little dreams'
-  ).split(' ');
-
-  var panel = root.querySelector('.tt-panel');
-  var modes = root.querySelectorAll('.tt-mode');
-  var wordsEl = $('ttWords');
-  var input = $('ttInput');
-  var timeEl = $('ttTime');
-  var wpmEl = $('ttWpm');
-  var accEl = $('ttAcc');
-  var result = $('ttResult');
-  var resBig = $('ttResBig');
-  var resSub = $('ttResSub');
-
-  var duration = 30, words = [], typed = '', started = false;
-  var startTime = 0, timer = null, open = false;
-  var correct = 0, wrong = 0, totalTyped = 0;
-
-  function shuffleWords() {
-    var pool = WORD_LIST.slice(), out = [];
-    while (out.length < 120) {
-      var i = Math.floor(Math.random() * pool.length);
-      out.push(pool[i]);
-    }
-    return out;
-  }
-
-  function render() {
-    wordsEl.innerHTML = '';
-    words.forEach(function (w) {
-      var span = document.createElement('span');
-      span.className = 'w';
-      w.split('').forEach(function (ch) {
-        var c = document.createElement('span');
-        c.className = 'ch';
-        c.textContent = ch;
-        span.appendChild(c);
-      });
-      wordsEl.appendChild(span);
-    });
-    paint();
-  }
-
-  // Colors each typed character and moves the caret
-  function paint() {
-    var chars = wordsEl.querySelectorAll('.ch');
-    var full = words.join(' ');
-    var pos = typed.length;
-    chars.forEach(function (c) { c.className = 'ch'; });
-
-    var idx = 0;
-    words.forEach(function (w, wi) {
-      for (var i = 0; i < w.length; i++, idx++) {
-        if (idx < typed.length) {
-          chars[idx].classList.add(typed[idx] === full[idx] ? 'ok' : 'bad');
-        }
-      }
-      idx++;
-    });
-    if (pos < chars.length) chars[pos].classList.add('cur');
-
-    // Keep the current word near the top of the box
-    var cur = chars[pos];
-    if (cur) {
-      var lineTop = cur.offsetTop;
-      wordsEl.scrollTop = Math.max(0, lineTop - wordsEl.offsetHeight / 3);
-    }
-  }
-
-  function stats() {
-    var elapsed = started ? (Date.now() - startTime) / 60000 : 0;
-    var wpm = elapsed > 0 ? Math.round((correct / 5) / elapsed) : 0;
-    var acc = totalTyped ? Math.round((correct / totalTyped) * 100) : 100;
-    wpmEl.textContent = wpm;
-    accEl.textContent = acc + '%';
-  }
-
-  function reset() {
-    clearInterval(timer);
-    timer = null;
-    words = shuffleWords();
-    typed = '';
-    started = false;
-    correct = 0; wrong = 0; totalTyped = 0;
-    timeEl.textContent = duration;
-    wpmEl.textContent = 0;
-    accEl.textContent = '100%';
-    result.hidden = true;
-    input.value = '';
-    render();
-  }
-
-  function finish() {
-    clearInterval(timer);
-    timer = null;
-    started = false;
-    var minutes = duration / 60;
-    var wpm = Math.round((correct / 5) / minutes);
-    var acc = totalTyped ? Math.round((correct / totalTyped) * 100) : 100;
-    resBig.textContent = wpm + ' wpm';
-    resSub.textContent = 'accuracy ' + acc + '%  ·  ' + correct + ' correct  ·  ' + wrong + ' wrong';
-    result.hidden = false;
-  }
-
-  function startTimer() {
-    started = true;
-    startTime = Date.now();
-    var end = startTime + duration * 1000;
-    timer = setInterval(function () {
-      var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      timeEl.textContent = left;
-      stats();
-      if (left <= 0) finish();
-    }, 250);
-  }
-
-  // Recount correct and wrong keystrokes from scratch
-  function recount() {
-    var full = words.join(' ');
-    correct = 0; wrong = 0;
-    for (var i = 0; i < typed.length; i++) {
-      if (typed[i] === full[i]) correct++;
-      else wrong++;
-    }
-    totalTyped = typed.length;
-  }
-
-  function openTest() {
-    open = true;
-    root.hidden = false;
-    reset();
-    input.focus();
-  }
-
-  function closeTest() {
-    open = false;
-    root.hidden = true;
-    clearInterval(timer);
-    timer = null;
-  }
-
-  input.addEventListener('input', function () {
-    if (!open || result.hidden === false) return;
-    if (!started) startTimer();
-    typed = input.value;
-    recount();
-    paint();
-    stats();
-    // Finish early if the whole text has been typed
-    if (typed.length >= words.join(' ').length) {
-      finish();
-    }
-  });
-
-  // Keep the caret in the hidden input
-  root.addEventListener('click', function (e) {
-    if (e.target === root || panel.contains(e.target)) input.focus();
-  });
-
-  modes.forEach(function (b) {
-    b.addEventListener('click', function () {
-      modes.forEach(function (m) { m.classList.toggle('is-on', m === b); });
-      duration = +b.dataset.time;
-      reset();
-      input.focus();
-    });
-  });
-
-  $('ttClose').addEventListener('click', closeTest);
-  $('ttAgain').addEventListener('click', function () { reset(); input.focus(); });
-
-  // Shortcut: hold Ctrl + Shift, then press T
-  var ctrlShift = false;
-  document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey && e.shiftKey && (e.key === 'T' || e.key === 't')) {
-      e.preventDefault();
-      open ? closeTest() : openTest();
-      return;
-    }
-    if (!open) return;
-    if (e.key === 'Escape') { closeTest(); return; }
-    // Tab + Enter restarts, as in Monkeytype
-    if (e.key === 'Tab') { e.preventDefault(); ctrlShift = true; return; }
-    if (e.key === 'Enter' && ctrlShift) { e.preventDefault(); reset(); input.focus(); ctrlShift = false; }
-  });
-  document.addEventListener('keyup', function (e) {
-    if (e.key === 'Tab') ctrlShift = false;
-  });
-}
-
-   /* cipher decode effect  */
-function initHeroScramble() {
-  var h1 = document.querySelector('.hero h1');
-  if (!h1 || reduceMotion) return;
-
-  // Read the heading's text, keeping the .accent span for "Lith"
-  var segments = [];
-  h1.childNodes.forEach(function (node) {
-    if (node.nodeType === 3) {
-      segments.push({ text: node.textContent, accent: false });
-    } else if (node.classList && node.classList.contains('accent')) {
-      segments.push({ text: node.textContent, accent: true });
-    }
-  });
-
-  var original = h1.innerHTML;
-  var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
-  var CIPHER = '?>!_]=-/\\#*<>[]{}+%';
-  var DURATION = 1400;
-  var running = false;
-
-  function randomCipher() {
-    return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
-  }
-
-  // Draw the heading for a progress value from 0 to 1
-  function draw(progress) {
-    h1.textContent = '';
-    var index = 0;
-
-    segments.forEach(function (seg) {
-      var parent = h1;
-      if (seg.accent) {
-        parent = document.createElement('span');
-        parent.className = 'accent';
-        h1.appendChild(parent);
-      }
-      for (var i = 0; i < seg.text.length; i++, index++) {
-        var ch = seg.text.charAt(i);
-        var span = document.createElement('span');
-        var resolved = index < Math.floor(progress * total);
-        if (ch === ' ' || resolved) {
-          span.textContent = ch;
-        } else {
-          span.textContent = randomCipher();
-          span.style.opacity = '.7';
-        }
-        parent.appendChild(span);
-      }
-    });
-  }
-
-  function run() {
-    if (running) return;
-    running = true;
-    var startTime = null;
-
-    function step(ts) {
-      if (startTime === null) startTime = ts;
-      var progress = Math.min(1, (ts - startTime) / DURATION);
-      if (progress < 1) {
-        draw(progress);
-        requestAnimationFrame(step);
-      } else {
-        h1.innerHTML = original;
-        running = false;
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-   /* ---------- 5. Toolbox game ---------- */
-function initGame() {
-  var wrap = $('gameWrap');
-  if (!wrap) return;
-
-  var COLS = 10, ROWS = 18, CELL = 34;
-  var W = COLS * CELL, H = ROWS * CELL;
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
-  var BEST_KEY = 'toolboxBest';
-  var KEYS = {
-    ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down', ArrowUp: 'rotate',
-    x: 'rotate', X: 'rotate', ' ': 'drop', p: 'pause', P: 'pause'
-  };
-
-  var cv = $('gBoard'), ctx = cv.getContext('2d');
-  var nv = $('gNext'), nctx = nv.getContext('2d');
-  var over = $('gOver'), ovTitle = $('gOvTitle'), ovText = $('gOvText'), ovBtn = $('gOvBtn');
-  var pauseBtn = $('gPause');
-
-  cv.width = W * DPR;
-  cv.height = H * DPR;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  nv.width = 88 * DPR;
-  nv.height = 88 * DPR;
-  nctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-  GAME_TOOLS.forEach(function (t) {
-    t.img = new Image();
-    t.img.src = svgUrl(t.logo);
-  });
-
-  var list = $('toolList');
-  if (list && !list.children.length) {
-    GAME_TOOLS.forEach(function (t) {
-      var li = document.createElement('li');
-      li.appendChild(logoImg(t.img.src, t.label));
-      li.appendChild(document.createTextNode(t.name));
-      list.appendChild(li);
-    });
-  }
-
-  var board = [], cur = null, nextT = null;
-  var score = 0, lines = 0, level = 1;
-  var best = +storeGet(BEST_KEY) || 0;
-  var state = 'ready';            // ready | playing | paused | over
-  var acc = 0, last = 0;
-  var clearRows = null, clearUntil = 0;
-
-  function newBoard() {
-    var b = [];
-    for (var r = 0; r < ROWS; r++) b.push(new Array(COLS).fill(null));
-    return b;
-  }
-
-  function randTool() {
-    return GAME_TOOLS[Math.floor(Math.random() * GAME_TOOLS.length)];
-  }
-
-  function span(s, axis) {
-    return Math.max.apply(null, s.map(function (d) { return d[axis]; })) + 1;
-  }
-
-  function rotated(s) {
-    var m = s.map(function (d) { return [d[1], -d[0]]; });
-    var mr = Math.min.apply(null, m.map(function (d) { return d[0]; }));
-    var mc = Math.min.apply(null, m.map(function (d) { return d[1]; }));
-    return m.map(function (d) { return [d[0] - mr, d[1] - mc]; });
-  }
-
-  function fits(s, r, c) {
-    return s.every(function (d) {
-      var R = r + d[0], C = c + d[1];
-      return R >= 0 && R < ROWS && C >= 0 && C < COLS && !board[R][C];
-    });
-  }
-
-  function hud() {
-    if (score > best) {
-      best = score;
-      storeSet(BEST_KEY, best);
-    }
-    $('gScore').textContent = score;
-    $('gLines').textContent = lines;
-    $('gLevel').textContent = level;
-    $('gBest').textContent = best;
-  }
-
-  function showOver(title, text, btn) {
-    ovTitle.textContent = title;
-    ovText.textContent = text;
-    ovBtn.textContent = btn;
-    over.classList.add('show');
-  }
-
-  function gameOver() {
-    state = 'over';
-    cur = null;
-    hud();
-    showOver('Out of space', 'Final score: ' + score, 'Play again ↻');
-  }
-
-  function spawn() {
-    cur = { t: nextT, s: nextT.shape.map(function (d) { return d.slice(); }), r: 0, c: 0 };
-    cur.c = Math.floor((COLS - span(cur.s, 1)) / 2);
-    nextT = randTool();
-    if (!fits(cur.s, cur.r, cur.c)) gameOver();
-  }
-
-  function lock() {
-    cur.s.forEach(function (d) { board[cur.r + d[0]][cur.c + d[1]] = cur.t; });
-    cur = null;
-    var full = [];
-    board.forEach(function (row, i) { if (row.every(Boolean)) full.push(i); });
-    if (full.length) {
-      clearRows = full;
-      clearUntil = performance.now() + 240;
-    } else {
-      spawn();
-    }
-  }
-
-  function finishClear() {
-    var n = clearRows.length;
-    board = board.filter(function (_, i) { return clearRows.indexOf(i) < 0; });
-    while (board.length < ROWS) board.unshift(new Array(COLS).fill(null));
-    clearRows = null;
-    lines += n;
-    level = Math.floor(lines / 8) + 1;
-    score += [0, 100, 300, 500, 800][n] * level;
-    spawn();
-    hud();
-  }
-
-  function step() {
-    if (!cur) return;
-    if (fits(cur.s, cur.r + 1, cur.c)) cur.r++;
-    else lock();
-  }
-
-  function ghostRow() {
-    var r = cur.r;
-    while (fits(cur.s, r + 1, cur.c)) r++;
-    return r;
-  }
-
-  function togglePause() {
-    if (state === 'playing') {
-      state = 'paused';
-      showOver('Paused', 'Press P or resume to keep stacking.', 'Resume ▶');
-      pauseBtn.textContent = 'Resume';
-    } else if (state === 'paused') {
-      state = 'playing';
-      acc = 0;
-      last = performance.now();
-      over.classList.remove('show');
-      pauseBtn.textContent = 'Pause';
-    }
-  }
-
-  function start() {
-    board = newBoard();
-    score = 0; lines = 0; level = 1;
-    acc = 0; clearRows = null; cur = null;
-    nextT = randTool();
-    state = 'playing';
-    over.classList.remove('show');
-    pauseBtn.textContent = 'Pause';
-    spawn();
-    hud();
-    last = performance.now();
-    wrap.focus({ preventScroll: true });
-  }
-
-  function act(a) {
-    if (a === 'pause') return togglePause();
-    if (state !== 'playing' || clearRows || !cur) return;
-    if (a === 'left' && fits(cur.s, cur.r, cur.c - 1)) cur.c--;
-    if (a === 'right' && fits(cur.s, cur.r, cur.c + 1)) cur.c++;
-    if (a === 'down') {
-      if (fits(cur.s, cur.r + 1, cur.c)) { cur.r++; score++; hud(); }
-      else lock();
-    }
-    if (a === 'rotate') {
-      var s = rotated(cur.s);
-      [0, -1, 1, -2, 2].some(function (k) {
-        if (!fits(s, cur.r, cur.c + k)) return false;
-        cur.s = s;
-        cur.c += k;
-        return true;
-      });
-    }
-    if (a === 'drop') {
-      var n = 0;
-      while (fits(cur.s, cur.r + 1, cur.c)) { cur.r++; n++; }
-      score += n * 2;
-      hud();
-      lock();
-    }
-  }
-
-  function drawBlock(g, x, y, s, t, label) {
-    var pad = 1.5, w = s - pad * 2;
-    g.fillStyle = t.color;
-    g.beginPath();
-    g.roundRect(x + pad, y + pad, w, w, 6);
-    g.fill();
-    g.strokeStyle = t.edge;
-    g.lineWidth = 1.5;
-    g.stroke();
-
-    var ls = s * (label ? 0.5 : 0.62);
-    var ly = label ? y + s * 0.1 : y + (s - ls) / 2;
-    if (t.img && t.img.complete && t.img.naturalWidth) {
-      g.drawImage(t.img, x + (s - ls) / 2, ly, ls, ls);
-    }
-    if (label) {
-      g.fillStyle = '#2b1a24';
-      g.font = '700 ' + (s * 0.17).toFixed(1) + 'px Inter, sans-serif';
-      g.textAlign = 'center';
-      g.textBaseline = 'alphabetic';
-      g.fillText(t.label, x + s / 2, y + s * 0.9);
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    ctx.strokeStyle = 'rgba(164, 173, 198, .12)';
-    ctx.lineWidth = 1;
-    for (var c = 1; c < COLS; c++) {
-      ctx.beginPath(); ctx.moveTo(c * CELL + 0.5, 0); ctx.lineTo(c * CELL + 0.5, H); ctx.stroke();
-    }
-    for (var r = 1; r < ROWS; r++) {
-      ctx.beginPath(); ctx.moveTo(0, r * CELL + 0.5); ctx.lineTo(W, r * CELL + 0.5); ctx.stroke();
-    }
-
-    board.forEach(function (row, rr) {
-      row.forEach(function (t, cc) {
-        if (t) drawBlock(ctx, cc * CELL, rr * CELL, CELL, t, true);
-      });
-    });
-
-    if (cur && state === 'playing') {
-      var gr = ghostRow();
-      if (gr !== cur.r) {
-        ctx.save();
-        ctx.globalAlpha = 0.55;
-        ctx.strokeStyle = cur.t.edge;
-        ctx.lineWidth = 2;
-        ctx.setLineDash([4, 3]);
-        cur.s.forEach(function (d) {
-          ctx.strokeRect((cur.c + d[1]) * CELL + 3, (gr + d[0]) * CELL + 3, CELL - 6, CELL - 6);
-        });
-        ctx.restore();
-      }
-      cur.s.forEach(function (d) {
-        drawBlock(ctx, (cur.c + d[1]) * CELL, (cur.r + d[0]) * CELL, CELL, cur.t, true);
-      });
-    }
-
-    if (clearRows) {
-      var f = Math.max(0, (clearUntil - performance.now()) / 240);
-      ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.7 * f).toFixed(2) + ')';
-      clearRows.forEach(function (row) { ctx.fillRect(0, row * CELL, W, CELL); });
-    }
-  }
-
-  function drawNext() {
-    nctx.clearRect(0, 0, 88, 88);
-    if (!nextT) return;
-    var S = 24;
-    var w = span(nextT.shape, 1), h = span(nextT.shape, 0);
-    var ox = (88 - w * S) / 2, oy = (88 - h * S) / 2;
-    nextT.shape.forEach(function (d) {
-      drawBlock(nctx, ox + d[1] * S, oy + d[0] * S, S, nextT, false);
-    });
-  }
-
-  function frame(ts) {
-    if (state === 'playing') {
-      if (clearRows) {
-        if (ts >= clearUntil) finishClear();
-      } else {
-        var interval = Math.max(120, 780 - (level - 1) * 60);
-        acc += ts - last;
-        if (acc >= interval) { acc = 0; step(); }
-      }
-    }
-    last = ts;
-    draw();
-    drawNext();
-    requestAnimationFrame(frame);
-  }
-
-  // Click anywhere on the game to focus it, so the keys work
-  wrap.addEventListener('click', function (e) {
-    if (!e.target.closest('button')) wrap.focus({ preventScroll: true });
-  });
-
-  // Keyboard: works when the game box or one of its buttons has focus
-  document.addEventListener('keydown', function (e) {
-    var inGame = wrap.contains(document.activeElement);
-    if (!inGame) return;
-
-    if (state !== 'playing' && state !== 'paused') {
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); }
-      return;
-    }
-
-    var a = KEYS[e.key];
-    if (!a) return;
-    e.preventDefault();
-    act(a);
-  });
-
-  wrap.querySelectorAll('[data-act]').forEach(function (b) {
-    b.addEventListener('click', function () { act(b.dataset.act); });
-  });
-
-  pauseBtn.addEventListener('click', togglePause);
-  $('gReset').addEventListener('click', start);
-  ovBtn.addEventListener('click', function () {
-    if (state === 'paused') togglePause();
-    else start();
-  });
-
-  board = newBoard();
-  nextT = randTool();
-  hud();
-  last = performance.now();
-  requestAnimationFrame(frame);
-}
-  // Start with the cipher on screen, then decode
-  draw(0);
-  run();
-
-  // Replay the decode when the visitor hovers over the name
-  h1.addEventListener('mouseenter', run);
-}
-
-  /* Init  */
+  /* ---------- Init ---------- */
   function init() {
     initTheme();
     initYear();
@@ -1504,24 +892,10 @@ function initGame() {
     initSkills();
     initNav();
   }
-   function init() {
-     initTheme();
-     initYear();
-     initPixelArt();
-     initRings();
-     initScrapbook();
-     initFunFacts();
-     initGame();
-     initMusic();
-     initSkills();
-     initNav();
-     initTyping();
-     initHeroScramble();
-}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
-  }   
+  }
 })();
