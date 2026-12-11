@@ -124,35 +124,17 @@ h1, h2, h3, h4 {
 
 /* Buttons and pills */
 .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .45rem 1.05rem;
-  font-size: .85rem;
-  font-weight: 600;
-  color: var(--pink);
-  border: 1.5px solid var(--pink);
-  border-radius: 999px;
-  background: transparent;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 1.05rem; font-size: .85rem;
+  font-weight: 600; color: var(--pink);
+  border: 1.5px solid var(--pink); border-radius: 999px; background: transparent; cursor: pointer;
   transition: background-color .3s ease, color .3s ease, transform .3s ease;
 }
 .pill:hover { background: var(--pink); color: var(--bg); transform: translateY(-2px); }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem;
-  padding: .7rem 1.3rem;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  background: var(--grad);
-  color: #2b1a24;
-  font-weight: 700;
-  font-size: .9rem;
-  cursor: pointer;
-  box-shadow: 0 10px 24px -14px var(--pink);
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .7rem 1.3rem;
+  border: 1.5px solid transparent; border-radius: 999px; background: var(--grad); color: #2b1a24;
+  font-weight: 700; font-size: .9rem; cursor: pointer; box-shadow: 0 10px 24px -14px var(--pink);
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px var(--pink); }
@@ -163,20 +145,15 @@ h1, h2, h3, h4 {
 
 /* Generic card */
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  transition: transform .3s ease, border-color .3s ease;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow); transition: transform .3s ease, border-color .3s ease;
 }
 .card:hover { transform: translateY(-3px); border-color: var(--pink); }
 
 
 /*  3. NAVIGATION */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 60;
+  position: sticky; top: 0; z-index: 60;
   background: color-mix(in oklab, var(--bg) 84%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -184,60 +161,34 @@ h1, h2, h3, h4 {
 }
 
 .nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .8rem 1rem;
-  padding: .8rem 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .8rem 1rem; padding: .8rem 0;
 }
 
 .logo {
-  font-family: 'Pixelify Sans', monospace;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: 'Pixelify Sans', monospace; font-size: 1.5rem; font-weight: 700;
 }
 .logo span { color: var(--pink); }
 
 .nav-right {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
 }
 
 .nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  display: flex; flex-wrap: wrap; gap: .2rem; list-style: none; margin: 0; padding: 0;
 }
 .nav-links a {
-  display: block;
-  padding: .35rem .6rem;
-  border-radius: 999px;
-  font-size: .85rem;
-  font-weight: 500;
-  color: var(--muted);
+  display: block; padding: .35rem .6rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 500; color: var(--muted);
   transition: color .2s ease, background-color .2s ease;
 }
 .nav-links a:hover { color: var(--bg); background: var(--pink); }
 .nav-links a.active { color: var(--pink); box-shadow: inset 0 -2px 0 var(--pink); border-radius: 0; }
 
 .theme-btn {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--pink);
-  cursor: pointer;
-  transition: transform .3s ease, background-color .3s ease;
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--pink);
+  cursor: pointer; transition: transform .3s ease, background-color .3s ease;
 }
 .theme-btn:hover { transform: rotate(15deg); }
 .theme-btn svg { width: 17px; height: 17px; fill: currentColor; }
@@ -265,21 +216,13 @@ h1, h2, h3, h4 {
 }
 .hero .role { font-size: 1rem; color: var(--text); margin-bottom: 1.4rem; }
 .hero .role strong { color: var(--pink); font-weight: 600; }
-
 .hero-buttons { display: flex; flex-wrap: wrap; gap: .7rem; }
-
 .hero .note {
-  font-size: .8rem;
-  color: var(--muted);
-  font-style: italic;
-  margin-top: 1.4rem;
+  font-size: .8rem; color: var(--muted); font-style: italic; margin-top: 1.4rem;
 }
 
 .pixel-art {
-  width: 110px;
-  height: 90px;
-  image-rendering: pixelated;
-  opacity: .9;
+  width: 110px; height: 90px; image-rendering: pixelated; opacity: .9;
   animation: bob 4s ease-in-out infinite;
 }
 @keyframes bob {
@@ -289,18 +232,13 @@ h1, h2, h3, h4 {
 
 /* 5. ABOUT: SCRAPBOOK NOTEBOOK */
 .scene {
-  position: relative;
-  padding: 3.5rem 2.5rem;
+  position: relative; padding: 3.5rem 2.5rem;
 }
 
 .notebook {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 14px 14px 16px 22px;
-  border-radius: 16px;
-  background:
+  position: relative; z-index: 1; max-width: 800px;
+  margin: 0 auto; padding: 14px 14px 16px 22px;
+  border-radius: 16px; background:
     repeating-linear-gradient(115deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 9px),
     linear-gradient(160deg, var(--cover), var(--cover-edge));
   box-shadow:
@@ -310,42 +248,24 @@ h1, h2, h3, h4 {
 }
 /* Stitched binding strip on the cover */
 .notebook::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 14px;
-  bottom: 16px;
-  width: 6px;
-  border-radius: 3px;
+  content: ""; position: absolute; left: 6px;
+  top: 14px; bottom: 16px; width: 6px; border-radius: 3px;
   background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .18) 0 4px, transparent 4px 9px);
 }
 
 .spread {
-  display: flex;
-  min-height: 390px;
-  background: var(--paper);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: inset 0 0 40px rgba(140, 90, 70, .10);
+  display: flex; min-height: 390px; background: var(--paper); border-radius: 6px;
+  overflow: hidden; box-shadow: inset 0 0 40px rgba(140, 90, 70, .10);
 }
 
 .page {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  padding: 1.6rem 1.4rem;
+  position: relative; flex: 1; min-width: 0; padding: 1.6rem 1.4rem;
 }
 
 /* Left page: dotted grid with the photo */
 .page-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .9rem;
-  background-color: var(--paper);
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px);
-  background-size: 16px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
+  background-color: var(--paper); background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size: 16px 16px;
 }
 
 /* Right page: lined paper, centered handwriting, pink margin */
@@ -978,7 +898,6 @@ kbd {
   gap: 1.6rem;
 }
 
-/* Cards are moved by JavaScript, so no CSS transform here */
 .al-card {
   padding: 0;
   border: 1px solid var(--line);
@@ -1151,9 +1070,7 @@ kbd {
 .cert .org { font-size: .8rem; color: var(--muted); }
 
 
-/*  12. SKILLS: 3D SPHERE + TOOL CARDS
-   The sphere is scoped to #skills so it doesn't affect the
-   scrapbook .scene in the About section. */
+/*  12. SKILLS: 3D SPHERE + TOOL CARDS */
 #skills .scene {
   height: 380px;
   max-width: 620px;
@@ -1308,14 +1225,9 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .zoom.open .zoom-card { transform: scale(1) rotate(0); opacity: 1; }
 
 .zoom-card .big {
-  width: 130px;
-  height: 130px;
-  display: grid;
-  place-items: center;
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .06), 0 14px 28px -12px rgba(0, 0, 0, .4);
-  animation: zoom-float 3.2s ease-in-out infinite;
+   width: 130px; height: 130px; display: grid; place-items: center; border-radius: 28px; background: #fff; 
+   box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .06), 0 14px 28px -12px rgba(0, 0, 0, .4);
+   animation: zoom-float 3.2s ease-in-out infinite;
 }
 .zoom-card .big img { width: 70%; height: 70%; object-fit: contain; }
 .zoom-card .big .label { font-size: 1.6rem; }
@@ -1323,40 +1235,25 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .zoom-card p { font-size: .95rem; color: #5b4150; max-width: 260px; }
 
 .zoom-tag {
-  padding: .25rem .8rem;
-  border-radius: 999px;
-  background: var(--grad);
-  font-size: .72rem;
-  font-weight: 600;
-  color: #2b1a24;
+  padding: .25rem .8rem; border-radius: 999px; background: var(--grad); font-size: .72rem; font-weight: 600; color: #2b1a24;
 }
 .zoom-hint {
-  font-size: .7rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #8a6b7a;
+  font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #8a6b7a;
 }
 @keyframes zoom-float {
   0%, 100% { transform: translateY(0) rotate(0); }
   50%      { transform: translateY(-8px) rotate(4deg); }
 }
 
-
 /*  14. CONTACT */
 .contact-card {
-  max-width: 520px;
-  margin: 0 auto;
-  padding: 2rem 1.8rem;
-  text-align: center;
-  background: var(--grad);
-  color: #2b1a24;
-  border: 0;
+  max-width: 520px; margin: 0 auto; padding: 2rem 1.8rem;
+  text-align: center; background: var(--grad); color: #2b1a24; border: 0;
 }
 .contact-card:hover { transform: none; }
 .contact-card h2 { font-size: 1.9rem; margin-bottom: .8rem; }
 .contact-card .pill { color: #2b1a24; border-color: #2b1a24; }
 .contact-card .pill:hover { background: #2b1a24; color: #fff; }
-
 
 /*  15. FOOTER */
 .site-footer {
@@ -1470,7 +1367,6 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 }
 
 /*  18. DARK MODE: pure black background */
-
 [data-theme="dark"],
 [data-theme="dark"] body {
   --bg: #000000;
@@ -1496,9 +1392,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   margin: -1.5rem 0 .5rem;
 }
 .divider-art img {
-  width: min(680px, 100%);
-  height: auto;
-  opacity: .85;
+  width: min(680px, 100%); height: auto; opacity: .85;
   filter: drop-shadow(0 0 6px rgba(201, 76, 116, .15));
 }
 
@@ -1523,26 +1417,16 @@ input, textarea {
 
 /* TYPING TEST */
 .tt {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgba(0, 0, 0, .82);
-  backdrop-filter: blur(4px);
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+  padding: 1rem; background: rgba(0, 0, 0, .82); backdrop-filter: blur(4px);
   font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
 }
 .tt[hidden] { display: none; }
 
 .tt-panel {
-  width: min(900px, 100%);
-  padding: 1.6rem 2rem 1.2rem;
-  border-radius: 14px;
-  background: #111111;
-  border: 1px solid #262626;
-  color: #d6d6d6;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8);
+  width: min(900px, 100%); padding: 1.6rem 2rem 1.2rem;
+  border-radius: 14px; background: #111111; border: 1px solid #262626;
+  color: #d6d6d6; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8);
 }
 [data-theme="light"] .tt-panel { background: #ffffff; border-color: #f0d3da; color: #3a2a31; }
 
@@ -1621,25 +1505,14 @@ input, textarea {
 @keyframes tt-blink { 50% { opacity: 0; } }
 
 .tt-input {
-  position: absolute;
-  opacity: 0;
-  width: 1px; height: 1px;
-  pointer-events: none;
+  position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none;
 }
 
 .tt-foot {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1.4rem;
-  font-size: .75rem;
-  color: #7a7a7a;
+  display: flex; justify-content: space-between; margin-top: 1.4rem; font-size: .75rem; color: #7a7a7a;
 }
 .tt-foot kbd {
-  font: inherit;
-  padding: 0 .3rem;
-  border: 1px solid #333;
-  border-radius: 4px;
-  color: #d6d6d6;
+  font: inherit; padding: 0 .3rem; border: 1px solid #333; border-radius: 4px; color: #d6d6d6;
 }
 
 .tt-result { text-align: center; padding: 1.5rem 0 .5rem; }
@@ -1651,13 +1524,8 @@ input, textarea {
 }
 .tt-result-sub { margin: .4rem 0 1.2rem; color: #7a7a7a; font-size: .95rem; }
 .tt-again {
-  padding: .45rem 1.1rem;
-  border: 1px solid #e2b714;
-  border-radius: 6px;
-  background: transparent;
-  color: #e2b714;
-  font: inherit;
-  cursor: pointer;
+  padding: .45rem 1.1rem; border: 1px solid #e2b714; border-radius: 6px;
+  background: transparent; color: #e2b714; font: inherit; cursor: pointer;
 }
 .tt-again:hover { background: #e2b714; color: #111; }
 
