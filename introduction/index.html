@@ -609,6 +609,82 @@
 </script>
 
 <script src="js/soundtrack.js"></script>
+<!--GUEST RECEIPT: visitors make their own receipt-->
+<section id="guest" class="section gs">
+  <div class="container">
+    <header class="gs-top">
+      <span>YOUR RECEIPT</span>
+      <span class="gs-title">GUEST SLIP</span>
+      <span>ACHIEVEMENTS 04/16</span>
+    </header>
+
+    <div class="gs-layout">
+
+      <!-- Receipt preview -->
+      <div class="gs-receipt-wrap">
+        <div class="gs-receipt" id="gsReceipt">
+          <div class="gs-rc-head">
+            <span>NO. <b id="gsNo">0001</b></span>
+            <span>&#9733; 5300</span>
+          </div>
+          <h3 class="gs-rc-big">GUEST</h3>
+          <p class="gs-rc-star">STAR</p>
+
+          <div class="gs-rc-stamp" aria-hidden="true">LOOK</div>
+
+          <div class="gs-rc-row">
+            <span>ONE NAME</span>
+            <b id="gsPreviewName">YOUR NAME</b>
+          </div>
+          <div class="gs-rc-row">
+            <span>ONE FACE</span>
+            <b id="gsPreviewRole">JUST LOOKING</b>
+          </div>
+
+          <div class="gs-rc-scratch">SCRATCH WITH A COIN</div>
+
+          <div class="gs-rc-foot">
+            <div class="gs-barcode" aria-hidden="true"></div>
+            <span class="gs-keep">KEEP THIS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="gs-form" id="gsForm" autocomplete="off">
+        <p class="gs-label">THIS IS A GUEST SLIP. MAKE IT YOURS.</p>
+
+        <label class="gs-field">
+          <span class="gs-label">YOUR NAME</span>
+          <input type="text" id="gsName" maxlength="24"
+                 placeholder="E.G. ANNA ORLOVA" required />
+        </label>
+
+        <p class="gs-label">WHO ARE YOU?</p>
+        <div class="gs-roles" role="radiogroup" aria-label="Who are you">
+          <button type="button" class="gs-role is-on" data-role="GRAPHIC DESIGNER">Graphic designer</button>
+          <button type="button" class="gs-role" data-role="DEVELOPER">Developer</button>
+          <button type="button" class="gs-role" data-role="PRODUCT DESIGNER">Product designer</button>
+          <button type="button" class="gs-role" data-role="PROJECT MANAGER">Project manager</button>
+          <button type="button" class="gs-role" data-role="MARKETING">Marketing</button>
+          <button type="button" class="gs-role" data-role="JUST LOOKING">Just looking</button>
+        </div>
+
+        <label class="gs-pin">
+          <input type="checkbox" id="gsPin" checked />
+          <span>Pin it to the board of honour once printed</span>
+        </label>
+
+        <div class="gs-diag">
+          <p class="gs-label">&#10022; MY DIAGNOSIS</p>
+          <p id="gsDiag">30 TYPES &middot; 1 IN 50 IS A JOKER</p>
+        </div>
+
+        <button type="button" class="gs-save" id="gsSave">&#9679; SAVE PNG &darr;</button>
+      </form>
+    </div>
+  </div>
+</section>
 <!--  CONTACT -->
     <section id="contact" class="section">
       <div class="container">
