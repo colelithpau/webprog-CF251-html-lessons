@@ -1572,3 +1572,22 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/*18. SECTION DIVIDER */
+.src/assets/divider.PNG {
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  margin: -1.5rem 0 .5rem;
+}
+.src/assets/divider.PNG {
+  width: min(680px, 100%);
+  height: auto;
+  opacity: .85;
+  filter: drop-shadow(0 0 6px rgba(201, 76, 116, .15));
+}
+
+[data-theme="dark"] .src/assets/divider.PNG {
+  opacity: .7;
+  filter: brightness(1.1) drop-shadow(0 0 6px rgba(242, 167, 189, .2));
+}
