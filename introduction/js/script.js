@@ -1216,6 +1216,121 @@ function initGuestReceipt() {
     link.click();
   });
 }
+/* ---------- Sound effects (synthesized, no files) ---------- */
+var SFX = (function () {
+  var ctx = null, master = null;
+  var muted = storeGet('sfxMuted') === '1';
+
+  // Creates the audio engine on the first user interaction
+  function ensure() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.35;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  // One soft tone with a quick attack and a smooth fade out
+  function tone(freq, t0, dur, o) {
+    o = o || {};
+    var c = ensure();
+    if (!c) return;
+    var osc = c.createOscillator();
+    var g = c.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo, t0 + dur);
+    var peak = o.gain || 0.2;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + (o.attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(master);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+
+  var sounds = {
+    click:  function (t) { tone(900, t, 0.06, { type: 'triangle', gain: 0.14, slideTo: 1300 }); },
+    tick:   function (t) { tone(1400, t, 0.03, { gain: 0.05 }); },
+    hover:  function (t) { tone(1600, t, 0.09, { gain: 0.05 }); tone(2100, t + 0.03, 0.08, { gain: 0.03 }); },
+    pop:    function (t) { tone(700, t, 0.12, { type: 'sine', gain: 0.18, slideTo: 1400 }); },
+    start:  function (t) {
+      [523, 659, 784, 1047].forEach(function (f, i) {
+        tone(f, t + i * 0.07, 0.18, { type: 'triangle', gain: 0.16 });
+      });
+    },
+    pause:  function (t) {
+      tone(660, t, 0.12, { type: 'square', gain: 0.06 });
+      tone(440, t + 0.1, 0.2, { type: 'square', gain: 0.06 });
+    },
+    resume: function (t) {
+      tone(440, t, 0.12, { type: 'square', gain: 0.06 });
+      tone(660, t + 0.1, 0.2, { type: 'square', gain: 0.06 });
+    },
+    rotate: function (t) { tone(700, t, 0.05, { type: 'triangle', gain: 0.08, slideTo: 950 }); },
+    lock:   function (t) { tone(180, t, 0.08, { type: 'square', gain: 0.09, slideTo: 110 }); },
+    clear:  function (t, n) {
+      var notes = [784, 988, 1175, 1568, 1976, 2349];
+      notes.slice(0, 2 + (n || 1)).forEach(function (f, i) {
+        tone(f, t + i * 0.06, 0.22, { type: 'sine', gain: 0.14 });
+      });
+    },
+    over:   function (t) {
+      tone(420, t, 0.9, { type: 'sawtooth', gain: 0.12, slideTo: 70 });
+      tone(210, t + 0.05, 0.9, { type: 'triangle', gain: 0.1, slideTo: 60 });
+    }
+  };
+
+  function play(name, arg) {
+    var c = ensure();
+    if (!c || !sounds[name]) return;
+    sounds[name](c.currentTime + 0.01, arg);
+  }
+
+  function setMuted(value) {
+    muted = value;
+    storeSet('sfxMuted', value ? '1' : '0');
+    if (master) master.gain.value = muted ? 0 : 0.35;
+  }
+
+  // Connects a button to the mute toggle and keeps its label in sync
+  function bindToggle(btn) {
+    if (!btn) return;
+    function label() {
+      btn.textContent = muted ? 'sfx off' : 'sfx on';
+      btn.classList.toggle('is-off', muted);
+    }
+    btn.addEventListener('click', function () {
+      setMuted(!muted);
+      label();
+      if (!muted) play('click');
+    });
+    label();
+  }
+
+  return { play: play, bindToggle: bindToggle, isMuted: function () { return muted; } };
+})();
+
+// Soft sound for buttons, links, and cards; a faint tick elsewhere
+function initSfx() {
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    if (el.closest('button, a, .card, .cover, .tile, .sx-card, .gs-role')) {
+      SFX.play('click');
+    } else {
+      SFX.play('tick');
+    }
+  }, { passive: true });
+
+  SFX.bindToggle($('mbSfx'));
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
@@ -1232,6 +1347,8 @@ function init() {
   initFollowCursor();
   initDraggableStickers();
   initGuestReceipt();
+  initSfx();
+  initGame();
 }
 
   if (document.readyState === 'loading') {
