@@ -135,13 +135,12 @@
   }
 
   /* Scrapbook photos + lightbox  */
-  // Replace these with your own photos. src can be a file path like "images/photo1.jpg".
   var PHOTOS = [
-    { src: 'https://placehold.co/800x1000/f9c6d6/5b4150?text=Photo+1', alt: 'Photo 1', caption: 'first day of summer' },
-    { src: 'https://placehold.co/800x1000/bfe6d3/5b4150?text=Photo+2', alt: 'Photo 2', caption: 'coffee & code' },
-    { src: 'https://placehold.co/800x1000/d9c6f0/5b4150?text=Photo+3', alt: 'Photo 3', caption: 'pottery day' },
-    { src: 'https://placehold.co/800x1000/ffe3a3/5b4150?text=Photo+4', alt: 'Photo 4', caption: 'pixel art' },
-    { src: 'https://placehold.co/800x1000/f6b8a8/5b4150?text=Photo+5', alt: 'Photo 5', caption: 'city walks' }
+    { src: 'images/scrapbook/beach photo.jpeg', alt: 'Photo 1', caption: 'first day of summer' },
+    { src: 'images/scrapbook/cat.jpeg', alt: 'Photo 2', caption: 'the boss' },
+    { src: 'images/scrapbook/sunset.jpeg', alt: 'Photo 3', caption: 'sunset' },
+    { src: 'images/scrapbook/selfie.jpg', alt: 'Photo 4', caption: 'selfie' },
+    { src: 'images/scrapbook/view.jpeg', alt: 'Photo 5', caption: 'view' }
   ];
 
   function onSwipe(el, callback) {
@@ -271,7 +270,7 @@
     next();
   }
 
-  /* ---------- 5. Toolbox game ---------- */
+  /*  5. Toolbox game  */
   // The seven blocks in the puzzle. shape is a list of [row, col] cells.
   var GAME_TOOLS = [
     { name: 'HTML', label: 'HTML', color: '#ffd9c9', edge: '#e34f26',
@@ -930,7 +929,7 @@
     update();
   }
 
-/* ---------- Hero name: cipher decode effect ---------- */
+/* cipher decode effect */
 function initHeroScramble() {
   var h1 = document.querySelector('.hero h1');
   if (!h1 || reduceMotion) return;
