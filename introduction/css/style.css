@@ -1484,3 +1484,218 @@ input, textarea {
   cursor: grabbing;
   z-index: 5;
 }
+
+/* ==========================================================
+   25. GUEST RECEIPT
+   ========================================================== */
+.gs {
+  --gs-red: #c8201f;
+  --gs-paper: #f4f0ea;
+  --gs-ink: #c8201f;
+  font-family: 'Pixelify Sans', monospace;
+  color: var(--gs-red);
+}
+
+.gs-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-bottom: .8rem;
+  margin-bottom: 1.4rem;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  border-bottom: 1px solid var(--gs-red);
+}
+.gs-title { font-weight: 700; }
+
+.gs-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Receipt */
+.gs-receipt-wrap { flex: 0 0 300px; }
+.gs-receipt {
+  position: relative;
+  padding: 1.2rem 1.1rem 1.6rem;
+  background: var(--gs-paper);
+  color: var(--gs-red);
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6);
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 96% 100%, 92% 97%, 88% 100%, 84% 97%, 80% 100%, 76% 97%, 72% 100%, 68% 97%, 64% 100%, 60% 97%, 56% 100%, 52% 97%, 48% 100%, 44% 97%, 40% 100%, 36% 97%, 32% 100%, 28% 97%, 24% 100%, 20% 97%, 16% 100%, 12% 97%, 8% 100%, 4% 97%, 0 100%);
+}
+.gs-rc-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: .62rem;
+  letter-spacing: .04em;
+  margin-bottom: .8rem;
+}
+.gs-rc-big {
+  font-size: 3.4rem;
+  line-height: .9;
+  letter-spacing: -.02em;
+  color: var(--gs-red);
+}
+.gs-rc-star {
+  text-align: right;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: .3rem;
+}
+.gs-rc-stamp {
+  width: 90px;
+  height: 90px;
+  margin: 1rem auto;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gs-red);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transform: rotate(-14deg);
+  opacity: .8;
+}
+.gs-rc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+  padding: .35rem 0;
+  font-size: .8rem;
+  border-bottom: 1px dashed rgba(200, 32, 31, .35);
+}
+.gs-rc-row b {
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.gs-rc-scratch {
+  margin: .9rem 0 .6rem;
+  padding: .6rem;
+  text-align: center;
+  font-size: .7rem;
+  background: repeating-linear-gradient(45deg, #bbb 0 6px, #ddd 6px 12px);
+  color: #666;
+}
+.gs-rc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .6rem;
+}
+.gs-barcode {
+  flex: 1;
+  height: 36px;
+  background: repeating-linear-gradient(90deg,
+    var(--gs-red) 0 2px, transparent 2px 4px,
+    var(--gs-red) 4px 5px, transparent 5px 8px,
+    var(--gs-red) 8px 11px, transparent 11px 13px);
+}
+.gs-keep {
+  padding: .3rem .5rem;
+  background: var(--gs-red);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 700;
+}
+
+/* Form */
+.gs-form {
+  flex: 1 1 340px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.gs-label {
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--gs-red);
+  margin: 0;
+}
+
+.gs-field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: .8rem .9rem;
+  border: 1px solid var(--gs-red);
+}
+.gs-field input {
+  width: 100%;
+  padding: .3rem 0 .5rem;
+  border: 0;
+  border-bottom: 2px solid var(--gs-red);
+  background: transparent;
+  color: var(--gs-red);
+  font: inherit;
+  font-size: 1.1rem;
+  letter-spacing: .03em;
+  outline: none;
+  text-transform: uppercase;
+}
+.gs-field input::placeholder { color: rgba(200, 32, 31, .4); }
+.gs-field input:focus { border-bottom-width: 3px; }
+
+.gs-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .5rem;
+}
+.gs-role {
+  padding: .35rem .6rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gs-red);
+  font: inherit;
+  font-size: .8rem;
+  letter-spacing: .03em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.gs-role:hover { border-color: var(--gs-red); }
+.gs-role.is-on {
+  background: var(--gs-red);
+  color: #fff;
+}
+
+.gs-pin {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.gs-pin input { accent-color: var(--gs-red); margin-top: .2rem; }
+
+.gs-diag {
+  padding: .9rem 1rem;
+  border: 1px solid var(--gs-red);
+}
+.gs-diag p + p {
+  margin-top: .4rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.gs-save {
+  align-self: flex-start;
+  padding: .6rem 1.2rem;
+  border: 0;
+  background: var(--gs-red);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+.gs-save:hover { filter: brightness(1.1); }
+
+/* Dark mode keeps the receipt paper light */
+[data-theme="dark"] .gs { --gs-red: #e0433f; }
+[data-theme="dark"] .gs-receipt { --gs-red: #c8201f; }
