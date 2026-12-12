@@ -334,154 +334,7 @@
         </div>
       </div>
     </section>
-
-    <!--  TOOLBOX: block puzzle game with the seven tools-->
-    <section id="toolbox" class="section">
-      <div class="container">
-        <header class="section-head">
-          <span class="kicker">play</span>
-          <h2>The <span class="accent">Toolbox</span> Stack</h2>
-          <p>Each block is one of my tools. Fill a full row to clear it.
-             Arrow keys move, up rotates, space drops.</p>
-        </header>
-
-        <div class="card game" id="gameWrap" tabindex="0" aria-label="Toolbox stacking game">
-          <div class="game-board">
-            <canvas id="gBoard" aria-label="Game board"></canvas>
-            <div class="game-over show" id="gOver">
-              <div>
-                <h3 id="gOvTitle">Ready?</h3>
-                <p id="gOvText">Stack my tools and clear full rows.</p>
-                <button type="button" class="btn" id="gOvBtn">Start ▶</button>
-              </div>
-            </div>
-          </div>
-
-          <aside class="game-side">
-            <div class="score-grid">
-              <div><span>Score</span><b id="gScore">0</b></div>
-              <div><span>Lines</span><b id="gLines">0</b></div>
-              <div><span>Level</span><b id="gLevel">1</b></div>
-              <div><span>Best</span><b id="gBest">0</b></div>
-            </div>
-
-            <div class="panel">
-              <h4>next</h4>
-              <canvas id="gNext" width="88" height="88" aria-label="Next block"></canvas>
-            </div>
-
-            <div class="panel">
-              <p class="keys">
-                <kbd>←</kbd> <kbd>→</kbd> move · <kbd>↓</kbd> drop faster<br />
-                <kbd>↑</kbd> or <kbd>X</kbd> rotate · <kbd>Space</kbd> instant drop<br />
-                <kbd>P</kbd> pause
-              </p>
-            </div>
-
-            <div class="pad" aria-label="Touch controls">
-              <button type="button" data-act="left" aria-label="Move left">◀</button>
-              <button type="button" data-act="down" aria-label="Move down">▼</button>
-              <button type="button" data-act="right" aria-label="Move right">▶</button>
-              <button type="button" data-act="rotate" aria-label="Rotate">⟳</button>
-              <button type="button" data-act="drop" aria-label="Drop">⤓</button>
-            </div>
-
-            <div class="btn-row">
-              <button type="button" class="btn ghost" id="gPause">Pause</button>
-              <button type="button" class="btn ghost" id="gReset">Reset ↻</button>
-            </div>
-          </aside>
-        </div>
-        <ul class="toolbox-list" id="toolList" aria-label="Tools in the box"></ul>
-      </div>
-    </section>
-    <section id="music" class="section">
-      <div class="container">
-        <header class="section-head">
-          <span class="kicker">on repeat</span>
-          <h2>My <span class="accent">music</span> taste</h2>
-          <p>Covers drift around the box. Hover to pause, click to see the tracklist.</p>
-        </header>
-
-        <div class="music-box">
-          <div class="mb-stage" id="mbStage">
-            <div class="mb-hud">
-              <p class="mb-hud-title">music.exe</p>
-              <p>hover: pause · click: play / open</p>
-              <label>speed
-                <input type="range" id="mbSpeed" min=".2" max="2" step=".1" value="1" aria-label="Cover movement speed" />
-              </label>
-            </div>
-
-            <div class="mb-now" aria-live="polite">
-              <p class="mb-now-label" id="mbNowLabel">now hovering</p>
-              <p class="mb-now-title" id="mbNowTitle">hover a cover</p>
-              <p class="mb-now-sub" id="mbNowSub">click to play a preview or open</p>
-              <div class="mb-now-actions">
-                <button type="button" class="pill" id="mbPlay" hidden>▶ preview</button>
-                <a class="pill" id="mbOpen" target="_blank" rel="noopener" hidden>open ↗</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="mb-legend">
-            <div class="mb-row">
-              <span class="mb-chip" style="background:#f2a7bd;">OPM / Indie</span>
-              <span class="mb-names"><strong>Nicole</strong> · <strong>SB19</strong></span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-chip" style="background:#b9a2d8;">R&amp;B / Soul</span>
-              <span class="mb-names"><strong>Frank Ocean</strong> · <strong>Brent Faiyaz</strong> · <strong>Daniel Caesar</strong></span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-chip" style="background:#a7dcc4;">Pop / Indie Pop / Alt</span>
-              <span class="mb-names"><strong>Clairo</strong> · <strong>LANY</strong> · <strong>Olivia Rodrigo</strong> · <strong>Joji</strong></span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-chip" style="background:#f7d56b;">Hip-Hop</span>
-              <span class="mb-names"><strong>Kanye West</strong></span>
-            </div>
-          </div>
-        </div>
-
- <!--  SOUNDTRACK: YouTube album players -->
-<section id="soundtrack" class="section">
-  <div class="container">
-    <header class="section-head">
-      <span class="kicker">soundtrack</span>
-      <h2>Listen <span class="accent">to the albums</span></h2>
-      <p>Pick an album to load its player. Use the play button in the player to start.</p>
-    </header>
-
-    <div class="sx-grid" id="sxGrid" aria-label="Albums"></div>
-
-    <div class="sx-player">
-      <p class="sx-empty" id="sxEmpty" hidden></p>
-      <iframe id="sxFrame" class="sx-frame" title="YouTube album player"
-              width="100%" height="360" frameborder="0" loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-    </div>
-  </div>
-</section>
-
-<script>
-  // Swap the embed when a song button is tapped
-  (function () {
-    var frame = document.getElementById('stFrame');
-    var buttons = document.querySelectorAll('.st-song');
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-track');
-        frame.src = 'https://open.spotify.com/embed/track/' + id + '?utm_source=generator&theme=0';
-        buttons.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
-      });
-    });
-  })();
-</script>
-
-<script src="js/soundtrack.js"></script>
-
+    
     <!--  PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
@@ -649,6 +502,152 @@
       <button type="button" class="lb-nav" id="lbNext" aria-label="Next photo">›</button>
     </div>
   </div>
+        <!--  TOOLBOX: block puzzle game with the seven tools-->
+    <section id="toolbox" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">play</span>
+          <h2>The <span class="accent">Toolbox</span> Stack</h2>
+          <p>Each block is one of my tools. Fill a full row to clear it.
+             Arrow keys move, up rotates, space drops.</p>
+        </header>
+
+        <div class="card game" id="gameWrap" tabindex="0" aria-label="Toolbox stacking game">
+          <div class="game-board">
+            <canvas id="gBoard" aria-label="Game board"></canvas>
+            <div class="game-over show" id="gOver">
+              <div>
+                <h3 id="gOvTitle">Ready?</h3>
+                <p id="gOvText">Stack my tools and clear full rows.</p>
+                <button type="button" class="btn" id="gOvBtn">Start ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="game-side">
+            <div class="score-grid">
+              <div><span>Score</span><b id="gScore">0</b></div>
+              <div><span>Lines</span><b id="gLines">0</b></div>
+              <div><span>Level</span><b id="gLevel">1</b></div>
+              <div><span>Best</span><b id="gBest">0</b></div>
+            </div>
+
+            <div class="panel">
+              <h4>next</h4>
+              <canvas id="gNext" width="88" height="88" aria-label="Next block"></canvas>
+            </div>
+
+            <div class="panel">
+              <p class="keys">
+                <kbd>←</kbd> <kbd>→</kbd> move · <kbd>↓</kbd> drop faster<br />
+                <kbd>↑</kbd> or <kbd>X</kbd> rotate · <kbd>Space</kbd> instant drop<br />
+                <kbd>P</kbd> pause
+              </p>
+            </div>
+
+            <div class="pad" aria-label="Touch controls">
+              <button type="button" data-act="left" aria-label="Move left">◀</button>
+              <button type="button" data-act="down" aria-label="Move down">▼</button>
+              <button type="button" data-act="right" aria-label="Move right">▶</button>
+              <button type="button" data-act="rotate" aria-label="Rotate">⟳</button>
+              <button type="button" data-act="drop" aria-label="Drop">⤓</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn ghost" id="gPause">Pause</button>
+              <button type="button" class="btn ghost" id="gReset">Reset ↻</button>
+            </div>
+          </aside>
+        </div>
+        <ul class="toolbox-list" id="toolList" aria-label="Tools in the box"></ul>
+      </div>
+    </section>
+    <section id="music" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">on repeat</span>
+          <h2>My <span class="accent">music</span> taste</h2>
+          <p>Covers drift around the box. Hover to pause, click to see the tracklist.</p>
+        </header>
+
+        <div class="music-box">
+          <div class="mb-stage" id="mbStage">
+            <div class="mb-hud">
+              <p class="mb-hud-title">music.exe</p>
+              <p>hover: pause · click: play / open</p>
+              <label>speed
+                <input type="range" id="mbSpeed" min=".2" max="2" step=".1" value="1" aria-label="Cover movement speed" />
+              </label>
+            </div>
+
+            <div class="mb-now" aria-live="polite">
+              <p class="mb-now-label" id="mbNowLabel">now hovering</p>
+              <p class="mb-now-title" id="mbNowTitle">hover a cover</p>
+              <p class="mb-now-sub" id="mbNowSub">click to play a preview or open</p>
+              <div class="mb-now-actions">
+                <button type="button" class="pill" id="mbPlay" hidden>▶ preview</button>
+                <a class="pill" id="mbOpen" target="_blank" rel="noopener" hidden>open ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-legend">
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#f2a7bd;">OPM / Indie</span>
+              <span class="mb-names"><strong>Nicole</strong> · <strong>SB19</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#b9a2d8;">R&amp;B / Soul</span>
+              <span class="mb-names"><strong>Frank Ocean</strong> · <strong>Brent Faiyaz</strong> · <strong>Daniel Caesar</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#a7dcc4;">Pop / Indie Pop / Alt</span>
+              <span class="mb-names"><strong>Clairo</strong> · <strong>LANY</strong> · <strong>Olivia Rodrigo</strong> · <strong>Joji</strong></span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-chip" style="background:#f7d56b;">Hip-Hop</span>
+              <span class="mb-names"><strong>Kanye West</strong></span>
+            </div>
+          </div>
+        </div>
+
+ <!--  SOUNDTRACK: YouTube album players -->
+<section id="soundtrack" class="section">
+  <div class="container">
+    <header class="section-head">
+      <span class="kicker">soundtrack</span>
+      <h2>Listen <span class="accent">to the albums</span></h2>
+      <p>Pick an album to load its player. Use the play button in the player to start.</p>
+    </header>
+
+    <div class="sx-grid" id="sxGrid" aria-label="Albums"></div>
+
+    <div class="sx-player">
+      <p class="sx-empty" id="sxEmpty" hidden></p>
+      <iframe id="sxFrame" class="sx-frame" title="YouTube album player"
+              width="100%" height="360" frameborder="0" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Swap the embed when a song button is tapped
+  (function () {
+    var frame = document.getElementById('stFrame');
+    var buttons = document.querySelectorAll('.st-song');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-track');
+        frame.src = 'https://open.spotify.com/embed/track/' + id + '?utm_source=generator&theme=0';
+        buttons.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      });
+    });
+  })();
+</script>
+
+<script src="js/soundtrack.js"></script>
 
   <!--  FOOTER -->
   <footer class="site-footer">
