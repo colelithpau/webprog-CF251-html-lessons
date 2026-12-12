@@ -956,8 +956,8 @@ function initHeroScramble() {
   var original = h1.innerHTML;
   var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
   var CIPHER = '?>!_]=-/\\#*<>[]{#$*"|}+%!+@';
-  var DURATION = 1000;
-  var running = false;
+  var DURATION = 1500;
+  var running = true;
 
   function randomCipher() {
     return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
