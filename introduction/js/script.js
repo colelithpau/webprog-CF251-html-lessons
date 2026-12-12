@@ -1331,6 +1331,58 @@ function initSfx() {
 
   SFX.bindToggle($('mbSfx'));
 }
+
+/* ---------- Certifications: scroll-driven 3D ring ---------- */
+function initCertRing() {
+  var wrap = document.querySelector('.cs-wrap');
+  var ring = $('csRing');
+  if (!wrap || !ring || reduceMotion) return;
+
+  var slides = ring.querySelectorAll('.cs-slide');
+  var N = slides.length;
+  if (!N) return;
+
+  // Radius so the cards sit side by side around the circle without overlapping
+  var CARD_W = slides[0].offsetWidth || 240;
+  var R = Math.round((CARD_W / 2 + 24) / Math.tan(Math.PI / N));
+
+  // Place each card at its own angle on the ring
+  slides.forEach(function (s, i) {
+    var a = (360 / N) * i;
+    s.style.transform = 'rotateY(' + a + 'deg) translateZ(' + R + 'px)';
+  });
+
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var rect = wrap.getBoundingClientRect();
+    var total = wrap.offsetHeight - window.innerHeight;
+    var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+
+    // One full turn across the scroll distance of the section
+    var angle = p * 360;
+    ring.style.transform = 'rotateX(-6deg) rotateY(' + angle.toFixed(2) + 'deg)';
+
+    // Cards at the front are bright, cards at the back fade out
+    slides.forEach(function (s, i) {
+      var facing = (360 / N) * i + angle;
+      var front = (Math.cos(facing * Math.PI / 180) + 1) / 2;
+      s.style.opacity = (0.3 + 0.7 * front).toFixed(3);
+    });
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
@@ -1339,7 +1391,7 @@ function init() {
   initRings();
   initScrapbook();
   initFunFacts();
-  initGame();
+  initCertRing();
   initMusic();
   initSkills();
   initNav();
