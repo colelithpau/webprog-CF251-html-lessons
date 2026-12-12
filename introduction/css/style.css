@@ -1591,3 +1591,18 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   opacity: .7;
   filter: brightness(1.1) drop-shadow(0 0 6px rgba(242, 167, 189, .2));
 }
+
+/* 19. CUSTOM CURSOR (pink heart) */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z' fill='%23f2a7bd' stroke='%23b03d62' stroke-width='1'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* Links and buttons use the same heart, so the hover state still shows */
+a, button, [role="button"], .cover, .tile, .al-card, .card {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z' fill='%23e47f9d' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E") 12 12, pointer;
+}
+
+/* Text fields keep the normal I-beam so typing stays easy */
+input, textarea {
+  cursor: text;
+}
