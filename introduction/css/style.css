@@ -1471,3 +1471,16 @@ input, textarea {
   }
 }
 /* The sticker's float animation runs on the image inside, so it still works after the peek */
+
+/* 24. DRAGGABLE STICKERS
+   Drag uses the `translate` property, so the peek, float and tilt animations keep running unchanged.*/
+.scene .sticker {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.scene .sticker.is-dragging {
+  cursor: grabbing;
+  z-index: 5;
+}
