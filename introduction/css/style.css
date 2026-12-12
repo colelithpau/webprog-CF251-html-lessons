@@ -1487,63 +1487,216 @@ input, textarea {
 
 /* 25. GUEST RECEIPT */
 .gs {
-  --gs-ink: #d86a95;          /* pink-rose, main ink */
-  --gs-ink-deep: #b04a7a;     /* darker pink for text on paper */
-  --gs-lilac: #b9a2d8;        /* lilac accent */
-  --gs-paper: #fdf6fa;        /* soft pink-white paper */
-  --gs-red: var(--gs-ink);    /* keeps the existing rules working */
+  --gs-red: #5a042f;
+  --gs-paper: #f4f0ea;
+  --gs-ink: #7c022a;
   font-family: 'Pixelify Sans', monospace;
-  color: var(--gs-ink-deep);
+  color: var(--gs-red);
 }
 
-/* Receipt paper keeps its light tint in both themes */
+.gs-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-bottom: .8rem;
+  margin-bottom: 1.4rem;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  border-bottom: 1px solid var(--gs-red);
+}
+.gs-title { font-weight: 700; }
+
+.gs-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Receipt */
+.gs-receipt-wrap { flex: 0 0 300px; }
 .gs-receipt {
-  background: linear-gradient(160deg, #fdf6fa, #f6e6f0);
-  color: var(--gs-ink-deep);
-  border: 1px solid #f2a7bd;
+  position: relative;
+  padding: 1.2rem 1.1rem 1.6rem;
+  background: var(--gs-paper);
+  color: var(--gs-red);
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6);
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 96% 100%, 92% 97%, 88% 100%, 84% 97%, 80% 100%, 76% 97%, 72% 100%, 68% 97%, 64% 100%, 60% 97%, 56% 100%, 52% 97%, 48% 100%, 44% 97%, 40% 100%, 36% 97%, 32% 100%, 28% 97%, 24% 100%, 20% 97%, 16% 100%, 12% 97%, 8% 100%, 4% 97%, 0 100%);
 }
-
-/* Text and lines take the pink-lilac gradient */
+.gs-rc-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: .62rem;
+  letter-spacing: .04em;
+  margin-bottom: .8rem;
+}
 .gs-rc-big {
-  background: linear-gradient(135deg, #f2a7bd, #b9a2d8 60%, #8fd3a4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: 3.4rem;
+  line-height: .9;
+  letter-spacing: -.02em;
+  color: var(--gs-red);
 }
-
+.gs-rc-star {
+  text-align: right;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: .3rem;
+}
 .gs-rc-stamp {
-  border-color: var(--gs-lilac);
-  color: var(--gs-lilac);
+  width: 90px;
+  height: 90px;
+  margin: 1rem auto;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gs-red);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transform: rotate(-14deg);
+  opacity: .8;
 }
-
-.gs-keep,
-.gs-role.is-on,
-.gs-save {
-  background: linear-gradient(135deg, #f2a7bd, #b9a2d8);
-  color: #2b1a24;
+.gs-rc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+  padding: .35rem 0;
+  font-size: .8rem;
+  border-bottom: 1px dashed rgba(104, 0, 40, 0.35);
 }
-
-.gs-field input::placeholder { color: rgba(216, 106, 149, .5); }
-
-.gs-barcode {
-  background: repeating-linear-gradient(90deg,
-    #b9a2d8 0 2px, transparent 2px 4px,
-    #f2a7bd 4px 5px, transparent 5px 8px,
-    #b9a2d8 8px 11px, transparent 11px 13px);
+.gs-rc-row b {
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
 }
-
 .gs-rc-scratch {
-  background: repeating-linear-gradient(45deg, #e9dbe6 0 6px, #f6eef4 6px 12px);
-  color: #8c6a7d;
+  margin: .9rem 0 .6rem;
+  padding: .6rem;
+  text-align: center;
+  font-size: .7rem;
+  background: repeating-linear-gradient(45deg, #bbb 0 6px, #ddd 6px 12px);
+  color: #666;
+}
+.gs-rc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .6rem;
+}
+.gs-barcode {
+  flex: 1;
+  height: 36px;
+  background: repeating-linear-gradient(90deg,
+    var(--gs-red) 0 2px, transparent 2px 4px,
+    var(--gs-red) 4px 5px, transparent 5px 8px,
+    var(--gs-red) 8px 11px, transparent 11px 13px);
+}
+.gs-keep {
+  padding: .3rem .5rem;
+  background: var(--gs-red);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 700;
 }
 
-/* Dark mode uses the same pink-lilac palette */
-[data-theme="dark"] .gs {
-  --gs-ink: #f2a7bd;
-  --gs-ink-deep: #e88fae;
-  color: #f2a7bd;
+/* Form */
+.gs-form {
+  flex: 1 1 340px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
-[data-theme="dark"] .gs-receipt { color: #b04a7a; }
+.gs-label {
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--gs-red);
+  margin: 0;
+}
+
+.gs-field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: .8rem .9rem;
+  border: 1px solid var(--gs-red);
+}
+.gs-field input {
+  width: 100%;
+  padding: .3rem 0 .5rem;
+  border: 0;
+  border-bottom: 2px solid var(--gs-red);
+  background: transparent;
+  color: var(--gs-red);
+  font: inherit;
+  font-size: 1.1rem;
+  letter-spacing: .03em;
+  outline: none;
+  text-transform: uppercase;
+}
+.gs-field input::placeholder { color: rgba(122, 0, 61, 0.4); }
+.gs-field input:focus { border-bottom-width: 3px; }
+
+.gs-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .5rem;
+}
+.gs-role {
+  padding: .35rem .6rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gs-red);
+  font: inherit;
+  font-size: .8rem;
+  letter-spacing: .03em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.gs-role:hover { border-color: var(--gs-red); }
+.gs-role.is-on {
+  background: var(--gs-red);
+  color: #fff;
+}
+
+.gs-pin {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.gs-pin input { accent-color: var(--gs-red); margin-top: .2rem; }
+
+.gs-diag {
+  padding: .9rem 1rem;
+  border: 1px solid var(--gs-red);
+}
+.gs-diag p + p {
+  margin-top: .4rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.gs-save {
+  align-self: flex-start;
+  padding: .6rem 1.2rem;
+  border: 0;
+  background: var(--gs-red);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+.gs-save:hover { filter: brightness(1.1); }
+
+/* Dark mode keeps the receipt paper light */
+[data-theme="dark"] .gs { --gs-red: #961d60; }
+[data-theme="dark"] .gs-receipt { --gs-red: #df7abd; }
 
 /* SOUND EFFECTS TOGGLE (music.exe) */
 .mb-sfx {
