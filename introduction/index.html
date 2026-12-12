@@ -334,7 +334,63 @@
         </div>
       </div>
     </section>
-    
+
+    <!-- SKILLS: 3D sphere of tools (built by js/script.js) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">my toolkit</span>
+          <h2>Skills</h2>
+          <p>The seven tools I reach for most. Hover the sphere to pause it, then click any icon to zoom in.</p>
+        </header>
+
+        <div class="scene" id="scene">
+          <div class="sphere" id="sphere"></div>
+        </div>
+
+        <p class="hint"><span></span> Click an icon to zoom in <span></span></p>
+
+        <!-- Tool cards, built by js/script.js -->
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+  <!-- ZOOM OVERLAY (skills) and PHOTO LIGHTBOX (about) -->
+  <div class="zoom" id="zoom" aria-hidden="true">
+    <div class="zoom-card" id="zoomCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lbCounter"></span>
+    <button type="button" class="lb-close" data-close aria-label="Close photo viewer">×</button>
+    <div class="lb-dialog">
+      <button type="button" class="lb-nav" id="lbPrev" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure" id="lbFigure">
+        <img id="lbImg" src="" alt="" />
+        <figcaption class="lb-caption" id="lbCaption"></figcaption>
+      </figure>
+      <button type="button" class="lb-nav" id="lbNext" aria-label="Next photo">›</button>
+    </div>
+  </div>
+        <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="kicker">my journey</span>
+          <h2>Experience</h2>
+        </header>
+        <ul class="timeline">
+          <li>
+            <div class="card exp">
+              <p class="when">2025 – Present</p>
+              <h3>Computer Science Student</h3>
+              <p class="where">NU, Asia Pacific College</p>
+              <p class="desc">Studying cybersecurity and digital forensics while building web projects and learning cloud computing.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
     <!--  PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
@@ -385,25 +441,6 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="container">
-        <header class="section-head">
-          <span class="kicker">my journey</span>
-          <h2>Experience</h2>
-        </header>
-        <ul class="timeline">
-          <li>
-            <div class="card exp">
-              <p class="when">2025 – Present</p>
-              <h3>Computer Science Student</h3>
-              <p class="where">NU, Asia Pacific College</p>
-              <p class="desc">Studying cybersecurity and digital forensics while building web projects and learning cloud computing.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
     <!--  CERTIFICATIONS. Images live in the images/ folder, next to index.html. -->
     <section id="certifications" class="section">
       <div class="container">
@@ -450,58 +487,6 @@
 <div class="divider-art" aria-hidden="true">
   <img src="images/divider.png" alt="" loading="lazy" />
 </div>
-
-    <!-- ============================================================
-         SKILLS: 3D sphere of tools (built by js/script.js)
-         ============================================================ -->
-    <section id="skills" class="section">
-      <div class="container">
-        <header class="section-head">
-          <span class="kicker">my toolkit</span>
-          <h2>Skills</h2>
-          <p>The seven tools I reach for most. Hover the sphere to pause it, then click any icon to zoom in.</p>
-        </header>
-
-        <div class="scene" id="scene">
-          <div class="sphere" id="sphere"></div>
-        </div>
-
-        <p class="hint"><span></span> Click an icon to zoom in <span></span></p>
-
-        <!-- Tool cards, built by js/script.js -->
-        <div class="grid" id="grid"></div>
-      </div>
-    </section>
-
-    <!--  CONTACT -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="card contact-card">
-          <h2>Let's connect</h2>
-          <a href="mailto:jppaulo@student.apc.edu.ph" class="pill">jppaulo@student.apc.edu.ph</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ZOOM OVERLAY (skills) and PHOTO LIGHTBOX (about) -->
-  <div class="zoom" id="zoom" aria-hidden="true">
-    <div class="zoom-card" id="zoomCard" role="dialog" aria-modal="true"></div>
-  </div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <span class="lb-counter" id="lbCounter"></span>
-    <button type="button" class="lb-close" data-close aria-label="Close photo viewer">×</button>
-    <div class="lb-dialog">
-      <button type="button" class="lb-nav" id="lbPrev" aria-label="Previous photo">‹</button>
-      <figure class="lb-figure" id="lbFigure">
-        <img id="lbImg" src="" alt="" />
-        <figcaption class="lb-caption" id="lbCaption"></figcaption>
-      </figure>
-      <button type="button" class="lb-nav" id="lbNext" aria-label="Next photo">›</button>
-    </div>
-  </div>
         <!--  TOOLBOX: block puzzle game with the seven tools-->
     <section id="toolbox" class="section">
       <div class="container">
@@ -566,8 +551,8 @@
       <div class="container">
         <header class="section-head">
           <span class="kicker">on repeat</span>
-          <h2>My <span class="accent">music</span> taste</h2>
-          <p>Covers drift around the box. Hover to pause, click to see the tracklist.</p>
+          <h2>A <span class="accent">few artists</span> I listen to when I'm coding</h2>
+          <p>Hover to pause, click to see the tracklist.</p>
         </header>
 
         <div class="music-box">
@@ -611,27 +596,6 @@
           </div>
         </div>
 
- <!--  SOUNDTRACK: YouTube album players -->
-<section id="soundtrack" class="section">
-  <div class="container">
-    <header class="section-head">
-      <span class="kicker">soundtrack</span>
-      <h2>Listen <span class="accent">to the albums</span></h2>
-      <p>Pick an album to load its player. Use the play button in the player to start.</p>
-    </header>
-
-    <div class="sx-grid" id="sxGrid" aria-label="Albums"></div>
-
-    <div class="sx-player">
-      <p class="sx-empty" id="sxEmpty" hidden></p>
-      <iframe id="sxFrame" class="sx-frame" title="YouTube album player"
-              width="100%" height="360" frameborder="0" loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-    </div>
-  </div>
-</section>
-
 <script>
   // Swap the embed when a song button is tapped
   (function () {
@@ -648,6 +612,17 @@
 </script>
 
 <script src="js/soundtrack.js"></script>
+<!--  CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card contact-card">
+          <h2>Let's connect</h2>
+          <a href="mailto:jppaulo@student.apc.edu.ph" class="pill">jppaulo@student.apc.edu.ph</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!--  FOOTER -->
   <footer class="site-footer">
