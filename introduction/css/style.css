@@ -1544,3 +1544,63 @@ input, textarea {
   color: #f2a7bd;
 }
 [data-theme="dark"] .gs-receipt { color: #b04a7a; }
+
+/* GUEST RECEIPT: pink and lilac palette */
+.gs {
+  --gs-ink: #d86a95;          /* pink-rose, main ink */
+  --gs-ink-deep: #b04a7a;     /* darker pink for text on paper */
+  --gs-lilac: #b9a2d8;        /* lilac accent */
+  --gs-paper: #fdf6fa;        /* soft pink-white paper */
+  --gs-red: var(--gs-ink);    /* keeps the existing rules working */
+  font-family: 'Pixelify Sans', monospace;
+  color: var(--gs-ink-deep);
+}
+
+/* Receipt paper keeps its light tint in both themes */
+.gs-receipt {
+  background: linear-gradient(160deg, #fdf6fa, #f6e6f0);
+  color: var(--gs-ink-deep);
+  border: 1px solid #f2a7bd;
+}
+
+/* Text and lines take the pink-lilac gradient */
+.gs-rc-big {
+  background: linear-gradient(135deg, #f2a7bd, #b9a2d8 60%, #8fd3a4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gs-rc-stamp {
+  border-color: var(--gs-lilac);
+  color: var(--gs-lilac);
+}
+
+.gs-keep,
+.gs-role.is-on,
+.gs-save {
+  background: linear-gradient(135deg, #f2a7bd, #b9a2d8);
+  color: #2b1a24;
+}
+
+.gs-field input::placeholder { color: rgba(216, 106, 149, .5); }
+
+.gs-barcode {
+  background: repeating-linear-gradient(90deg,
+    #b9a2d8 0 2px, transparent 2px 4px,
+    #f2a7bd 4px 5px, transparent 5px 8px,
+    #b9a2d8 8px 11px, transparent 11px 13px);
+}
+
+.gs-rc-scratch {
+  background: repeating-linear-gradient(45deg, #e9dbe6 0 6px, #f6eef4 6px 12px);
+  color: #8c6a7d;
+}
+
+/* Dark mode uses the same pink-lilac palette */
+[data-theme="dark"] .gs {
+  --gs-ink: #f2a7bd;
+  --gs-ink-deep: #e88fae;
+  color: #f2a7bd;
+}
+[data-theme="dark"] .gs-receipt { color: #b04a7a; }
