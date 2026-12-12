@@ -461,33 +461,6 @@
           </div>
         </div>
 
-        <!-- Album browser: filters and grid, filled by js/albums.js -->
-        <nav class="al-filters" aria-label="Filter by artist">
-          <button type="button" class="al-chip is-active" data-artist="all">All</button>
-          <button type="button" class="al-chip" data-artist="sb19">SB19</button>
-          <button type="button" class="al-chip" data-artist="brent">Brent Faiyaz</button>
-          <button type="button" class="al-chip" data-artist="caesar">Daniel Caesar</button>
-          <button type="button" class="al-chip" data-artist="clairo">Clairo</button>
-        </nav>
-
-        <div class="al-grid" id="alGrid" aria-live="polite"></div>
-      </div>
-
-      <!-- Album details dialog, opened by clicking a card -->
-      <dialog class="al-dialog" id="alDialog" aria-labelledby="alDialogTitle">
-        <button type="button" class="al-close" id="alClose" aria-label="Close">×</button>
-        <div class="al-detail">
-          <img class="al-detail-cover" id="alDetailCover" src="" alt="" />
-          <div class="al-detail-info">
-            <p class="al-eyebrow" id="alDetailArtist"></p>
-            <h3 id="alDialogTitle"></h3>
-            <p class="al-meta" id="alDetailMeta"></p>
-            <ol class="al-tracks" id="alTracks"></ol>
-          </div>
-        </div>
-      </dialog>
-    </section>
-
     <!-- ==========================================================
      SOUNDTRACK: Spotify album players
      ========================================================== -->
@@ -511,6 +484,58 @@
     </div>
   </div>
 </section>
+    <!-- ==========================================================
+     SOUNDTRACK: Spotify embeds, one song shown at a time
+     ========================================================== -->
+<section id="soundtrack" class="section">
+  <div class="container">
+    <header class="section-head">
+      <span class="kicker">soundtrack</span>
+      <h2>Listen <span class="accent">while you browse</span></h2>
+      <p>Tap a song to open the player.</p>
+    </header>
+
+    <div class="st-list" role="list">
+      <button type="button" class="st-song is-on" data-track="TRACK_ID_1" role="listitem">
+        <span class="st-play">▶</span>
+        <span class="st-text">
+          <strong>Good Girls</strong>
+          <small>LANY</small>
+        </span>
+      </button>
+      <button type="button" class="st-song" data-track="TRACK_ID_2" role="listitem">
+        <span class="st-play">▶</span>
+        <span class="st-text">
+          <strong>Flashing Lights</strong>
+          <small>Kanye West</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="st-player">
+      <iframe id="stFrame"
+              src="https://www.youtube.com/watch?v=ZAz3rnLGthg&list=RDZAz3rnLGthg&start_radio=1"
+              width="100%" height="152" frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy" title="YouTube player"></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Swap the embed when a song button is tapped
+  (function () {
+    var frame = document.getElementById('stFrame');
+    var buttons = document.querySelectorAll('.st-song');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-track');
+        frame.src = 'https://open.spotify.com/embed/track/' + id + '?utm_source=generator&theme=0';
+        buttons.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      });
+    });
+  })();
+</script>
 
 <script src="js/soundtrack.js"></script>
 
@@ -583,8 +608,7 @@
         </ul>
       </div>
     </section>
-    <!--  CERTIFICATIONS
-         Images live in the images/ folder, next to index.html. -->
+    <!--  CERTIFICATIONS. Images live in the images/ folder, next to index.html. -->
     <section id="certifications" class="section">
       <div class="container">
         <header class="section-head">
@@ -598,7 +622,7 @@
               <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
             </a>
             <p class="name">AI Ethics</p>
-            <p class="org">Course Complete · 1 hr</p>
+            <p class="org">Course Completed</p>
           </article>
 
           <article class="cert">
@@ -606,7 +630,7 @@
               <img src="images/CLOUD_CERT.png" alt="Understanding Cloud Computing course completion badge" loading="lazy" />
             </a>
             <p class="name">Understanding Cloud Computing</p>
-            <p class="org">Course Complete · 2 hr</p>
+            <p class="org">Course Completed</p>
           </article>
 
           <article class="cert">
