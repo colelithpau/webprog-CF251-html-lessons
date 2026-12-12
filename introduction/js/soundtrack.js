@@ -1,23 +1,18 @@
-/* ==========================================================
-   SOUNDTRACK.JS
-   YouTube album players. Pick a cover to load its player.
-   Replace each PASTE_ID with a YouTube playlist ID (list=...)
-   or video ID (v=...). Use "playlist" for full albums.
-   ========================================================== */
+/* SOUNDTRACK.JS */
 (function () {
   'use strict';
 
   var ALBUMS = [
-    { title: 'Get In The Zone', artist: 'SB19', cover: 'images/albums/get-in-the-zone.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Pagsibol', artist: 'SB19', cover: 'images/albums/pagsibol.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Pagtatag!', artist: 'SB19', cover: 'images/albums/pagtatag.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Simula at Wakas', artist: 'SB19', cover: 'images/albums/simula-at-wakas.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Icon', artist: 'Brent Faiyaz', cover: 'images/albums/icon.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'CASE STUDY 01', artist: 'Brent Faiyaz', cover: 'images/albums/case-study-01.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Freudian', artist: 'Daniel Caesar', cover: 'images/albums/freudian.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Immunity', artist: 'Clairo', cover: 'images/albums/immunity.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Sling', artist: 'Clairo', cover: 'images/albums/sling.jpg', type: 'playlist', id: 'PASTE_ID' },
-    { title: 'Charm', artist: 'Clairo', cover: 'images/albums/charm.jpg', type: 'playlist', id: 'PASTE_ID' }
+    { title: 'Get In The Zone', artist: 'SB19', cover: 'images/albums/get-in-the-zone.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLIoNzCe1T28zdNMC3jxOehD4R2Lr4l4jy&si=p_OOvnFnNcRFMqMh' },
+    { title: 'Pagsibol', artist: 'SB19', cover: 'images/albums/pagsibol.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLcpY2CfZkOCmBBgasJYECIrjDwTyFqCXn&si=OXEd5z-d3MACHIOu' },
+    { title: 'Pagtatag!', artist: 'SB19', cover: 'images/albums/pagtatag.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLxPlPn89QnKKuMCMX4AL47P6TgJQ8Tl3a&si=SP2dH3DniKicfVG3' },
+    { title: 'Simula at Wakas', artist: 'SB19', cover: 'images/albums/simula-at-wakas.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLATwCcQLoywwheYrHx6hRTMX9OpFLYL2O&si=LR5L9iyZNAMJjTrA' },
+    { title: 'Icon', artist: 'Brent Faiyaz', cover: 'images/albums/icon.jpg', type: 'playlist', id: 'https://youtu.be/La0fFFPu6wQ' },
+    { title: 'CASE STUDY 01', artist: 'Brent Faiyaz', cover: 'images/albums/case-study-01.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLuy3zhKYot9gXv8_2HeXL6hxfMKAuTngL&si=41FYwDY3zGV56RpI' },
+    { title: 'Freudian', artist: 'Daniel Caesar', cover: 'images/albums/freudian.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLh5u0Y_Am68UkyV6gU35apQF_JmcIgBNU&si=zfsUjq2vhRJGMoXo' },
+    { title: 'Immunity', artist: 'Clairo', cover: 'images/albums/immunity.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLfHX4l760W5cTGfvR8VI9g3sGvwVBTFUD&si=UQ8E0jb1Rt_6OYrn },
+    { title: 'Sling', artist: 'Clairo', cover: 'images/albums/sling.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=OLAK5uy_kgqE2GGXIqHGjiUEcTb5a67yBBfiBmSvo&si=41tqnPlkb4gcY0dd' },
+    { title: 'Charm', artist: 'Clairo', cover: 'images/albums/charm.jpg', type: 'playlist', id: 'https://youtube.com/playlist?list=PLfHX4l760W5eTDrVWEVR_1_eD_y57gEWB&si=kSIhgqoEHXoGPwl0' }
   ];
 
   var grid = document.getElementById('sxGrid');
