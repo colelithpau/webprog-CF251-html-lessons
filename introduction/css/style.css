@@ -1712,3 +1712,120 @@ input, textarea {
 }
 .mb-sfx:hover { background: var(--pink); color: var(--bg); }
 .mb-sfx.is-off { color: var(--muted); border-color: var(--line); }
+
+/*  CERTIFICATIONS: scroll-driven 3D ring */
+
+/* Tall wrapper gives the page room to scroll while the ring stays pinned */
+.cs-wrap {
+  position: relative;
+  height: 300vh;
+  padding: 0;
+}
+
+.cs-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.cs-hint {
+  margin-top: .6rem;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.cs-ring-wrap {
+  position: relative;
+  height: 360px;
+  perspective: 1200px;
+}
+
+/* The ring sits at the center and rotates on the Y axis */
+.cs-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Each certificate card is placed around the ring by JavaScript */
+.cs-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 260px;
+  margin: -130px 0 0 -120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .6rem .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: center;
+  backface-visibility: visible;
+  transition: border-color .3s ease;
+}
+.cs-slide:hover { border-color: var(--pink); }
+
+.cs-slide img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cs-name {
+  margin-top: .6rem;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: .9rem;
+  line-height: 1.25;
+  color: var(--pink);
+}
+
+.cs-org {
+  margin-top: .3rem;
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+/* Fallback for visitors who prefer less motion: a plain grid, no pinning */
+@media (prefers-reduced-motion: reduce) {
+  .cs-wrap { height: auto; }
+  .cs-stage { position: static; height: auto; overflow: visible; }
+  .cs-ring-wrap { height: auto; perspective: none; }
+  .cs-ring {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .cs-slide {
+    position: static;
+    margin: 0;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .cs-slide { width: 200px; margin: -120px 0 0 -100px; height: 240px; }
+  .cs-slide img { height: 140px; }
+  .cs-ring-wrap { height: 320px; }
+}
