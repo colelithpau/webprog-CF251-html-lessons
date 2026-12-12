@@ -1109,6 +1109,113 @@ function initDraggableStickers() {
     el.addEventListener('pointercancel', endDrag);
   });
 }
+
+/* ---------- Guest receipt ---------- */
+function initGuestReceipt() {
+  var input = $('gsName');
+  var receipt = $('gsReceipt');
+  if (!input || !receipt) return;
+
+  var previewName = $('gsPreviewName');
+  var previewRole = $('gsPreviewRole');
+  var pin = $('gsPin');
+  var saveBtn = $('gsSave');
+  var roles = document.querySelectorAll('.gs-role');
+  var role = 'JUST LOOKING';
+
+  // A stable number per visitor, so the slip looks the same on reload
+  var number = (Math.floor(Math.random() * 9000) + 1000).toString();
+  $('gsNo').textContent = number;
+
+  // A quiet diagnosis that stays the same for each visitor
+  var joker = Math.random() < 0.02;
+  $('gsDiag').textContent = joker
+    ? '30 TYPES \u00B7 YOU ARE THE JOKER'
+    : '30 TYPES \u00B7 1 IN 50 IS A JOKER';
+
+  function renderName() {
+    var v = input.value.trim().toUpperCase();
+    previewName.textContent = v || 'YOUR NAME';
+  }
+
+  input.addEventListener('input', renderName);
+
+  roles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      roles.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      role = btn.getAttribute('data-role');
+      previewRole.textContent = role;
+    });
+  });
+
+  // Build a simple barcode-style look from random bars
+  var bars = $('gsReceipt').querySelector('.gs-rc-foot');
+  renderName();
+
+  // Save the receipt as a PNG drawn on a canvas
+  saveBtn.addEventListener('click', function () {
+    var name = input.value.trim().toUpperCase() || 'GUEST';
+    var c = document.createElement('canvas');
+    c.width = 600;
+    c.height = 800;
+    var g = c.getContext('2d');
+
+    g.fillStyle = '#f4f0ea';
+    g.fillRect(0, 0, c.width, c.height);
+
+    var red = '#c8201f';
+    g.fillStyle = red;
+    g.font = 'bold 40px monospace';
+    g.fillText('NO. ' + number, 40, 60);
+    g.textAlign = 'right';
+    g.fillText('\u2605 5300', 560, 60);
+    g.textAlign = 'left';
+
+    g.font = 'bold 140px monospace';
+    g.fillText('GUEST', 40, 230);
+
+    g.font = 'bold 40px monospace';
+    g.textAlign = 'right';
+    g.fillText('STAR', 560, 290);
+    g.textAlign = 'left';
+
+    g.strokeStyle = red;
+    g.lineWidth = 4;
+    g.beginPath();
+    g.arc(300, 450, 60, 0, Math.PI * 2);
+    g.stroke();
+    g.font = 'bold 26px monospace';
+    g.textAlign = 'center';
+    g.fillText('LOOK', 300, 458);
+    g.textAlign = 'left';
+
+    g.font = 'bold 34px monospace';
+    g.fillText('ONE NAME', 40, 560);
+    g.textAlign = 'right';
+    g.fillText(name, 560, 560);
+    g.textAlign = 'left';
+
+    g.font = 'bold 34px monospace';
+    g.fillText('ONE FACE', 40, 620);
+    g.textAlign = 'right';
+    g.fillText(role, 560, 620);
+    g.textAlign = 'left';
+
+    g.fillStyle = red;
+    g.fillRect(40, 680, 520, 4);
+    for (var x = 40, i = 0; x < 560; x += 6 + (i % 3) * 3, i++) {
+      g.fillRect(x, 700, 2 + (i % 2) * 2, 50);
+    }
+
+    g.font = '20px monospace';
+    g.fillText(pin.checked ? 'PINNED TO THE BOARD OF HONOUR' : 'NOT PINNED', 40, 780);
+
+    var link = document.createElement('a');
+    link.download = 'guest-slip-' + number + '.png';
+    link.href = c.toDataURL('image/png');
+    link.click();
+  });
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
@@ -1124,6 +1231,7 @@ function init() {
   initHeroScramble();
   initFollowCursor();
   initDraggableStickers();
+  initGuestReceipt();
 }
 
   if (document.readyState === 'loading') {
