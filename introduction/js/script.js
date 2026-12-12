@@ -58,20 +58,79 @@
   }
 
   function initPixelArt() {
-    var canvas = $('pixelArt');
-    if (!canvas) return;
-    var art = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
-    var ctx = canvas.getContext('2d');
-    var size = 14, gap = 3;
-    canvas.width = art[0].length * size;
-    canvas.height = art.length * size;
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() || '#f2a7bd';
-    art.forEach(function (row, y) {
-      for (var x = 0; x < row.length; x++) {
-        if (row[x] === '1') ctx.fillRect(x * size + gap / 2, y * size + gap / 2, size - gap, size - gap);
-      }
+  var canvas = $('pixelArt');
+  if (!canvas) return;
+
+  // 1 = filled pixel, 0 = empty. Edit the rows to change the shape.
+  var art = [
+    '011100001110',
+    '011111111110',
+    '111111111111',
+    '011111111110',
+    '001111111100',
+    '000111111000',
+    '000011110000',
+    '000001100000'
+  ];
+
+  var COLS = art[0].length, ROWS = art.length;
+  var CELL = 10, GAP = 2;
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = COLS * CELL, H = ROWS * CELL;
+  var reduce = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = '120px';
+  canvas.style.height = 'auto';
+
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  var color = getComputedStyle(document.documentElement)
+    .getPropertyValue('--pink').trim() || '#f2a7bd';
+
+  var pixels = [];
+  art.forEach(function (row, y) {
+    for (var x = 0; x < row.length; x++) {
+      if (row[x] === '1') pixels.push({ x: x, y: y, phase: (x + y) * 0.35 });
+    }
+  });
+
+  var start = performance.now();
+
+  function draw(now) {
+    var t = (now - start) / 1000;
+    // Heartbeat: a quick swell about every 1.5 seconds
+    var beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 4)), 6);
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = color;
+
+    pixels.forEach(function (p) {
+      // Pixels pop in from the center outward, then keep bobbing
+      var intro = Math.min(1, Math.max(0, (t - p.phase * 0.15) / 0.4));
+      var ease = 1 - Math.pow(1 - intro, 3);
+      var wave = Math.sin(t * 2.2 - p.phase) * 2;
+
+      var size = (CELL - GAP) * ease * beat;
+      var cx = p.x * CELL + CELL / 2;
+      var cy = p.y * CELL + CELL / 2 + wave;
+      ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
     });
+
+    if (!reduce) requestAnimationFrame(draw);
   }
+
+  if (reduce) {
+    // Show the finished heart, still, for visitors who prefer less motion
+    start = -10000;
+    draw(performance.now());
+  } else {
+    requestAnimationFrame(draw);
+  }
+}
 
   function initRings() {
     var spine = $('spine');
@@ -879,18 +938,99 @@
     update();
   }
 
+/* ---------- Hero name: cipher decode effect ---------- */
+function initHeroScramble() {
+  var h1 = document.querySelector('.hero h1');
+  if (!h1 || reduceMotion) return;
+
+  // Read the heading's text, keeping the .accent span for "Lith"
+  var segments = [];
+  h1.childNodes.forEach(function (node) {
+    if (node.nodeType === 3) {
+      segments.push({ text: node.textContent, accent: false });
+    } else if (node.classList && node.classList.contains('accent')) {
+      segments.push({ text: node.textContent, accent: true });
+    }
+  });
+
+  var original = h1.innerHTML;
+  var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
+  var CIPHER = '?>!_]=-/\\#*<>[]{#$*"|}+%!+@';
+  var DURATION = 1000;
+  var running = false;
+
+  function randomCipher() {
+    return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
+  }
+
+  // Draw the heading for a progress value from 0 to 1
+  function draw(progress) {
+    h1.textContent = '';
+    var index = 0;
+
+    segments.forEach(function (seg) {
+      var parent = h1;
+      if (seg.accent) {
+        parent = document.createElement('span');
+        parent.className = 'accent';
+        h1.appendChild(parent);
+      }
+      for (var i = 0; i < seg.text.length; i++, index++) {
+        var ch = seg.text.charAt(i);
+        var span = document.createElement('span');
+        var resolved = index < Math.floor(progress * total);
+        if (ch === ' ' || resolved) {
+          span.textContent = ch;
+        } else {
+          span.textContent = randomCipher();
+          span.style.opacity = '.7';
+        }
+        parent.appendChild(span);
+      }
+    });
+  }
+
+  function run() {
+    if (running) return;
+    running = true;
+    var startTime = null;
+
+    function step(ts) {
+      if (startTime === null) startTime = ts;
+      var progress = Math.min(1, (ts - startTime) / DURATION);
+      if (progress < 1) {
+        draw(progress);
+        requestAnimationFrame(step);
+      } else {
+        h1.innerHTML = original;
+        running = false;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Start with the cipher on screen, then decode
+  draw(0);
+  run();
+
+  // Replay the decode when the visitor hovers over the name
+  h1.addEventListener('mouseenter', run);
+}
+
   /* ---------- Init ---------- */
   function init() {
-    initTheme();
-    initYear();
-    initPixelArt();
-    initRings();
-    initScrapbook();
-    initFunFacts();
-    initGame();
-    initMusic();
-    initSkills();
-    initNav();
+  initTheme();
+  initYear();
+  initPixelArt();
+  initRings();
+  initScrapbook();
+  initFunFacts();
+  initGame();
+  initMusic();
+  initSkills();
+  initNav();
+  initTyping();
+  initHeroScramble();
   }
 
   if (document.readyState === 'loading') {
