@@ -461,32 +461,29 @@
           </div>
         </div>
 
-    <!-- ==========================================================
-     SOUNDTRACK: Spotify album players
-     ========================================================== -->
+ <!--  SOUNDTRACK: YouTube album players -->
 <section id="soundtrack" class="section">
   <div class="container">
     <header class="section-head">
       <span class="kicker">soundtrack</span>
       <h2>Listen <span class="accent">to the albums</span></h2>
-      <p>Pick an album to load its Spotify player. Logged-out visitors hear previews.</p>
+      <p>Pick an album to load its player. Use the play button in the player to start.</p>
     </header>
 
     <div class="sx-grid" id="sxGrid" aria-label="Albums"></div>
 
     <div class="sx-player">
-      <p class="sx-empty" id="sxEmpty" hidden>
-        Add this album's Spotify ID in js/soundtrack.js to load its player.
-      </p>
-      <iframe id="sxFrame" class="sx-frame" title="Spotify album player"
-              width="100%" height="352" frameborder="0" loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      <p class="sx-empty" id="sxEmpty" hidden></p>
+      <iframe id="sxFrame" class="sx-frame" title="YouTube album player"
+              width="100%" height="360" frameborder="0" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
     </div>
   </div>
 </section>
-    <!-- ==========================================================
-     SOUNDTRACK: Spotify embeds, one song shown at a time
-     ========================================================== -->
+
+<script src="js/soundtrack.js"></script>
+    <!-- SOUNDTRACK: Spotify embeds, one song shown at a time -->
 <section id="soundtrack" class="section">
   <div class="container">
     <header class="section-head">
