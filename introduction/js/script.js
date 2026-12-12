@@ -135,13 +135,13 @@
   }
 
   /* Scrapbook photos + lightbox  */
-  var PHOTOS = [
-    { src: 'images/scrapbook/beach photo.jpeg', alt: 'Photo 1', caption: 'first day of summer' },
-    { src: 'images/scrapbook/cat.jpeg', alt: 'Photo 2', caption: 'the boss' },
-    { src: 'images/scrapbook/sunset.jpeg', alt: 'Photo 3', caption: 'sunset' },
-    { src: 'images/scrapbook/selfie.jpg', alt: 'Photo 4', caption: 'selfie' },
-    { src: 'images/scrapbook/view.jpeg', alt: 'Photo 5', caption: 'view' }
-  ];
+var PHOTOS = [
+  { src: 'images/scrapbook/selfie.jpg', alt: 'Selfie in a floral top', caption: 'mood of the day' },
+  { src: 'images/scrapbook/cat.jpeg', alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
+  { src: 'images/scrapbook/sunset.jpeg', alt: 'Sunset over the beach', caption: 'golden hour' },
+  { src: 'images/scrapbook/taal-view.jpeg', alt: 'View of Taal Lake from the hills', caption: 'Taal view' },
+  { src: 'images/scrapbook/beach-dress.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+];
 
   function onSwipe(el, callback) {
     var x0 = 0, y0 = 0;
@@ -190,11 +190,11 @@
       if (isOpen()) showInLightbox();
     }
      var PHOTOS = [
-  { src: 'introduction/images/scrapbook/selfie.jpg',     alt: 'Selfie in a floral top', caption: 'mood of the day' },
-  { src: 'introduction/images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
-  { src: 'introduction/images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
-  { src: 'introduction/images/scrapbook/view.jpeg',  alt: 'View of Taal Lake from the hills', caption: 'Taal view' },
-  { src: 'introduction/images/scrapbook/beach photo.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+  { src: 'images/scrapbook/selfie.jpg',     alt: 'Selfie in a floral top', caption: 'mood of the day' },
+  { src: 'images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
+  { src: 'images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
+  { src: 'images/scrapbook/taal-view.jpeg',  alt: 'View of Taal Lake from the hills', caption: 'Taal view' },
+  { src: 'images/scrapbook/beach-dress.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
 ];
 
     function openLightbox() {
@@ -255,7 +255,7 @@
   var FUN_FACTS = [
     'I think the best part of a project is the first time it finally runs.',
     'My cat is basically my project manager.',
-    'Pixel art is my favorite way to unwind after a long coding day.',
+    'Music is my favorite way to unwind after a long tiring day.',
     'I will always pick a window seat for the view.',
     'I can stargaze for hours and still want to stay out longer.'
   ];
