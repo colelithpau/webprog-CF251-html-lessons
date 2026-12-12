@@ -1606,3 +1606,48 @@ a, button, [role="button"], .cover, .tile, .al-card, .card {
 input, textarea {
   cursor: text;
 }
+
+/* STICKER PEEK-IN (stickers slide out from behind the notebook)
+   The notebook keeps z-index 1, so stickers stay behind its edge. */
+
+/* Each sticker starts tucked behind the page, on the side it sits on */
+.scene .sticker[style*="left:"]  { --fx: 80px; }
+.scene .sticker[style*="right:"] { --fx: -80px; }
+.scene .sticker[style*="top:"]    { --fy: 60px; }
+.scene .sticker[style*="bottom:"] { --fy: -60px; }
+
+/* Staggered start times so they don't all pop at once */
+.scene .sticker:nth-of-type(4n+1) { --e: .05s; }
+.scene .sticker:nth-of-type(4n+2) { --e: .25s; }
+.scene .sticker:nth-of-type(4n+3) { --e: .45s; }
+.scene .sticker:nth-of-type(4n)   { --e: .65s; }
+
+.scene .sticker {
+  opacity: 0;
+  animation: sticker-peek 1.1s cubic-bezier(.2, .8, .2, 1) var(--e, 0s) both;
+}
+
+@keyframes sticker-peek {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, 0px))
+               rotate(calc(var(--r, 0deg) - 30deg)) scale(.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate(calc(var(--fx, 0px) * -.12), calc(var(--fy, 0px) * -.12))
+               rotate(calc(var(--r, 0deg) + 6deg)) scale(1.1);
+  }
+  85% {
+    transform: rotate(calc(var(--r, 0deg) - 2deg)) scale(.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(var(--r, 0deg)) scale(1);
+  }
+}
+
+/* The sticker's float animation runs on the image inside, so it still works after the peek */
