@@ -1007,6 +1007,53 @@ function initHeroScramble() {
   // Replay the decode when the visitor hovers over the name
   h1.addEventListener('mouseenter', run);
 }
+
+/* Hero: elements that follow the cursor */
+function initFollowCursor() {
+  // Only on mouse or trackpad screens, and not for reduced motion
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (!fine || reduceMotion) return;
+
+  var targets = [];
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  // Default target: the hero pixel heart. Any .follow element in the hero also joins.
+  hero.querySelectorAll('.pixel-art, .follow').forEach(function (el) {
+    targets.push({ el: el, x: 0, y: 0, tx: 0, ty: 0 });
+  });
+  if (!targets.length) return;
+
+  var MAX = 22;        // how far the image can drift, in px
+  var EASE = 0.08;     // lower = smoother, slower follow
+
+  window.addEventListener('pointermove', function (e) {
+    var rect = hero.getBoundingClientRect();
+    // Position relative to the hero center, from -1 to 1
+    var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    targets.forEach(function (t) {
+      t.tx = Math.max(-1, Math.min(1, nx)) * MAX;
+      t.ty = Math.max(-1, Math.min(1, ny)) * MAX;
+    });
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', function () {
+    targets.forEach(function (t) { t.tx = 0; t.ty = 0; });
+  });
+
+  function animate() {
+    targets.forEach(function (t) {
+      t.x += (t.tx - t.x) * EASE;
+      t.y += (t.ty - t.y) * EASE;
+      var tilt = t.x * 0.15;   // slight rotation for a playful feel
+      t.el.style.transform =
+        'translate3d(' + t.x.toFixed(2) + 'px,' + t.y.toFixed(2) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
@@ -1020,6 +1067,7 @@ function init() {
   initSkills();
   initNav();
   initHeroScramble();
+  initFollowCursor();
 }
 
   if (document.readyState === 'loading') {
