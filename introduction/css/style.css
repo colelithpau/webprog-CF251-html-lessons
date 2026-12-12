@@ -1894,3 +1894,15 @@ Each sticker starts tucked behind the page, on the side it sits on */
 }
 .cr-list strong { color: var(--text); font-weight: 600; }
 .cr-list a { color: var(--pink); text-decoration: underline; }
+
+.res-title {
+  font-size: 1.4rem;
+  margin-bottom: .9rem;
+  color: var(--pink);
+}
+.cr-list code {
+  font-size: .85em;
+  padding: 0 .25rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
