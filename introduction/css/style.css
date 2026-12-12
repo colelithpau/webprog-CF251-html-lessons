@@ -1,20 +1,5 @@
-/* ==========================================================
-   STYLE.CSS
-   One stylesheet for the whole site, organized by section.
-
-   1. Theme variables     6. Toolbox game       11. Zoom overlay
-   2. Base                7. Music box          12. Contact
-   3. Navigation          8. Album browser      13. Footer
-   4. Hero                9. Projects           14. Lightbox
-   5. About notebook     10. Experience         15. Responsive
-                         Certifications, Skills and motion below
-   ========================================================== */
-
-
-/* ==========================================================
-   1. THEME VARIABLES
-   Dark is the default. [data-theme="light"] overrides it.
-   ========================================================== */
+/*  1. THEME VARIABLES
+   Dark is the default. [data-theme="light"] overrides it. */
 :root {
   /* Base colors */
   --bg:         #0b0f1c;
@@ -68,9 +53,7 @@
 }
 
 
-/* ==========================================================
-   2. BASE
-   ========================================================== */
+/* BASE */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
@@ -179,10 +162,7 @@ h1, h2, h3, h4 {
 }
 .card:hover { transform: translateY(-3px); border-color: var(--pink); }
 
-
-/* ==========================================================
-   3. NAVIGATION
-   ========================================================== */
+/* NAVIGATION */
 .site-header {
   position: sticky;
   top: 0;
@@ -256,9 +236,7 @@ h1, h2, h3, h4 {
 [data-theme="light"] .theme-btn .icon-sun { display: block; }
 
 
-/* ==========================================================
-   4. HERO
-   ========================================================== */
+/* HERO */
 .hero { padding: 3.5rem 0 1rem; }
 
 .hero-grid {
@@ -299,9 +277,7 @@ h1, h2, h3, h4 {
 }
 
 
-/* ==========================================================
-   5. ABOUT: SCRAPBOOK NOTEBOOK
-   ========================================================== */
+/* ABOUT: SCRAPBOOK NOTEBOOK */
 .scene {
   position: relative;
   padding: 3.5rem 2.5rem;
@@ -832,9 +808,7 @@ kbd {
 .toolbox-list img { width: 28px; height: 28px; flex: none; }
 
 
-/* ==========================================================
-   7. MUSIC BOX (floating covers)
-   ========================================================== */
+/* MUSIC BOX (floating covers) */
 .music-box {
   margin-bottom: 2.5rem;
   border: 1px solid var(--line);
@@ -958,204 +932,7 @@ kbd {
 }
 .mb-names strong { color: var(--text); font-weight: 600; }
 
-
-/* ==========================================================
-   8. ALBUM BROWSER
-   ========================================================== */
-.al-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
-  margin-bottom: 2rem;
-}
-.al-chip {
-  padding: .45rem 1rem;
-  border: 1.5px solid var(--pink);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--pink);
-  font-size: .85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color .25s ease, color .25s ease;
-}
-.al-chip:hover,
-.al-chip.is-active { background: var(--pink); color: var(--bg); }
-
-.al-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 1.6rem;
-}
-
-/* Cards are moved by JavaScript, so no CSS transform here */
-.al-card {
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
-  color: inherit;
-  text-align: left;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  will-change: transform;
-  transition: border-color .3s ease, box-shadow .3s ease;
-}
-.al-card:hover,
-.al-card.is-hover {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 2px var(--pink), var(--shadow);
-}
-.al-card img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.al-card-body { padding: .75rem .9rem .9rem; }
-.al-card-title {
-  font-family: 'Pixelify Sans', monospace;
-  font-size: 1.05rem;
-}
-.al-card-sub { margin-top: .2rem; font-size: .8rem; color: var(--muted); }
-
-/* Album detail dialog */
-.al-dialog {
-  position: relative;
-  width: min(740px, 94vw);
-  max-height: 88vh;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
-  color: var(--text);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
-}
-.al-dialog::backdrop {
-  background: rgba(8, 6, 14, .72);
-  backdrop-filter: blur(4px);
-}
-.al-close {
-  position: absolute;
-  top: .8rem;
-  right: .8rem;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--line);
-  color: var(--text);
-  font-size: 1.3rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.al-close:hover { background: var(--pink); color: var(--bg); }
-
-.al-detail { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.al-detail-cover {
-  width: 200px;
-  max-width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-}
-.al-detail-info { flex: 1 1 260px; min-width: 0; }
-.al-detail-info h3 {
-  font-size: 1.7rem;
-  color: var(--pink);
-  margin: .2rem 0;
-}
-.al-eyebrow {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--leaf);
-}
-.al-meta { font-size: .85rem; color: var(--muted); margin-bottom: .8rem; }
-
-.al-tracks {
-  list-style: none;
-  max-height: 340px;
-  overflow-y: auto;
-  font-size: .92rem;
-}
-.al-tracks li {
-  padding: .42rem .3rem;
-  border-bottom: 1px dashed var(--line);
-  border-radius: 6px;
-  transition: background-color .2s ease;
-}
-.al-tracks li:hover { background: color-mix(in oklab, var(--pink) 10%, transparent); }
-.al-tracks a { color: var(--text); }
-.al-tracks a:hover { color: var(--pink); }
-.al-tracks li.is-playing a { color: var(--pink); font-weight: 600; }
-
-/* SOUNDTRACK */
-.sx-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: .9rem;
-  max-width: 760px;
-  margin: 0 auto 1.6rem;
-}
-
-.sx-card {
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--text);
-  text-align: left;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: transform .25s ease, border-color .25s ease;
-}
-.sx-card:hover { transform: translateY(-3px); }
-.sx-card.is-on { border-color: var(--pink); }
-
-.sx-card img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.sx-card-body { padding: .5rem .6rem .6rem; }
-.sx-card-title {
-  font-family: 'Pixelify Sans', monospace;
-  font-size: .9rem;
-  line-height: 1.2;
-}
-.sx-card-sub { font-size: .72rem; color: var(--muted); }
-
-.sx-player {
-  max-width: 680px;
-  margin: 0 auto;
-}
-.sx-frame {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-}
-.sx-frame[hidden] { display: none; }
-
-.sx-empty {
-  padding: 1.4rem 1rem;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  text-align: center;
-  color: var(--muted);
-  font-size: .9rem;
-}
-.sx-empty[hidden] { display: none; }
-
-
-/* ==========================================================
-   9. PROJECTS
-   ========================================================== */
+/* PROJECTS */
 .project-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1207,9 +984,7 @@ kbd {
 .project-links a:hover { color: var(--pink-deep); text-decoration: underline; }
 
 
-/* ==========================================================
-   10. EXPERIENCE
-   ========================================================== */
+/* EXPERIENCE */
 .timeline {
   max-width: 760px;
   margin: 0 auto;
@@ -1244,10 +1019,7 @@ kbd {
 .where { font-size: .95rem; font-weight: 500; color: var(--pink); }
 .desc { font-size: .93rem; color: var(--muted); margin-top: .5rem; }
 
-
-/* ==========================================================
-   11. CERTIFICATIONS
-   ========================================================== */
+/* CERTIFICATIONS*/
 .cert-row {
   display: flex;
   flex-wrap: wrap;
@@ -1301,11 +1073,9 @@ kbd {
 .cert .org { font-size: .8rem; color: var(--muted); }
 
 
-/* ==========================================================
-   12. SKILLS: 3D SPHERE + TOOL CARDS
+/* SKILLS: 3D SPHERE + TOOL CARDS
    The sphere is scoped to #skills so it doesn't affect the
-   scrapbook .scene in the About section.
-   ========================================================== */
+   scrapbook .scene in the About section. */
 #skills .scene {
   height: 380px;
   max-width: 620px;
@@ -1423,9 +1193,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .grid .card small { display: block; font-size: .78rem; color: var(--muted); }
 
 
-/* ==========================================================
-   13. ZOOM OVERLAY (skills)
-   ========================================================== */
+/* ZOOM OVERLAY (skills)*/
 .zoom {
   position: fixed;
   inset: 0;
@@ -1495,10 +1263,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
   50%      { transform: translateY(-8px) rotate(4deg); }
 }
 
-
-/* ==========================================================
-   14. CONTACT
-   ========================================================== */
+/* CONTACT */
 .contact-card {
   max-width: 520px;
   margin: 0 auto;
@@ -1514,9 +1279,7 @@ body.zooming #skills .sphere { animation-play-state: paused; }
 .contact-card .pill:hover { background: #2b1a24; color: #fff; }
 
 
-/* ==========================================================
-   15. FOOTER
-   ========================================================== */
+/* FOOTER */
 .site-footer {
   margin-top: auto;
   padding: 1.6rem 0;
@@ -1707,67 +1470,4 @@ input, textarea {
     transform: translate(0, 0) rotate(var(--r, 0deg)) scale(1);
   }
 }
-
 /* The sticker's float animation runs on the image inside, so it still works after the peek */
-
-/*  SOUNDTRACK (YouTube album players)*/
-.sx-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: .9rem;
-  max-width: 760px;
-  margin: 0 auto 1.6rem;
-}
-
-.sx-card {
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--text);
-  text-align: left;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: transform .25s ease, border-color .25s ease;
-}
-.sx-card:hover { transform: translateY(-3px); }
-.sx-card.is-on { border-color: var(--pink); }
-
-.sx-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.sx-card-body { padding: .5rem .6rem .6rem; }
-.sx-card-title {
-  font-family: 'Pixelify Sans', monospace;
-  font-size: .9rem;
-  line-height: 1.2;
-}
-.sx-card-sub { font-size: .72rem; color: var(--muted); }
-
-.sx-player {
-  max-width: 680px;
-  margin: 0 auto;
-}
-.sx-frame {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-  background: var(--bg-2);
-}
-.sx-frame[hidden] { display: none; }
-
-.sx-empty {
-  padding: 1.4rem 1rem;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  text-align: center;
-  color: var(--muted);
-  font-size: .9rem;
-}
-.sx-empty[hidden] { display: none; }
-.sx-empty a { color: var(--pink); text-decoration: underline; }
