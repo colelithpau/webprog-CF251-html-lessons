@@ -1709,3 +1709,65 @@ input, textarea {
 }
 
 /* The sticker's float animation runs on the image inside, so it still works after the peek */
+
+/*  SOUNDTRACK (YouTube album players)*/
+.sx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .9rem;
+  max-width: 760px;
+  margin: 0 auto 1.6rem;
+}
+
+.sx-card {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.sx-card:hover { transform: translateY(-3px); }
+.sx-card.is-on { border-color: var(--pink); }
+
+.sx-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.sx-card-body { padding: .5rem .6rem .6rem; }
+.sx-card-title {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: .9rem;
+  line-height: 1.2;
+}
+.sx-card-sub { font-size: .72rem; color: var(--muted); }
+
+.sx-player {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.sx-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg-2);
+}
+.sx-frame[hidden] { display: none; }
+
+.sx-empty {
+  padding: 1.4rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.sx-empty[hidden] { display: none; }
+.sx-empty a { color: var(--pink); text-decoration: underline; }
