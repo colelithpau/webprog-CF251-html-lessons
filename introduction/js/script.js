@@ -1,18 +1,10 @@
-/* ==========================================================
-   SCRIPT.JS
-   1. Helpers        5. Toolbox game
-   2. Theme + extras 6. Music covers
-   3. Scrapbook      7. Skills sphere
-   4. Fun facts      8. Nav highlight
-   Albums live in js/albums.js.
-   ========================================================== */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. Helpers ---------- */
+  /* Helpers */
   function $(id) { return document.getElementById(id); }
 
   function storeGet(key) {
@@ -43,7 +35,7 @@
     return img;
   }
 
-  /* ---------- 2. Theme, footer, hero, rings ---------- */
+  /* Theme, footer, hero, rings*/
   function initTheme() {
     var root = document.documentElement;
     $('themeBtn').addEventListener('click', function () {
@@ -142,7 +134,7 @@
     }
   }
 
-  /* ---------- 3. Scrapbook photos + lightbox ---------- */
+  /* Scrapbook photos + lightbox  */
   // Replace these with your own photos. src can be a file path like "images/photo1.jpg".
   var PHOTOS = [
     { src: 'https://placehold.co/800x1000/f9c6d6/5b4150?text=Photo+1', alt: 'Photo 1', caption: 'first day of summer' },
@@ -199,11 +191,11 @@
       if (isOpen()) showInLightbox();
     }
      var PHOTOS = [
-  { src: 'images/scrapbook/selfie.jpeg',     alt: 'Selfie in a floral top', caption: 'mood of the day' },
-  { src: 'images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
-  { src: 'images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
-  { src: 'images/scrapbook/taal-view.jpeg',  alt: 'View of Taal Lake from the hills', caption: 'Taal view' },
-  { src: 'images/scrapbook/beach-dress.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+  { src: 'introduction/images/scrapbook/selfie.jpg',     alt: 'Selfie in a floral top', caption: 'mood of the day' },
+  { src: 'introduction/images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
+  { src: 'introduction/images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
+  { src: 'introduction/images/scrapbook/view.jpeg',  alt: 'View of Taal Lake from the hills', caption: 'Taal view' },
+  { src: 'introduction/images/scrapbook/beach photo.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
 ];
 
     function openLightbox() {
@@ -955,9 +947,9 @@ function initHeroScramble() {
 
   var original = h1.innerHTML;
   var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
-  var CIPHER = '?>!_]=-/\\#*<>[]{#$*"|}+%!+@';
-  var DURATION = 1500;
-  var running = true;
+  var CIPHER = '?>!_]=-/\\#*<>[]{}+%';
+  var DURATION = 1400;
+  var running = false;
 
   function randomCipher() {
     return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
@@ -1016,9 +1008,8 @@ function initHeroScramble() {
   // Replay the decode when the visitor hovers over the name
   h1.addEventListener('mouseenter', run);
 }
-
   /* ---------- Init ---------- */
-  function init() {
+function init() {
   initTheme();
   initYear();
   initPixelArt();
@@ -1029,9 +1020,8 @@ function initHeroScramble() {
   initMusic();
   initSkills();
   initNav();
-  initTyping();
   initHeroScramble();
-  }
+}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
