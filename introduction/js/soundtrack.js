@@ -15,12 +15,7 @@
     { title: 'Charm', artist: 'Clairo', cover: 'introduction/images/albums/charm.png', type: 'playlist', id: 'https://youtube.com/playlist?list=PLfHX4l760W5eTDrVWEVR_1_eD_y57gEWB&si=kSIhgqoEHXoGPwl0' }
   ];
 
-  var grid = document.getElementById('sxGrid');
-  var frame = document.getElementById('sxFrame');
-  var empty = document.getElementById('sxEmpty');
-  if (!grid || !frame) return;
-
-  function isReady(album) {
+function isReady(album) {
     return !!album.id && album.id.indexOf('PASTE') !== 0;
   }
 
@@ -31,37 +26,82 @@
       : base + album.id;
   }
 
-  function select(index) {
-    var album = ALBUMS[index];
-    var ready = isReady(album);
+  function init() {
+    var grid = document.getElementById('sxGrid');
+    var frame = document.getElementById('sxFrame');
+    var empty = document.getElementById('sxEmpty');
 
-    if (ready) {
-      frame.src = embedUrl(album);
-    } else {
-      frame.removeAttribute('src');
+    if (!grid || !frame || !empty) {
+      console.warn('soundtrack.js: missing #sxGrid, #sxFrame or #sxEmpty in index.html');
+      return;
     }
-    frame.hidden = !ready;
-    empty.hidden = ready;
-    empty.textContent = 'Add the YouTube ID for "' + album.title + '" in js/soundtrack.js to load its player.';
 
-    Array.prototype.forEach.call(grid.children, function (card, i) {
-      card.classList.toggle('is-on', i === index);
-      card.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    // Shows a message and a YouTube search link when an album has no ID yet
+    function showMessage(album) {
+      empty.textContent = '';
+      var text = document.createTextNode('Add the YouTube ID for "' + album.title + '" in js/soundtrack.js, or ');
+      var link = document.createElement('a');
+      link.href = 'https://www.youtube.com/results?search_query=' +
+        encodeURIComponent(album.title + ' ' + album.artist + ' full album');
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'search it on YouTube';
+      empty.append(text, link, '.');
+    }
+
+    function select(index) {
+      var album = ALBUMS[index];
+      var ready = isReady(album);
+
+      if (ready) {
+        frame.src = embedUrl(album);
+        frame.hidden = false;
+        empty.hidden = true;
+      } else {
+        frame.removeAttribute('src');
+        frame.hidden = true;
+        empty.hidden = false;
+        showMessage(album);
+      }
+
+      Array.prototype.forEach.call(grid.children, function (card, i) {
+        card.classList.toggle('is-on', i === index);
+        card.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      });
+    }
+
+    ALBUMS.forEach(function (album, i) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'sx-card';
+
+      var img = document.createElement('img');
+      img.src = album.cover;
+      img.alt = album.title + ' cover';
+      img.loading = 'lazy';
+      img.onerror = function () { img.style.background = '#1c2540'; };
+
+      var body = document.createElement('div');
+      body.className = 'sx-card-body';
+      var t = document.createElement('p');
+      t.className = 'sx-card-title';
+      t.textContent = album.title;
+      var s = document.createElement('p');
+      s.className = 'sx-card-sub';
+      s.textContent = album.artist;
+      body.append(t, s);
+
+      card.append(img, body);
+      card.addEventListener('click', function () { select(i); });
+      grid.appendChild(card);
     });
+
+    select(0);
   }
 
-  ALBUMS.forEach(function (album, i) {
-    var card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'sx-card';
-    card.innerHTML =
-      '<img src="' + album.cover + '" alt="' + album.title + ' cover" loading="lazy" />' +
-      '<div class="sx-card-body"><p class="sx-card-title"></p><p class="sx-card-sub"></p></div>';
-    card.querySelector('.sx-card-title').textContent = album.title;
-    card.querySelector('.sx-card-sub').textContent = album.artist;
-    card.addEventListener('click', function () { select(i); });
-    grid.appendChild(card);
-  });
-
-  select(0);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
