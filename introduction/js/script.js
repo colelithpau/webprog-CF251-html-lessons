@@ -1383,11 +1383,90 @@ function initCertRing() {
   window.addEventListener('resize', onScroll);
   update();
 }
+
+/* ---------- Gallery ring + typewriter ---------- */
+function initGallery() {
+  var stage = $('glStage');
+  var ring = $('glRing');
+  var typeEl = $('glType');
+  if (!stage || !ring || !typeEl) return;
+
+  var items = ring.querySelectorAll('.gl-item');
+  var N = items.length;
+  if (!N) return;
+
+  // Size the photos and place them evenly on a circle
+  function layout() {
+    var size = stage.clientWidth;
+    var w = Math.round(size * 0.22);
+    var R = size / 2 - w / 2 - 4;
+    items.forEach(function (el, i) {
+      var a = (360 / N) * i;
+      el.style.width = w + 'px';
+      el.style.height = w + 'px';
+      el.style.marginLeft = -w / 2 + 'px';
+      el.style.marginTop = -w / 2 + 'px';
+      el.style.transform = 'rotate(' + a + 'deg) translateY(' + (-R) + 'px) rotate(' + (-a) + 'deg)';
+    });
+  }
+
+  // Scroll down = clockwise, scroll up = counter-clockwise
+  var last = window.scrollY;
+  var target = 0, current = 0;
+
+  function frame() {
+    var y = window.scrollY;
+    target += (y - last) * 0.2;   // degrees per pixel scrolled
+    last = y;
+    current += (target - current) * 0.1;   // smooth easing
+    if (!reduceMotion) {
+      ring.style.transform = 'rotate(' + current.toFixed(2) + 'deg)';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Typewriter: types the phrase, holds, erases, and repeats
+  var PHRASE = 'gallery of lith';
+  var i = 0, dir = 1, started = false;
+
+  function type() {
+    if (dir === 1) {
+      i++;
+      typeEl.textContent = PHRASE.slice(0, i);
+      if (i === PHRASE.length) { dir = -1; return setTimeout(type, 2200); }
+      return setTimeout(type, 110);
+    }
+    i--;
+    typeEl.textContent = PHRASE.slice(0, i);
+    if (i === 0) { dir = 1; return setTimeout(type, 600); }
+    setTimeout(type, 60);
+  }
+
+  if (reduceMotion) {
+    typeEl.textContent = PHRASE;
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !started) {
+        started = true;
+        type();
+        io.disconnect();
+      }
+    }, { threshold: 0.3 });
+    io.observe(stage);
+  } else {
+    typeEl.textContent = PHRASE;
+  }
+
+  window.addEventListener('resize', layout);
+  layout();
+  if (!reduceMotion) requestAnimationFrame(frame);
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
   initYear();
   initPixelArt();
+  initDraggableStickers();
   initRings();
   initScrapbook();
   initFunFacts();
@@ -1397,10 +1476,10 @@ function init() {
   initNav();
   initHeroScramble();
   initFollowCursor();
-  initDraggableStickers();
-  initGuestReceipt();
   initSfx();
   initGame();
+  initGallery();
+  initGuestReceipt();
 }
 
   if (document.readyState === 'loading') {
