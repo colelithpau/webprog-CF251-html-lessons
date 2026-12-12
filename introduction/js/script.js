@@ -1054,6 +1054,61 @@ function initFollowCursor() {
   }
   animate();
 }
+/* ---------- Draggable scrapbook stickers ---------- */
+function initDraggableStickers() {
+  var stickers = document.querySelectorAll('.scene .sticker');
+  if (!stickers.length) return;
+
+  var KEY = 'stickerOffsets';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  var offsets = [];
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(offsets)); } catch (e) {}
+  }
+
+  function applyOffset(el, o) {
+    el.style.translate = o.x + 'px ' + o.y + 'px';
+  }
+
+  stickers.forEach(function (el, i) {
+    var o = saved[i] || { x: 0, y: 0 };
+    offsets[i] = o;
+    applyOffset(el, o);
+
+    var drag = null;
+
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('is-dragging');
+      drag = { startX: e.clientX, startY: e.clientY, ox: offsets[i].x, oy: offsets[i].y };
+    });
+
+    el.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      offsets[i] = {
+        x: drag.ox + (e.clientX - drag.startX),
+        y: drag.oy + (e.clientY - drag.startY)
+      };
+      applyOffset(el, offsets[i]);
+    });
+
+    function endDrag(e) {
+      if (!drag) return;
+      drag = null;
+      el.classList.remove('is-dragging');
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      save();
+    }
+
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+  });
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
@@ -1068,6 +1123,7 @@ function init() {
   initNav();
   initHeroScramble();
   initFollowCursor();
+  initDraggableStickers();
 }
 
   if (document.readyState === 'loading') {
