@@ -140,7 +140,7 @@ var PHOTOS = [
   { src: 'images/scrapbook/cat.jpeg', alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
   { src: 'images/scrapbook/sunset.jpeg', alt: 'Sunset over the beach', caption: 'golden hour' },
   { src: 'images/scrapbook/view.jpeg', alt: 'View of Taal Lake from the hills', caption: 'Tagaytay View' },
-  { src: 'images/scrapbook/beach-photo.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+  { src: 'images/scrapbook/beach.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
 ];
 
   function onSwipe(el, callback) {
@@ -194,7 +194,7 @@ var PHOTOS = [
   { src: 'images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
   { src: 'images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
   { src: 'images/scrapbook/view.jpeg',  alt: 'View of Tagaytay from the hills', caption: 'Taal view' },
-  { src: 'images/scrapbook/beach-photo.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+  { src: 'images/scrapbook/beach.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
 ];
 
     function openLightbox() {
