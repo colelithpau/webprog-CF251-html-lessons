@@ -1,10 +1,21 @@
+/* ==========================================================
+   SCRIPT.JS
+   1.  Helpers              8.  Skills sphere
+   2.  Theme, footer, rings 9.  Certification ring
+   3.  Hero effects         10. Gallery ring + typewriter
+   4.  Scrapbook            11. Nav highlight
+   5.  Fun facts            12. Init
+   6.  Toolbox game
+   7.  Sound effects
+   Music covers live in section 8 of this file.
+   ========================================================== */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Helpers */
+  /* ---------- 1. Helpers ---------- */
   function $(id) { return document.getElementById(id); }
 
   function storeGet(key) {
@@ -35,7 +46,7 @@
     return img;
   }
 
-  /* Theme, footer, hero, rings*/
+  /* ---------- 2. Theme, footer, pixel heart, rings ---------- */
   function initTheme() {
     var root = document.documentElement;
     $('themeBtn').addEventListener('click', function () {
@@ -49,81 +60,78 @@
     $('year').textContent = new Date().getFullYear();
   }
 
+  // Animated pixel heart in the hero
   function initPixelArt() {
-  var canvas = $('pixelArt');
-  if (!canvas) return;
+    var canvas = $('pixelArt');
+    if (!canvas) return;
 
-  // 1 = filled pixel, 0 = empty. Edit the rows to change the shape.
-  var art = [
-    '011100001110',
-    '011111111110',
-    '111111111111',
-    '011111111110',
-    '001111111100',
-    '000111111000',
-    '000011110000',
-    '000001100000'
-  ];
+    // 1 = filled pixel, 0 = empty
+    var art = [
+      '011100001110',
+      '011111111110',
+      '111111111111',
+      '011111111110',
+      '001111111100',
+      '000111111000',
+      '000011110000',
+      '000001100000'
+    ];
 
-  var COLS = art[0].length, ROWS = art.length;
-  var CELL = 10, GAP = 2;
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
-  var W = COLS * CELL, H = ROWS * CELL;
-  var reduce = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var COLS = art[0].length, ROWS = art.length;
+    var CELL = 10, GAP = 2;
+    var DPR = Math.min(2, window.devicePixelRatio || 1);
+    var W = COLS * CELL, H = ROWS * CELL;
 
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
-  canvas.style.width = '120px';
-  canvas.style.height = 'auto';
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    canvas.style.width = '120px';
+    canvas.style.height = 'auto';
 
-  var ctx = canvas.getContext('2d');
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-  var color = getComputedStyle(document.documentElement)
-    .getPropertyValue('--pink').trim() || '#f2a7bd';
+    var color = getComputedStyle(document.documentElement)
+      .getPropertyValue('--pink').trim() || '#f2a7bd';
 
-  var pixels = [];
-  art.forEach(function (row, y) {
-    for (var x = 0; x < row.length; x++) {
-      if (row[x] === '1') pixels.push({ x: x, y: y, phase: (x + y) * 0.35 });
-    }
-  });
-
-  var start = performance.now();
-
-  function draw(now) {
-    var t = (now - start) / 1000;
-    // Heartbeat: a quick swell about every 1.5 seconds
-    var beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 4)), 6);
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = color;
-
-    pixels.forEach(function (p) {
-      // Pixels pop in from the center outward, then keep bobbing
-      var intro = Math.min(1, Math.max(0, (t - p.phase * 0.15) / 0.4));
-      var ease = 1 - Math.pow(1 - intro, 3);
-      var wave = Math.sin(t * 2.2 - p.phase) * 2;
-
-      var size = (CELL - GAP) * ease * beat;
-      var cx = p.x * CELL + CELL / 2;
-      var cy = p.y * CELL + CELL / 2 + wave;
-      ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
+    var pixels = [];
+    art.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) {
+        if (row[x] === '1') pixels.push({ x: x, y: y, phase: (x + y) * 0.35 });
+      }
     });
 
-    if (!reduce) requestAnimationFrame(draw);
+    var start = performance.now();
+
+    function draw(now) {
+      var t = (now - start) / 1000;
+      var beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 4)), 6);
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = color;
+
+      pixels.forEach(function (p) {
+        var intro = Math.min(1, Math.max(0, (t - p.phase * 0.15) / 0.4));
+        var ease = 1 - Math.pow(1 - intro, 3);
+        var wave = Math.sin(t * 2.2 - p.phase) * 2;
+
+        var size = (CELL - GAP) * ease * beat;
+        var cx = p.x * CELL + CELL / 2;
+        var cy = p.y * CELL + CELL / 2 + wave;
+        ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
+      });
+
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+
+    if (reduceMotion) {
+      start = -10000;
+      draw(performance.now());
+    } else {
+      requestAnimationFrame(draw);
+    }
   }
 
-  if (reduce) {
-    // Show the finished heart, still, for visitors who prefer less motion
-    start = -10000;
-    draw(performance.now());
-  } else {
-    requestAnimationFrame(draw);
-  }
-}
-
+  // Spiral binding rings on the notebook
   function initRings() {
     var spine = $('spine');
     if (!spine) return;
@@ -134,14 +142,136 @@
     }
   }
 
-  /* Scrapbook photos + lightbox  */
-var PHOTOS = [
-  { src: 'images/scrapbook/selfie.jpg', alt: 'Selfie in a floral top', caption: 'mood of the day' },
-  { src: 'images/scrapbook/cat.jpeg', alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
-  { src: 'images/scrapbook/sunset.jpeg', alt: 'Sunset over the beach', caption: 'golden hour' },
-  { src: 'images/scrapbook/view.jpeg', alt: 'View of Taal Lake from the hills', caption: 'Tagaytay View' },
-  { src: 'images/scrapbook/beach.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
-];
+  /* ---------- 3. Hero effects ---------- */
+
+  // Cipher text that decodes into the heading
+  function initHeroScramble() {
+    var h1 = document.querySelector('.hero h1');
+    if (!h1 || reduceMotion) return;
+
+    var segments = [];
+    h1.childNodes.forEach(function (node) {
+      if (node.nodeType === 3) {
+        segments.push({ text: node.textContent, accent: false });
+      } else if (node.classList && node.classList.contains('accent')) {
+        segments.push({ text: node.textContent, accent: true });
+      }
+    });
+
+    var original = h1.innerHTML;
+    var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
+    var CIPHER = '?>!_]=-/\\#*<>[]{}+%';
+    var DURATION = 1400;
+    var running = false;
+
+    function randomCipher() {
+      return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
+    }
+
+    function draw(progress) {
+      h1.textContent = '';
+      var index = 0;
+
+      segments.forEach(function (seg) {
+        var parent = h1;
+        if (seg.accent) {
+          parent = document.createElement('span');
+          parent.className = 'accent';
+          h1.appendChild(parent);
+        }
+        for (var i = 0; i < seg.text.length; i++, index++) {
+          var ch = seg.text.charAt(i);
+          var span = document.createElement('span');
+          var resolved = index < Math.floor(progress * total);
+          if (ch === ' ' || resolved) {
+            span.textContent = ch;
+          } else {
+            span.textContent = randomCipher();
+            span.style.opacity = '.7';
+          }
+          parent.appendChild(span);
+        }
+      });
+    }
+
+    function run() {
+      if (running) return;
+      running = true;
+      var startTime = null;
+
+      function step(ts) {
+        if (startTime === null) startTime = ts;
+        var progress = Math.min(1, (ts - startTime) / DURATION);
+        if (progress < 1) {
+          draw(progress);
+          requestAnimationFrame(step);
+        } else {
+          h1.innerHTML = original;
+          running = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    draw(0);
+    run();
+    h1.addEventListener('mouseenter', run);
+  }
+
+  // Hero pixel heart (and any .follow element) drifts toward the cursor
+  function initFollowCursor() {
+    var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (!fine || reduceMotion) return;
+
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    var targets = [];
+    hero.querySelectorAll('.pixel-art, .follow').forEach(function (el) {
+      targets.push({ el: el, x: 0, y: 0, tx: 0, ty: 0 });
+    });
+    if (!targets.length) return;
+
+    var MAX = 22;
+    var EASE = 0.08;
+
+    window.addEventListener('pointermove', function (e) {
+      var rect = hero.getBoundingClientRect();
+      var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targets.forEach(function (t) {
+        t.tx = Math.max(-1, Math.min(1, nx)) * MAX;
+        t.ty = Math.max(-1, Math.min(1, ny)) * MAX;
+      });
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', function () {
+      targets.forEach(function (t) { t.tx = 0; t.ty = 0; });
+    });
+
+    function animate() {
+      targets.forEach(function (t) {
+        t.x += (t.tx - t.x) * EASE;
+        t.y += (t.ty - t.y) * EASE;
+        var tilt = t.x * 0.15;
+        t.el.style.transform =
+          'translate3d(' + t.x.toFixed(2) + 'px,' + t.y.toFixed(2) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+
+  /* ---------- 4. Scrapbook ---------- */
+
+  // Photos in images/scrapbook/. Match these names to your files exactly.
+  var PHOTOS = [
+    { src: 'images/scrapbook/selfie.jpg', alt: 'Selfie in a floral top', caption: 'mood of the day' },
+    { src: 'images/scrapbook/cat.jpeg', alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
+    { src: 'images/scrapbook/sunset.jpeg', alt: 'Sunset over the beach', caption: 'golden hour' },
+    { src: 'images/scrapbook/view.jpeg', alt: 'View of Taal Lake from Tagaytay', caption: 'Tagaytay view' },
+    { src: 'images/scrapbook/beach.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
+  ];
 
   function onSwipe(el, callback) {
     var x0 = 0, y0 = 0;
@@ -189,13 +319,6 @@ var PHOTOS = [
       });
       if (isOpen()) showInLightbox();
     }
-     var PHOTOS = [
-  { src: 'images/scrapbook/selfie.jpg',     alt: 'Selfie in a floral top', caption: 'mood of the day' },
-  { src: 'images/scrapbook/cat.jpeg',        alt: 'My cat sleeping on tiles', caption: 'my cat, the boss' },
-  { src: 'images/scrapbook/sunset.jpeg',     alt: 'Sunset over the beach', caption: 'golden hour' },
-  { src: 'images/scrapbook/view.jpeg',  alt: 'View of Tagaytay from the hills', caption: 'Taal view' },
-  { src: 'images/scrapbook/beach.jpeg', alt: 'Sitting on the beach in a pink floral dress', caption: 'beach day' }
-];
 
     function openLightbox() {
       lastFocus = document.activeElement;
@@ -250,8 +373,63 @@ var PHOTOS = [
     go(0);
   }
 
-  /* ---------- 4. Fun facts ---------- */
-  // Placeholder facts. Edit these to say something about you.
+  // Stickers in the scrapbook can be dragged; positions are saved in the browser
+  function initDraggableStickers() {
+    var stickers = document.querySelectorAll('.scene .sticker');
+    if (!stickers.length) return;
+
+    var KEY = 'stickerOffsets';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+    var offsets = [];
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(offsets)); } catch (e) {}
+    }
+
+    function applyOffset(el, o) {
+      el.style.translate = o.x + 'px ' + o.y + 'px';
+    }
+
+    stickers.forEach(function (el, i) {
+      var o = saved[i] || { x: 0, y: 0 };
+      offsets[i] = o;
+      applyOffset(el, o);
+
+      var drag = null;
+
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-dragging');
+        drag = { startX: e.clientX, startY: e.clientY, ox: offsets[i].x, oy: offsets[i].y };
+      });
+
+      el.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        offsets[i] = {
+          x: drag.ox + (e.clientX - drag.startX),
+          y: drag.oy + (e.clientY - drag.startY)
+        };
+        applyOffset(el, offsets[i]);
+      });
+
+      function endDrag(e) {
+        if (!drag) return;
+        drag = null;
+        el.classList.remove('is-dragging');
+        try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+        save();
+      }
+
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+    });
+  }
+
+  /* ---------- 5. Fun facts ---------- */
   var FUN_FACTS = [
     'I think the best part of a project is the first time it finally runs.',
     'My cat is basically my project manager.',
@@ -270,8 +448,7 @@ var PHOTOS = [
     next();
   }
 
-  /*  5. Toolbox game  */
-  // The seven blocks in the puzzle. shape is a list of [row, col] cells.
+  /* ---------- 6. Toolbox game ---------- */
   var GAME_TOOLS = [
     { name: 'HTML', label: 'HTML', color: '#ffd9c9', edge: '#e34f26',
       logo: '<path d="M3 2l1.8 17.2L12 22l7.2-2.8L21 2z" fill="#e34f26"/><text x="12" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#fff">5</text>',
@@ -322,8 +499,10 @@ var PHOTOS = [
     var pauseBtn = $('gPause');
 
     var board = [], cur = null, nextT = null;
-    var score = 0, lines = 0, level = 1, best = +storeGet(BEST_KEY) || 0;
-    var state = 'ready', acc = 0, last = 0;
+    var score = 0, lines = 0, level = 1;
+    var best = +storeGet(BEST_KEY) || 0;
+    var state = 'ready';
+    var acc = 0, last = 0;
     var clearRows = null, clearUntil = 0;
 
     cv.width = W * DPR;
@@ -339,12 +518,14 @@ var PHOTOS = [
     });
 
     var list = $('toolList');
-    GAME_TOOLS.forEach(function (t) {
-      var li = document.createElement('li');
-      li.appendChild(logoImg(t.img.src, t.label));
-      li.appendChild(document.createTextNode(t.name));
-      list.appendChild(li);
-    });
+    if (list && !list.children.length) {
+      GAME_TOOLS.forEach(function (t) {
+        var li = document.createElement('li');
+        li.appendChild(logoImg(t.img.src, t.label));
+        li.appendChild(document.createTextNode(t.name));
+        list.appendChild(li);
+      });
+    }
 
     function newBoard() {
       var b = [];
@@ -365,6 +546,32 @@ var PHOTOS = [
         var R = r + d[0], C = c + d[1];
         return R >= 0 && R < ROWS && C >= 0 && C < COLS && !board[R][C];
       });
+    }
+
+    function hud() {
+      if (score > best) {
+        best = score;
+        storeSet(BEST_KEY, best);
+      }
+      $('gScore').textContent = score;
+      $('gLines').textContent = lines;
+      $('gLevel').textContent = level;
+      $('gBest').textContent = best;
+    }
+
+    function showOver(title, text, btn) {
+      ovTitle.textContent = title;
+      ovText.textContent = text;
+      ovBtn.textContent = btn;
+      over.classList.add('show');
+    }
+
+    function gameOver() {
+      state = 'over';
+      cur = null;
+      hud();
+      showOver('Out of space', 'Final score: ' + score, 'Play again ↻');
+      SFX.play('over');
     }
 
     function spawn() {
@@ -390,6 +597,7 @@ var PHOTOS = [
     }
 
     function lock() {
+      SFX.play('lock');
       cur.s.forEach(function (d) { board[cur.r + d[0]][cur.c + d[1]] = cur.t; });
       cur = null;
       var full = [];
@@ -404,6 +612,7 @@ var PHOTOS = [
 
     function finishClear() {
       var n = clearRows.length;
+      SFX.play('clear', n);
       board = board.filter(function (_, i) { return clearRows.indexOf(i) < 0; });
       while (board.length < ROWS) board.unshift(new Array(COLS).fill(null));
       clearRows = null;
@@ -434,31 +643,20 @@ var PHOTOS = [
       return r;
     }
 
-    function act(a) {
-      if (a === 'pause') return togglePause();
-      if (state !== 'playing' || clearRows || !cur) return;
-      if (a === 'left') move(-1);
-      if (a === 'right') move(1);
-      if (a === 'down') {
-        if (fits(cur.s, cur.r + 1, cur.c)) { cur.r++; score++; hud(); }
-        else lock();
+    function togglePause() {
+      if (state === 'playing') {
+        state = 'paused';
+        SFX.play('pause');
+        showOver('Paused', 'Press P or resume to keep stacking.', 'Resume ▶');
+        pauseBtn.textContent = 'Resume';
+      } else if (state === 'paused') {
+        state = 'playing';
+        SFX.play('resume');
+        acc = 0;
+        last = performance.now();
+        over.classList.remove('show');
+        pauseBtn.textContent = 'Pause';
       }
-      if (a === 'rotate') rotate();
-      if (a === 'drop') hardDrop();
-    }
-
-    function showOver(title, text, btn) {
-      ovTitle.textContent = title;
-      ovText.textContent = text;
-      ovBtn.textContent = btn;
-      over.classList.add('show');
-    }
-
-    function gameOver() {
-      state = 'over';
-      cur = null;
-      hud();
-      showOver('Out of space', 'Final score: ' + score, 'Play again ↻');
     }
 
     function start() {
@@ -471,32 +669,22 @@ var PHOTOS = [
       pauseBtn.textContent = 'Pause';
       spawn();
       hud();
+      last = performance.now();
       wrap.focus({ preventScroll: true });
+      SFX.play('start');
     }
 
-    function togglePause() {
-      if (state === 'playing') {
-        state = 'paused';
-        showOver('Paused', 'Press P or resume to keep stacking.', 'Resume ▶');
-        pauseBtn.textContent = 'Resume';
-      } else if (state === 'paused') {
-        state = 'playing';
-        acc = 0;
-        last = performance.now();
-        over.classList.remove('show');
-        pauseBtn.textContent = 'Pause';
+    function act(a) {
+      if (a === 'pause') return togglePause();
+      if (state !== 'playing' || clearRows || !cur) return;
+      if (a === 'left') move(-1);
+      if (a === 'right') move(1);
+      if (a === 'down') {
+        if (fits(cur.s, cur.r + 1, cur.c)) { cur.r++; score++; hud(); }
+        else lock();
       }
-    }
-
-    function hud() {
-      if (score > best) {
-        best = score;
-        storeSet(BEST_KEY, best);
-      }
-      $('gScore').textContent = score;
-      $('gLines').textContent = lines;
-      $('gLevel').textContent = level;
-      $('gBest').textContent = best;
+      if (a === 'rotate') { rotate(); SFX.play('rotate'); }
+      if (a === 'drop') hardDrop();
     }
 
     function drawBlock(g, x, y, s, t, label) {
@@ -509,17 +697,17 @@ var PHOTOS = [
       g.lineWidth = 1.5;
       g.stroke();
 
-      var ls = s * (label ? .5 : .62);
-      var ly = label ? y + s * .1 : y + (s - ls) / 2;
+      var ls = s * (label ? 0.5 : 0.62);
+      var ly = label ? y + s * 0.1 : y + (s - ls) / 2;
       if (t.img.complete && t.img.naturalWidth) {
         g.drawImage(t.img, x + (s - ls) / 2, ly, ls, ls);
       }
       if (label) {
         g.fillStyle = '#2b1a24';
-        g.font = '700 ' + (s * .17).toFixed(1) + 'px Inter, sans-serif';
+        g.font = '700 ' + (s * 0.17).toFixed(1) + 'px Inter, sans-serif';
         g.textAlign = 'center';
         g.textBaseline = 'alphabetic';
-        g.fillText(t.label, x + s / 2, y + s * .9);
+        g.fillText(t.label, x + s / 2, y + s * 0.9);
       }
     }
 
@@ -529,10 +717,10 @@ var PHOTOS = [
       ctx.strokeStyle = 'rgba(164, 173, 198, .12)';
       ctx.lineWidth = 1;
       for (var c = 1; c < COLS; c++) {
-        ctx.beginPath(); ctx.moveTo(c * CELL + .5, 0); ctx.lineTo(c * CELL + .5, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(c * CELL + 0.5, 0); ctx.lineTo(c * CELL + 0.5, H); ctx.stroke();
       }
       for (var r = 1; r < ROWS; r++) {
-        ctx.beginPath(); ctx.moveTo(0, r * CELL + .5); ctx.lineTo(W, r * CELL + .5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, r * CELL + 0.5); ctx.lineTo(W, r * CELL + 0.5); ctx.stroke();
       }
 
       board.forEach(function (row, rr) {
@@ -545,7 +733,7 @@ var PHOTOS = [
         var gr = ghostRow();
         if (gr !== cur.r) {
           ctx.save();
-          ctx.globalAlpha = .55;
+          ctx.globalAlpha = 0.55;
           ctx.strokeStyle = cur.t.edge;
           ctx.lineWidth = 2;
           ctx.setLineDash([4, 3]);
@@ -593,21 +781,30 @@ var PHOTOS = [
       requestAnimationFrame(frame);
     }
 
-    wrap.addEventListener('keydown', function (e) {
+    // Clicking the game box focuses it, so the keys work
+    wrap.addEventListener('click', function (e) {
+      if (!e.target.closest('button')) wrap.focus({ preventScroll: true });
+    });
+
+    // Keys work whenever the game box or one of its buttons has focus
+    document.addEventListener('keydown', function (e) {
+      if (!wrap.contains(document.activeElement)) return;
+
       if (state !== 'playing' && state !== 'paused') {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); }
         return;
       }
+
       var a = KEYS[e.key];
       if (!a) return;
       e.preventDefault();
       act(a);
     });
 
-    document.querySelectorAll('[data-act]').forEach(function (b) {
+    wrap.querySelectorAll('[data-act]').forEach(function (b) {
       b.addEventListener('click', function () { act(b.dataset.act); });
     });
-    pauseBtn.addEventListener('click', function () { act('pause'); });
+    pauseBtn.addEventListener('click', togglePause);
     $('gReset').addEventListener('click', start);
     ovBtn.addEventListener('click', function () {
       if (state === 'paused') togglePause();
@@ -620,6 +817,124 @@ var PHOTOS = [
     last = performance.now();
     requestAnimationFrame(frame);
   }
+
+  /* ---------- 7. Sound effects (synthesized, no files) ---------- */
+  var SFX = (function () {
+    var ctx = null, master = null;
+    var muted = storeGet('sfxMuted') === '1';
+
+    // Creates the audio engine on the first user interaction
+    function ensure() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = muted ? 0 : 0.35;
+        master.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+
+    // One soft tone with a quick attack and a smooth fade out
+    function tone(freq, t0, dur, o) {
+      o = o || {};
+      var c = ensure();
+      if (!c) return;
+      var osc = c.createOscillator();
+      var g = c.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo, t0 + dur);
+      var peak = o.gain || 0.2;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + (o.attack || 0.01));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.05);
+    }
+
+    var sounds = {
+      click:  function (t) { tone(900, t, 0.06, { type: 'triangle', gain: 0.14, slideTo: 1300 }); },
+      tick:   function (t) { tone(1400, t, 0.03, { gain: 0.05 }); },
+      hover:  function (t) { tone(1600, t, 0.09, { gain: 0.05 }); tone(2100, t + 0.03, 0.08, { gain: 0.03 }); },
+      pop:    function (t) { tone(700, t, 0.12, { type: 'sine', gain: 0.18, slideTo: 1400 }); },
+      start:  function (t) {
+        [523, 659, 784, 1047].forEach(function (f, i) {
+          tone(f, t + i * 0.07, 0.18, { type: 'triangle', gain: 0.16 });
+        });
+      },
+      pause:  function (t) {
+        tone(660, t, 0.12, { type: 'square', gain: 0.06 });
+        tone(440, t + 0.1, 0.2, { type: 'square', gain: 0.06 });
+      },
+      resume: function (t) {
+        tone(440, t, 0.12, { type: 'square', gain: 0.06 });
+        tone(660, t + 0.1, 0.2, { type: 'square', gain: 0.06 });
+      },
+      rotate: function (t) { tone(700, t, 0.05, { type: 'triangle', gain: 0.08, slideTo: 950 }); },
+      lock:   function (t) { tone(180, t, 0.08, { type: 'square', gain: 0.09, slideTo: 110 }); },
+      clear:  function (t, n) {
+        var notes = [784, 988, 1175, 1568, 1976, 2349];
+        notes.slice(0, 2 + (n || 1)).forEach(function (f, i) {
+          tone(f, t + i * 0.06, 0.22, { type: 'sine', gain: 0.14 });
+        });
+      },
+      over:   function (t) {
+        tone(420, t, 0.9, { type: 'sawtooth', gain: 0.12, slideTo: 70 });
+        tone(210, t + 0.05, 0.9, { type: 'triangle', gain: 0.1, slideTo: 60 });
+      }
+    };
+
+    function play(name, arg) {
+      var c = ensure();
+      if (!c || !sounds[name]) return;
+      sounds[name](c.currentTime + 0.01, arg);
+    }
+
+    function setMuted(value) {
+      muted = value;
+      storeSet('sfxMuted', value ? '1' : '0');
+      if (master) master.gain.value = muted ? 0 : 0.35;
+    }
+
+    // Connects the music.exe button to the mute toggle
+    function bindToggle(btn) {
+      if (!btn) return;
+      function label() {
+        btn.textContent = muted ? 'sfx off' : 'sfx on';
+        btn.classList.toggle('is-off', muted);
+      }
+      btn.addEventListener('click', function () {
+        setMuted(!muted);
+        label();
+        if (!muted) play('click');
+      });
+      label();
+    }
+
+    return { play: play, bindToggle: bindToggle };
+  })();
+
+  // Soft click for buttons, links, and cards; a faint tick elsewhere
+  function initSfx() {
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      if (el.closest('button, a, .card, .cover, .tile, .sx-card, .gs-role')) {
+        SFX.play('click');
+      } else {
+        SFX.play('tick');
+      }
+    }, { passive: true });
+
+    SFX.bindToggle($('mbSfx'));
+  }
+
+  /* ---------- 8. Music covers (official artwork) ---------- */
   var GENRES = {
     opm: { label: 'OPM / Indie' },
     rnb: { label: 'R&B / Soul' },
@@ -627,39 +942,33 @@ var PHOTOS = [
     hip: { label: 'Hip-Hop' }
   };
 
+  // Covers are local files in images/music/. Each link opens a YouTube search.
+  function ytSearch(q) {
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  }
+
   var MUSIC = [
-     var MUSIC = [
-        { name: 'Panaginip', sub: 'single', artist: 'Nicole', genre: 'opm',
-          img: 'https://placehold.co/300x300/f2a7bd/2b1a24?text=Panaginip',
-          url: 'https://open.spotify.com/search/Panaginip%20Nicole' },
-        { name: 'SB19', sub: 'discography', artist: 'SB19', genre: 'opm',
-          img: 'https://placehold.co/300x300/ffb4a2/2b1a24?text=SB19',
-          url: 'https://open.spotify.com/search/SB19' },
-        { name: 'Frank Ocean', sub: 'discography', artist: 'Frank Ocean', genre: 'rnb',
-          img: 'https://placehold.co/300x300/b9a2d8/2b1a24?text=Frank+Ocean',
-          url: 'https://open.spotify.com/search/Frank%20Ocean' },
-        { name: 'Brent Faiyaz', sub: 'discography', artist: 'Brent Faiyaz', genre: 'rnb',
-          img: 'https://placehold.co/300x300/9fd0e8/2b1a24?text=Brent+Faiyaz',
-          url: 'https://open.spotify.com/search/Brent%20Faiyaz' },
-        { name: 'Daniel Caesar', sub: 'discography', artist: 'Daniel Caesar', genre: 'rnb',
-          img: 'https://placehold.co/300x300/d9c6f0/2b1a24?text=Daniel+Caesar',
-          url: 'https://open.spotify.com/search/Daniel%20Caesar' },
-        { name: 'Clairo', sub: 'top tracks', artist: 'Clairo', genre: 'pop',
-          img: 'https://placehold.co/300x300/bfe6d3/2b1a24?text=Clairo',
-          url: 'https://open.spotify.com/search/Clairo' },
-        { name: 'LANY', sub: 'discography', artist: 'LANY', genre: 'pop',
-          img: 'https://placehold.co/300x300/a7c4f0/2b1a24?text=LANY',
-          url: 'https://open.spotify.com/search/LANY' },
-        { name: 'Olivia Rodrigo', sub: 'popular hits', artist: 'Olivia Rodrigo', genre: 'pop',
-          img: 'https://placehold.co/300x300/e58fa6/2b1a24?text=Olivia+Rodrigo',
-          url: 'https://open.spotify.com/search/Olivia%20Rodrigo' },
-        { name: 'Joji', sub: 'top tracks', artist: 'Joji', genre: 'pop',
-          img: 'https://placehold.co/300x300/f6e7a8/2b1a24?text=Joji',
-          url: 'https://open.spotify.com/search/Joji' },
-        { name: 'Kanye West', sub: 'selected tracks', artist: 'Kanye West', genre: 'hip',
-          img: 'https://placehold.co/300x300/ffe3a3/2b1a24?text=Kanye+West',
-          url: 'https://open.spotify.com/search/Kanye%20West' }
-      ];
+    { name: 'Panaginip', sub: 'Nicole', artist: 'Nicole', genre: 'opm',
+      img: 'images/music/panaginip.jpg', url: ytSearch('Panaginip Nicole') },
+    { name: 'SB19', sub: 'discography', artist: 'SB19', genre: 'opm',
+      img: 'images/music/sb19.jpg', url: ytSearch('SB19 full album') },
+    { name: 'Frank Ocean', sub: 'discography', artist: 'Frank Ocean', genre: 'rnb',
+      img: 'images/music/frank-ocean.jpg', url: ytSearch('Frank Ocean full album') },
+    { name: 'Brent Faiyaz', sub: 'Icon', artist: 'Brent Faiyaz', genre: 'rnb',
+      img: 'images/music/brent-faiyaz.jpg', url: ytSearch('Brent Faiyaz Icon full album') },
+    { name: 'Daniel Caesar', sub: 'Freudian', artist: 'Daniel Caesar', genre: 'rnb',
+      img: 'images/music/daniel-caesar.jpg', url: ytSearch('Daniel Caesar Freudian full album') },
+    { name: 'Clairo', sub: 'Immunity', artist: 'Clairo', genre: 'pop',
+      img: 'images/music/clairo.jpg', url: ytSearch('Clairo Immunity full album') },
+    { name: 'LANY', sub: 'discography', artist: 'LANY', genre: 'pop',
+      img: 'images/music/lany.jpg', url: ytSearch('LANY full album') },
+    { name: 'Olivia Rodrigo', sub: 'popular hits', artist: 'Olivia Rodrigo', genre: 'pop',
+      img: 'images/music/olivia-rodrigo.jpg', url: ytSearch('Olivia Rodrigo songs') },
+    { name: 'Joji', sub: 'top tracks', artist: 'Joji', genre: 'pop',
+      img: 'images/music/joji.jpg', url: ytSearch('Joji top songs') },
+    { name: 'Kanye West', sub: 'selected tracks', artist: 'Kanye West', genre: 'hip',
+      img: 'images/music/kanye-west.jpg', url: ytSearch('Kanye West selected songs') }
+  ];
 
   function initMusic() {
     var stage = $('mbStage');
@@ -667,24 +976,37 @@ var PHOTOS = [
 
     var speedInput = $('mbSpeed');
     var nowLabel = $('mbNowLabel'), nowTitle = $('mbNowTitle'), nowSub = $('mbNowSub');
-    var nowPlay = $('mbPlay'), nowOpen = $('mbOpen');
-    var audio = new Audio();
-    var playingItem = null, pinned = null, shown = null;
-    var speed = reduceMotion ? .15 : 1;
+    var nowOpen = $('mbOpen');
+    var nowPlay = $('mbPlay');
+    if (nowPlay) nowPlay.hidden = true;
+
+    var speed = reduceMotion ? 0.15 : 1;
+    if (speedInput) speedInput.value = speed;
     var W = 0, H = 0, last = performance.now();
-    speedInput.value = speed;
+    var shown = null, pinned = null;
 
     var items = MUSIC.map(function (t) {
       var el = document.createElement('button');
       el.type = 'button';
       el.className = 'cover';
       el.setAttribute('aria-label', t.name + ' by ' + t.artist);
-      el.innerHTML = '<img src="' + t.img + '" alt="" loading="lazy" />';
+
+      var img = document.createElement('img');
+      img.src = t.img;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.onerror = function () {
+        img.style.background = '#1c2540';
+        img.alt = t.name;
+      };
+      el.appendChild(img);
       stage.appendChild(el);
-      var a = Math.random() * Math.PI * 2, sp = .35 + Math.random() * .45;
+
+      var a = Math.random() * Math.PI * 2;
+      var sp = 0.35 + Math.random() * 0.45;
       return {
         data: t, el: el,
-        k: .85 + Math.random() * .25,
+        k: 0.85 + Math.random() * 0.25,
         size: 0, x: 0, y: 0, placed: false,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
         paused: false
@@ -694,7 +1016,7 @@ var PHOTOS = [
     function measure() {
       W = stage.clientWidth;
       H = stage.clientHeight;
-      var base = Math.max(64, Math.min(W, H) * .2);
+      var base = Math.max(64, Math.min(W, H) * 0.2);
       items.forEach(function (it) {
         it.size = base * it.k;
         it.el.style.width = it.size + 'px';
@@ -729,47 +1051,24 @@ var PHOTOS = [
     function showNow(it, mode) {
       shown = it;
       if (!it) {
-        nowLabel.textContent = 'now hovering';
-        nowTitle.textContent = 'hover a cover';
-        nowSub.textContent = 'click to play a preview or open';
-        nowPlay.hidden = true;
-        nowOpen.hidden = true;
+        if (nowLabel) nowLabel.textContent = 'now hovering';
+        if (nowTitle) nowTitle.textContent = 'hover a cover';
+        if (nowSub) nowSub.textContent = 'click to find it on YouTube';
+        if (nowOpen) nowOpen.hidden = true;
         return;
       }
-      nowLabel.textContent = mode === 'hover' ? 'now hovering' : 'selected';
-      nowTitle.textContent = it.data.name;
-      nowSub.textContent = it.data.artist + ' · ' + it.data.sub + ' · ' + GENRES[it.data.genre].label;
-      nowOpen.href = it.data.url;
-      nowOpen.hidden = false;
-      nowPlay.hidden = !it.data.preview;
-      nowPlay.textContent = (playingItem === it && !audio.paused) ? '❚❚ pause' : '▶ preview';
-    }
-
-    function togglePreview(it) {
-      if (playingItem === it && !audio.paused) { audio.pause(); return; }
-      if (playingItem !== it) {
-        audio.src = it.data.preview;
-        playingItem = it;
+      if (nowLabel) nowLabel.textContent = mode === 'hover' ? 'now hovering' : 'selected';
+      if (nowTitle) nowTitle.textContent = it.data.name;
+      if (nowSub) nowSub.textContent = it.data.sub + ' · ' + GENRES[it.data.genre].label;
+      if (nowOpen) {
+        nowOpen.href = it.data.url;
+        nowOpen.hidden = false;
       }
-      audio.play().catch(function () {});
-    }
-
-    function activate(it) {
-      pinned = it;
-      if (it.data.preview) togglePreview(it);
-      else window.open(it.data.url, '_blank', 'noopener');
-      showNow(it, 'pin');
-    }
-
-    function syncAudio() {
-      items.forEach(function (x) {
-        x.el.classList.toggle('playing', x === playingItem && !audio.paused);
-      });
-      if (shown) showNow(shown, 'pin');
     }
 
     items.forEach(function (it) {
       var enter = function () {
+        SFX.play('hover');
         it.paused = true;
         it.el.classList.add('hot');
         showNow(it, 'hover');
@@ -783,17 +1082,17 @@ var PHOTOS = [
       it.el.addEventListener('focus', enter);
       it.el.addEventListener('pointerleave', leave);
       it.el.addEventListener('blur', leave);
-      it.el.addEventListener('click', function () { activate(it); });
+      it.el.addEventListener('click', function () {
+        SFX.play('pop');
+        pinned = it;
+        window.open(it.data.url, '_blank', 'noopener');
+        showNow(it, 'pin');
+      });
     });
 
-    nowPlay.addEventListener('click', function () {
-      if (shown && shown.data.preview) togglePreview(shown);
-    });
-    audio.addEventListener('play', syncAudio);
-    audio.addEventListener('pause', syncAudio);
-    audio.addEventListener('ended', function () { playingItem = null; syncAudio(); });
-
-    speedInput.addEventListener('input', function () { speed = +speedInput.value; });
+    if (speedInput) {
+      speedInput.addEventListener('input', function () { speed = +speedInput.value; });
+    }
     window.addEventListener('resize', measure);
 
     showNow(null);
@@ -801,7 +1100,7 @@ var PHOTOS = [
     requestAnimationFrame(frame);
   }
 
-  /* ---------- 7. Skills sphere + tool cards ---------- */
+  /* ---------- 9. Skills sphere + tool cards ---------- */
   var SKILL_TOOLS = [
     { name: 'HTML', label: 'HTML', blurb: 'The structure behind everything I build.',
       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
@@ -915,10 +1214,135 @@ var PHOTOS = [
     });
   }
 
-  /* ---------- 8. Nav highlight ---------- */
+  /* ---------- 10. Certifications: scroll-driven 3D ring ---------- */
+  function initCertRing() {
+    var wrap = document.querySelector('.cs-wrap');
+    var ring = $('csRing');
+    if (!wrap || !ring || reduceMotion) return;
+
+    var slides = ring.querySelectorAll('.cs-slide');
+    var N = slides.length;
+    if (!N) return;
+
+    var CARD_W = slides[0].offsetWidth || 240;
+    var R = Math.round((CARD_W / 2 + 24) / Math.tan(Math.PI / N));
+
+    slides.forEach(function (s, i) {
+      var a = (360 / N) * i;
+      s.style.transform = 'rotateY(' + a + 'deg) translateZ(' + R + 'px)';
+    });
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var rect = wrap.getBoundingClientRect();
+      var total = wrap.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+
+      var angle = p * 360;
+      ring.style.transform = 'rotateX(-6deg) rotateY(' + angle.toFixed(2) + 'deg)';
+
+      slides.forEach(function (s, i) {
+        var facing = (360 / N) * i + angle;
+        var front = (Math.cos(facing * Math.PI / 180) + 1) / 2;
+        s.style.opacity = (0.3 + 0.7 * front).toFixed(3);
+      });
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  /* ---------- 11. Gallery ring + typewriter ---------- */
+  function initGallery() {
+    var stage = $('glStage');
+    var ring = $('glRing');
+    var typeEl = $('glType');
+    if (!stage || !ring || !typeEl) return;
+
+    var items = ring.querySelectorAll('.gl-item');
+    var N = items.length;
+    if (!N) return;
+
+    function layout() {
+      var size = stage.clientWidth;
+      var w = Math.round(size * 0.22);
+      var R = size / 2 - w / 2 - 4;
+      items.forEach(function (el, i) {
+        var a = (360 / N) * i;
+        el.style.width = w + 'px';
+        el.style.height = w + 'px';
+        el.style.marginLeft = -w / 2 + 'px';
+        el.style.marginTop = -w / 2 + 'px';
+        el.style.transform = 'rotate(' + a + 'deg) translateY(' + (-R) + 'px) rotate(' + (-a) + 'deg)';
+      });
+    }
+
+    // Scroll down = clockwise, scroll up = counter-clockwise
+    var last = window.scrollY;
+    var target = 0, current = 0;
+
+    function frame() {
+      var y = window.scrollY;
+      target += (y - last) * 0.2;
+      last = y;
+      current += (target - current) * 0.1;
+      if (!reduceMotion) {
+        ring.style.transform = 'rotate(' + current.toFixed(2) + 'deg)';
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Typewriter: types, holds, erases, and repeats
+    var PHRASE = 'gallery of lith';
+    var i = 0, dir = 1, started = false;
+
+    function type() {
+      if (dir === 1) {
+        i++;
+        typeEl.textContent = PHRASE.slice(0, i);
+        if (i === PHRASE.length) { dir = -1; return setTimeout(type, 2200); }
+        return setTimeout(type, 110);
+      }
+      i--;
+      typeEl.textContent = PHRASE.slice(0, i);
+      if (i === 0) { dir = 1; return setTimeout(type, 600); }
+      setTimeout(type, 60);
+    }
+
+    if (reduceMotion) {
+      typeEl.textContent = PHRASE;
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !started) {
+          started = true;
+          type();
+          io.disconnect();
+        }
+      }, { threshold: 0.3 });
+      io.observe(stage);
+    } else {
+      typeEl.textContent = PHRASE;
+    }
+
+    window.addEventListener('resize', layout);
+    layout();
+    if (!reduceMotion) requestAnimationFrame(frame);
+  }
+
+  /* ---------- 12. Nav highlight ---------- */
   function initNav() {
     var links = document.querySelectorAll('.nav-links a');
-    var sections = ['about', 'toolbox', 'music', 'projects', 'experience',
+    var sections = ['about', 'toolbox', 'music', 'gallery', 'projects', 'experience',
       'certifications', 'skills', 'contact']
       .map($)
       .filter(Boolean);
@@ -938,523 +1362,25 @@ var PHOTOS = [
     update();
   }
 
-/* cipher decode effect */
-function initHeroScramble() {
-  var h1 = document.querySelector('.hero h1');
-  if (!h1 || reduceMotion) return;
-
-  // Read the heading's text, keeping the .accent span for "Lith"
-  var segments = [];
-  h1.childNodes.forEach(function (node) {
-    if (node.nodeType === 3) {
-      segments.push({ text: node.textContent, accent: false });
-    } else if (node.classList && node.classList.contains('accent')) {
-      segments.push({ text: node.textContent, accent: true });
-    }
-  });
-
-  var original = h1.innerHTML;
-  var total = segments.reduce(function (n, s) { return n + s.text.length; }, 0);
-  var CIPHER = '?>!_]=-/\\#*<>[]{}+%';
-  var DURATION = 1400;
-  var running = false;
-
-  function randomCipher() {
-    return CIPHER.charAt(Math.floor(Math.random() * CIPHER.length));
+  /* ---------- 13. Init ---------- */
+  function init() {
+    initTheme();
+    initYear();
+    initPixelArt();
+    initRings();
+    initHeroScramble();
+    initFollowCursor();
+    initScrapbook();
+    initDraggableStickers();
+    initFunFacts();
+    initSfx();
+    initGame();
+    initMusic();
+    initSkills();
+    initCertRing();
+    initGallery();
+    initNav();
   }
-
-  // Draw the heading for a progress value from 0 to 1
-  function draw(progress) {
-    h1.textContent = '';
-    var index = 0;
-
-    segments.forEach(function (seg) {
-      var parent = h1;
-      if (seg.accent) {
-        parent = document.createElement('span');
-        parent.className = 'accent';
-        h1.appendChild(parent);
-      }
-      for (var i = 0; i < seg.text.length; i++, index++) {
-        var ch = seg.text.charAt(i);
-        var span = document.createElement('span');
-        var resolved = index < Math.floor(progress * total);
-        if (ch === ' ' || resolved) {
-          span.textContent = ch;
-        } else {
-          span.textContent = randomCipher();
-          span.style.opacity = '.7';
-        }
-        parent.appendChild(span);
-      }
-    });
-  }
-
-  function run() {
-    if (running) return;
-    running = true;
-    var startTime = null;
-
-    function step(ts) {
-      if (startTime === null) startTime = ts;
-      var progress = Math.min(1, (ts - startTime) / DURATION);
-      if (progress < 1) {
-        draw(progress);
-        requestAnimationFrame(step);
-      } else {
-        h1.innerHTML = original;
-        running = false;
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  // Start with the cipher on screen, then decode
-  draw(0);
-  run();
-
-  // Replay the decode when the visitor hovers over the name
-  h1.addEventListener('mouseenter', run);
-}
-
-/* Hero: elements that follow the cursor */
-function initFollowCursor() {
-  // Only on mouse or trackpad screens, and not for reduced motion
-  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (!fine || reduceMotion) return;
-
-  var targets = [];
-  var hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  // Default target: the hero pixel heart. Any .follow element in the hero also joins.
-  hero.querySelectorAll('.pixel-art, .follow').forEach(function (el) {
-    targets.push({ el: el, x: 0, y: 0, tx: 0, ty: 0 });
-  });
-  if (!targets.length) return;
-
-  var MAX = 22;        // how far the image can drift, in px
-  var EASE = 0.08;     // lower = smoother, slower follow
-
-  window.addEventListener('pointermove', function (e) {
-    var rect = hero.getBoundingClientRect();
-    // Position relative to the hero center, from -1 to 1
-    var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    targets.forEach(function (t) {
-      t.tx = Math.max(-1, Math.min(1, nx)) * MAX;
-      t.ty = Math.max(-1, Math.min(1, ny)) * MAX;
-    });
-  }, { passive: true });
-
-  window.addEventListener('pointerleave', function () {
-    targets.forEach(function (t) { t.tx = 0; t.ty = 0; });
-  });
-
-  function animate() {
-    targets.forEach(function (t) {
-      t.x += (t.tx - t.x) * EASE;
-      t.y += (t.ty - t.y) * EASE;
-      var tilt = t.x * 0.15;   // slight rotation for a playful feel
-      t.el.style.transform =
-        'translate3d(' + t.x.toFixed(2) + 'px,' + t.y.toFixed(2) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
-    });
-    requestAnimationFrame(animate);
-  }
-  animate();
-}
-/* ---------- Draggable scrapbook stickers ---------- */
-function initDraggableStickers() {
-  var stickers = document.querySelectorAll('.scene .sticker');
-  if (!stickers.length) return;
-
-  var KEY = 'stickerOffsets';
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-
-  var offsets = [];
-
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(offsets)); } catch (e) {}
-  }
-
-  function applyOffset(el, o) {
-    el.style.translate = o.x + 'px ' + o.y + 'px';
-  }
-
-  stickers.forEach(function (el, i) {
-    var o = saved[i] || { x: 0, y: 0 };
-    offsets[i] = o;
-    applyOffset(el, o);
-
-    var drag = null;
-
-    el.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      e.preventDefault();
-      el.setPointerCapture(e.pointerId);
-      el.classList.add('is-dragging');
-      drag = { startX: e.clientX, startY: e.clientY, ox: offsets[i].x, oy: offsets[i].y };
-    });
-
-    el.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      offsets[i] = {
-        x: drag.ox + (e.clientX - drag.startX),
-        y: drag.oy + (e.clientY - drag.startY)
-      };
-      applyOffset(el, offsets[i]);
-    });
-
-    function endDrag(e) {
-      if (!drag) return;
-      drag = null;
-      el.classList.remove('is-dragging');
-      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
-      save();
-    }
-
-    el.addEventListener('pointerup', endDrag);
-    el.addEventListener('pointercancel', endDrag);
-  });
-}
-
-/* ---------- Sound effects (synthesized, no files) ---------- */
-var SFX = (function () {
-  var ctx = null, master = null;
-  var muted = storeGet('sfxMuted') === '1';
-
-  // Creates the audio engine on the first user interaction
-  function ensure() {
-    if (!ctx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = muted ? 0 : 0.35;
-      master.connect(ctx.destination);
-    }
-    if (ctx.state === 'suspended') ctx.resume();
-    return ctx;
-  }
-
-  // One soft tone with a quick attack and a smooth fade out
-  function tone(freq, t0, dur, o) {
-    o = o || {};
-    var c = ensure();
-    if (!c) return;
-    var osc = c.createOscillator();
-    var g = c.createGain();
-    osc.type = o.type || 'sine';
-    osc.frequency.setValueAtTime(freq, t0);
-    if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo, t0 + dur);
-    var peak = o.gain || 0.2;
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(peak, t0 + (o.attack || 0.01));
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g);
-    g.connect(master);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.05);
-  }
-
-  var sounds = {
-    click:  function (t) { tone(900, t, 0.06, { type: 'triangle', gain: 0.14, slideTo: 1300 }); },
-    tick:   function (t) { tone(1400, t, 0.03, { gain: 0.05 }); },
-    hover:  function (t) { tone(1600, t, 0.09, { gain: 0.05 }); tone(2100, t + 0.03, 0.08, { gain: 0.03 }); },
-    pop:    function (t) { tone(700, t, 0.12, { type: 'sine', gain: 0.18, slideTo: 1400 }); },
-    start:  function (t) {
-      [523, 659, 784, 1047].forEach(function (f, i) {
-        tone(f, t + i * 0.07, 0.18, { type: 'triangle', gain: 0.16 });
-      });
-    },
-    pause:  function (t) {
-      tone(660, t, 0.12, { type: 'square', gain: 0.06 });
-      tone(440, t + 0.1, 0.2, { type: 'square', gain: 0.06 });
-    },
-    resume: function (t) {
-      tone(440, t, 0.12, { type: 'square', gain: 0.06 });
-      tone(660, t + 0.1, 0.2, { type: 'square', gain: 0.06 });
-    },
-    rotate: function (t) { tone(700, t, 0.05, { type: 'triangle', gain: 0.08, slideTo: 950 }); },
-    lock:   function (t) { tone(180, t, 0.08, { type: 'square', gain: 0.09, slideTo: 110 }); },
-    clear:  function (t, n) {
-      var notes = [784, 988, 1175, 1568, 1976, 2349];
-      notes.slice(0, 2 + (n || 1)).forEach(function (f, i) {
-        tone(f, t + i * 0.06, 0.22, { type: 'sine', gain: 0.14 });
-      });
-    },
-    over:   function (t) {
-      tone(420, t, 0.9, { type: 'sawtooth', gain: 0.12, slideTo: 70 });
-      tone(210, t + 0.05, 0.9, { type: 'triangle', gain: 0.1, slideTo: 60 });
-    }
-  };
-
-  function play(name, arg) {
-    var c = ensure();
-    if (!c || !sounds[name]) return;
-    sounds[name](c.currentTime + 0.01, arg);
-  }
-
-  function setMuted(value) {
-    muted = value;
-    storeSet('sfxMuted', value ? '1' : '0');
-    if (master) master.gain.value = muted ? 0 : 0.35;
-  }
-
-  // Connects a button to the mute toggle and keeps its label in sync
-  function bindToggle(btn) {
-    if (!btn) return;
-    function label() {
-      btn.textContent = muted ? 'sfx off' : 'sfx on';
-      btn.classList.toggle('is-off', muted);
-    }
-    btn.addEventListener('click', function () {
-      setMuted(!muted);
-      label();
-      if (!muted) play('click');
-    });
-    label();
-  }
-
-  return { play: play, bindToggle: bindToggle, isMuted: function () { return muted; } };
-})();
-
-// Soft sound for buttons, links, and cards; a faint tick elsewhere
-function initSfx() {
-  document.addEventListener('pointerdown', function (e) {
-    var el = e.target;
-    if (!el || !el.closest) return;
-    if (el.closest('button, a, .card, .cover, .tile, .sx-card, .gs-role')) {
-      SFX.play('click');
-    } else {
-      SFX.play('tick');
-    }
-  }, { passive: true });
-
-  SFX.bindToggle($('mbSfx'));
-}
-
-/* ---------- Certifications: scroll-driven 3D ring ---------- */
-function initCertRing() {
-  var wrap = document.querySelector('.cs-wrap');
-  var ring = $('csRing');
-  if (!wrap || !ring || reduceMotion) return;
-
-  var slides = ring.querySelectorAll('.cs-slide');
-  var N = slides.length;
-  if (!N) return;
-
-  // Radius so the cards sit side by side around the circle without overlapping
-  var CARD_W = slides[0].offsetWidth || 240;
-  var R = Math.round((CARD_W / 2 + 24) / Math.tan(Math.PI / N));
-
-  // Place each card at its own angle on the ring
-  slides.forEach(function (s, i) {
-    var a = (360 / N) * i;
-    s.style.transform = 'rotateY(' + a + 'deg) translateZ(' + R + 'px)';
-  });
-
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    var rect = wrap.getBoundingClientRect();
-    var total = wrap.offsetHeight - window.innerHeight;
-    var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-
-    // One full turn across the scroll distance of the section
-    var angle = p * 360;
-    ring.style.transform = 'rotateX(-6deg) rotateY(' + angle.toFixed(2) + 'deg)';
-
-    // Cards at the front are bright, cards at the back fade out
-    slides.forEach(function (s, i) {
-      var facing = (360 / N) * i + angle;
-      var front = (Math.cos(facing * Math.PI / 180) + 1) / 2;
-      s.style.opacity = (0.3 + 0.7 * front).toFixed(3);
-    });
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
-}
-
-/* ---------- Gallery ring + typewriter ---------- */
-function initGallery() {
-  var stage = $('glStage');
-  var ring = $('glRing');
-  var typeEl = $('glType');
-  if (!stage || !ring || !typeEl) return;
-
-  var items = ring.querySelectorAll('.gl-item');
-  var N = items.length;
-  if (!N) return;
-
-  // Size the photos and place them evenly on a circle
-  function layout() {
-    var size = stage.clientWidth;
-    var w = Math.round(size * 0.22);
-    var R = size / 2 - w / 2 - 4;
-    items.forEach(function (el, i) {
-      var a = (360 / N) * i;
-      el.style.width = w + 'px';
-      el.style.height = w + 'px';
-      el.style.marginLeft = -w / 2 + 'px';
-      el.style.marginTop = -w / 2 + 'px';
-      el.style.transform = 'rotate(' + a + 'deg) translateY(' + (-R) + 'px) rotate(' + (-a) + 'deg)';
-    });
-  }
-
-  // Scroll down = clockwise, scroll up = counter-clockwise
-  var last = window.scrollY;
-  var target = 0, current = 0;
-
-  function frame() {
-    var y = window.scrollY;
-    target += (y - last) * 0.2;   // degrees per pixel scrolled
-    last = y;
-    current += (target - current) * 0.1;   // smooth easing
-    if (!reduceMotion) {
-      ring.style.transform = 'rotate(' + current.toFixed(2) + 'deg)';
-    }
-    requestAnimationFrame(frame);
-  }
-
-  // Typewriter: types the phrase, holds, erases, and repeats
-  var PHRASE = 'gallery of lith';
-  var i = 0, dir = 1, started = false;
-
-  function type() {
-    if (dir === 1) {
-      i++;
-      typeEl.textContent = PHRASE.slice(0, i);
-      if (i === PHRASE.length) { dir = -1; return setTimeout(type, 2200); }
-      return setTimeout(type, 110);
-    }
-    i--;
-    typeEl.textContent = PHRASE.slice(0, i);
-    if (i === 0) { dir = 1; return setTimeout(type, 600); }
-    setTimeout(type, 60);
-  }
-
-  if (reduceMotion) {
-    typeEl.textContent = PHRASE;
-  } else if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !started) {
-        started = true;
-        type();
-        io.disconnect();
-      }
-    }, { threshold: 0.3 });
-    io.observe(stage);
-  } else {
-    typeEl.textContent = PHRASE;
-  }
-
-  window.addEventListener('resize', layout);
-  layout();
-  if (!reduceMotion) requestAnimationFrame(frame);
-}
-/* ==========================================================
-   28. GALLERY RING (scroll-driven, with typewriter)
-   ========================================================== */
-.gl-stage {
-  position: relative;
-  width: min(560px, 100%);
-  aspect-ratio: 1;
-  margin: 0 auto;
-}
-
-.gl-ring {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-/* Each photo is placed on the circle by JavaScript */
-.gl-item {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin: 0;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 2px solid var(--card);
-  box-shadow: var(--shadow);
-  background: var(--card);
-}
-.gl-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s ease;
-}
-.gl-item:hover img { transform: scale(1.08); }
-
-/* Center text */
-.gl-center {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  padding: 0 22%;
-  text-align: center;
-}
-.gl-type {
-  font-family: 'Pixelify Sans', monospace;
-  font-size: clamp(1.3rem, 3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  white-space: nowrap;
-}
-.gl-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 4px;
-  vertical-align: -0.12em;
-  background: var(--pink);
-  animation: gl-blink 1s steps(2) infinite;
-}
-@keyframes gl-blink { 50% { opacity: 0; } }
-
-@media (max-width: 600px) {
-  .gl-center { padding: 0 18%; }
-}
-  /* ---------- Init ---------- */
-function init() {
-  initTheme();
-  initYear();
-  initPixelArt();
-  initDraggableStickers();
-  initRings();
-  initScrapbook();
-  initFunFacts();
-  initCertRing();
-  initMusic();
-  initSkills();
-  initNav();
-  initHeroScramble();
-  initFollowCursor();
-  initSfx();
-  initGame();
-  initGallery();
-}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
