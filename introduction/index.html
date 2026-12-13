@@ -437,33 +437,12 @@
         </div>
       </div>
     </section>
-
-<!--  CERTIFICATIONS: scroll-driven 3D ring -->
 <section id="certifications" class="cs-wrap">
   <div class="cs-stage">
     <header class="section-head">
       <span class="kicker">proof of learning</span>
-      <h2>Certifications &amp; <span class="accent">Credentials</span></h2>
-      <p class="cs-hint">Keep scrolling to turn the ring</p>
+      <h2><span class="accent">Certifications</span></h2>
     </header>
-
-    <div class="cs-ring-wrap">
-      <div class="cs-ring" id="csRing">
-        <a class="cs-slide" href="images/ai.png" target="_blank" rel="noopener">
-          <img src="images/AI_ETHICS_CERT.png" alt="AI Ethics course completion badge" loading="lazy" />
-          <span class="cs-name">AI Ethics</span>
-          <span class="cs-org">Course Completed</span>
-        </a>
-        <a class="cs-slide" href="images/cloud.png" target="_blank" rel="noopener">
-          <img src="images/CLOUD_CERT.png" alt="Understanding Cloud Computing course completion badge" loading="lazy" />
-          <span class="cs-name">Understanding Cloud Computing</span>
-          <span class="cs-org">Course Completed</span>
-        </a>
-        <a class="cs-slide" href="images/java.png" target="_blank" rel="noopener">
-          <img src="images/Java_Professional_Certificate.png" alt="Java Foundations Professional Certificate by JetBrains" loading="lazy" />
-          <span class="cs-name">Java Foundations Professional Certificate</span>
-          <span class="cs-org">LinkedIn Learning · Jan 31, 2026</span>
-        </a>
         <a class="cs-slide" href="images/certificate.png" target="_blank" rel="noopener">
           <img src="images/certificate.png" alt="AWS Community Day Philippines 2026 certificate of participation" loading="lazy" />
           <span class="cs-name">AWS Community Day Philippines 2026</span>
@@ -598,9 +577,7 @@
   })();
 </script>
 
-<!-- ==========================================================
-     GALLERY: scroll-driven ring with typewriter text
-     ========================================================== -->
+<!-- GALLERY: scroll-driven ring with typewriter text -->
 <section id="gallery" class="section">
   <div class="container">
     <header class="section-head">
@@ -629,20 +606,7 @@
     </div>
   </div>
 </section>
-        
-<!--GUEST RECEIPT: visitors make their own receipt-->
-<section id="guest" class="section gs">
-  <div class="container">
-    <header class="gs-top">
-      <span>YOUR RECEIPT</span>
-      <span class="gs-title">GUEST SLIP</span>
-      <span>ACHIEVEMENTS 04/16</span>
-    </header>
-
-    <div class="gs-layout">
-
-      <!-- Receipt preview -->
-      <div class="gs-receipt-wrap">
+     <div class="gs-receipt-wrap">
         <div class="gs-receipt" id="gsReceipt">
           <div class="gs-rc-head">
             <span>NO. <b id="gsNo">0001</b></span>
@@ -670,52 +634,14 @@
           </div>
         </div>
       </div>
-
-      <!-- Form -->
-      <form class="gs-form" id="gsForm" autocomplete="off">
-        <p class="gs-label">THIS IS A GUEST SLIP. MAKE IT YOURS.</p>
-
-        <label class="gs-field">
-          <span class="gs-label">YOUR NAME</span>
-          <input type="text" id="gsName" maxlength="24"
-                 placeholder="E.G. ANNA ORLOVA" required />
-        </label>
-
-        <p class="gs-label">Rate this website</p>
-        <div class="gs-rate" rate="radiogroup" aria-label="Rate this website">
-          <button type="button" class="gs-rate is-on" data-rate="EXCELLENT">EXCELLENT</button>
-          <button type="button" class="gs-rate" data-rate="Good">Good</button>
-          <button type="button" class="gs-rate" data-rate="Fair">Fair</button>
-          <button type="button" class="gs-rate" data-rate="Poor">Poor</button>
-          <button type="button" class="gs-rate" data-rate="Very Poor">Very Poor</button>
-          <button type="button" class="gs-rate" data-rate="I DON'T KNOW">I DON'T KNOW</button>
-        </div>
-
-        <label class="gs-pin">
-          <input type="checkbox" id="gsPin" checked />
-          <span>Pin it for a receipt once printed</span>
-        </label>
-
-        <div class="gs-diag">
-          <p class="gs-label">&#10022; MY DIAGNOSIS</p>
-          <p id="gsDiag">30 TYPES &middot; 1 IN 50 IS A JOKER</p>
-        </div>
-
-        <button type="button" class="gs-save" id="gsSave">&#9679; SAVE PNG &darr;</button>
-      </form>
-    </div>
-  </div>
-</section>
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="card contact-card">
-          <h2>Let's connect</h2>
-          <a href="mailto:jppaulo@student.apc.edu.ph" class="pill">jppaulo@student.apc.edu.ph</a>
-        </div>
-      </div>
-    </section>
- </main>
-        
+  <section id="guest" class="section gs">
+  <div class="container">
+    <header class="gs-top">
+      <span>YOUR RECEIPT</span>
+      <span class="gs-title">GUEST SLIP</span>
+      <span>ACHIEVEMENTS 04/16</span>
+    </header>
+    <div class="gs-layout">
 <section id="resources" class="section">
   <div class="container">
     <header class="section-head">
@@ -733,6 +659,7 @@
       <input v-model="name" placeholder="Your name" maxlength="40" required />
       <textarea v-model="message" placeholder="Your message" maxlength="280" required></textarea>
       <button class="pill" type="submit">Sign the guestbook</button>
+      <button type="button" class="gs-save" id="gsSave">&#9679; SAVE PNG &darr;</button>
     </form>
 
     <p class="gb-empty" v-if="!entries.length">Let the owner know your thoughts regarding this website</p>
@@ -769,6 +696,7 @@
     }
   }).mount('#guestbookApp');
 </script>
+ </main>
         
   <footer class="site-footer">
     <div class="container footer-inner">
