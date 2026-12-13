@@ -4,8 +4,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>colithpau.dev</title>
   <meta name="description" content="Portfolio of Lith, a computer science student specializing in cybersecurity and forensics." />
-<link rel="icon" type="introduction/favicon.png" href="favicon.png" />
-<link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="icon" type="introduction/favicon.png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/style.css?version=0.1">
 </head>
   <script src="js/soundtrack.js" defer></script>
+  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
 
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -715,13 +716,59 @@
     </section>
  </main>
         
-<section id="credits" class="section">
+<section id="resources" class="section">
   <div class="container">
     <header class="section-head">
       <span class="kicker"><a href="resources.html">resources</a></span>
       <h2> <span class="accent"><a href="resources.html">click here to view my source</span></a></h2>
     </header>
   </section>
+  <section id="guestbook" class="section">
+  <div class="container" id="guestbookApp">
+    <header class="section-head">
+      <span class="kicker">guestbook</span>
+      <h2>Leave a <span class="accent">note</span></h2>
+    </header>
+    <form class="gb-form" @submit.prevent="add">
+      <input v-model="name" placeholder="Your name" maxlength="40" required />
+      <textarea v-model="message" placeholder="Your message" maxlength="280" required></textarea>
+      <button class="pill" type="submit">Sign the guestbook</button>
+    </form>
+
+    <p class="gb-empty" v-if="!entries.length">Let the owner know your thoughts regarding this website</p>
+    <ul class="gb-list">
+      <li v-for="(e, i) in entries" :key="i">
+        <strong>{{ e.name }}</strong> <small>{{ e.date }}</small>
+        <p>{{ e.message }}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  const { createApp } = Vue;
+  createApp({
+    data() {
+      return {
+        name: '',
+        message: '',
+        entries: JSON.parse(localStorage.getItem('guestbook') || '[]')
+      };
+    },
+    methods: {
+      add() {
+        this.entries.unshift({
+          name: this.name.trim(),
+          message: this.message.trim(),
+          date: new Date().toLocaleDateString()
+        });
+        localStorage.setItem('guestbook', JSON.stringify(this.entries));
+        this.name = '';
+        this.message = '';
+      }
+    }
+  }).mount('#guestbookApp');
+</script>
         
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -749,11 +796,8 @@
       </ul>
     </div>
   </footer>
-
-  <script src="js/albums.js"></script>
   <script src="js/script.js"></script>
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script src="js/vue.js"></script>
-  <script src="js/soundtrack.js">
 </body>
 </html>
