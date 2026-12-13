@@ -949,11 +949,11 @@
 
   var MUSIC = [
     { name: 'Get In the Zone', sub: 'SB19', artist: 'SB19', genre: 'opm',
-      img: 'images/albums/get-in-the-zone.png', url: ytSearch('Panaginip Nicole') },
+      img: 'images/albums/get-in-the-zone.png', url: ytSearch('Get In the Zone SB19') },
     { name: 'pagtatag', sub: 'pagtatag', artist: 'SB19', genre: 'opm',
-      img: 'images/albums/pagtatag.png', url: ytSearch('SB19 full album') },
+      img: 'images/albums/pagtatag.png', url: ytSearch('Pagtatag SB19') },
     { name: 'wasteland', sub: 'wasteland.png', artist: 'Brent Faiyaz', genre: 'rnb',
-      img: 'images/albums/wasteland.png', url: ytSearch('Frank Ocean full album') },
+      img: 'images/albums/wasteland.png', url: ytSearch('Brent Faiyaz Wasteland full album') },
     { name: 'Brent Faiyaz', sub: 'Icon', artist: 'Brent Faiyaz', genre: 'rnb',
       img: 'images/albums/icon.png', url: ytSearch('Brent Faiyaz Icon full album') },
     { name: 'Daniel Caesar', sub: 'Freudian', artist: 'Daniel Caesar', genre: 'rnb',
@@ -961,13 +961,13 @@
     { name: 'Clairo', sub: 'Immunity', artist: 'Clairo', genre: 'pop',
       img: 'images/albums/immunity.png', url: ytSearch('Clairo Immunity full album') },
     { name: 'pagsibol', sub: 'pagsibol', artist: 'SB19', genre: 'opm',
-      img: 'images/albums/pagsibol.png', url: ytSearch('LANY full album') },
-    { name: 'Sling', sub: 'popular hits', artist: 'Clairo', genre: 'pop',
-      img: 'images/albums/sling.png', url: ytSearch('Olivia Rodrigo songs') },
-    { name: 'simula at wakas', sub: 'top tracks', artist: 'SB19', genre: 'opm',
-      img: 'images/albums/simula at wakas.png', url: ytSearch('Joji top songs') },
+      img: 'images/albums/pagsibol.png', url: ytSearch('Pagsibol SB19 full album') },
+    { name: 'Sling', sub: 'sling', artist: 'Clairo', genre: 'pop',
+      img: 'images/albums/sling.png', url: ytSearch('Sling Clairo') },
+    { name: 'simula at wakas', sub: 'simula at wakas', artist: 'SB19', genre: 'opm',
+      img: 'images/albums/simula at wakas.png', url: ytSearch('Simula at wakas SB19') },
     { name: 'Charm', sub: 'selected tracks', artist: 'Clairo', genre: 'hip',
-      img: 'images/albums/charm.png', url: ytSearch('Kanye West selected songs') }
+      img: 'images/albums/charm.png', url: ytSearch('Clairo Charm') }
   ];
 
   function initMusic() {
