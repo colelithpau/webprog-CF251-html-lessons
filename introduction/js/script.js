@@ -1119,112 +1119,6 @@ function initDraggableStickers() {
   });
 }
 
-/* ---------- Guest receipt ---------- */
-function initGuestReceipt() {
-  var input = $('gsName');
-  var receipt = $('gsReceipt');
-  if (!input || !receipt) return;
-
-  var previewName = $('gsPreviewName');
-  var previewRole = $('gsPreviewRole');
-  var pin = $('gsPin');
-  var saveBtn = $('gsSave');
-  var roles = document.querySelectorAll('.gs-role');
-  var role = 'JUST LOOKING';
-
-  // A stable number per visitor, so the slip looks the same on reload
-  var number = (Math.floor(Math.random() * 9000) + 1000).toString();
-  $('gsNo').textContent = number;
-
-  // A quiet diagnosis that stays the same for each visitor
-  var joker = Math.random() < 0.02;
-  $('gsDiag').textContent = joker
-    ? '30 TYPES \u00B7 YOU ARE THE JOKER'
-    : '30 TYPES \u00B7 1 IN 50 IS A JOKER';
-
-  function renderName() {
-    var v = input.value.trim().toUpperCase();
-    previewName.textContent = v || 'YOUR NAME';
-  }
-
-  input.addEventListener('input', renderName);
-
-  roles.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      roles.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
-      role = btn.getAttribute('data-role');
-      previewRole.textContent = role;
-    });
-  });
-
-  // Build a simple barcode-style look from random bars
-  var bars = $('gsReceipt').querySelector('.gs-rc-foot');
-  renderName();
-
-  // Save the receipt as a PNG drawn on a canvas
-  saveBtn.addEventListener('click', function () {
-    var name = input.value.trim().toUpperCase() || 'GUEST';
-    var c = document.createElement('canvas');
-    c.width = 600;
-    c.height = 800;
-    var g = c.getContext('2d');
-
-    g.fillStyle = '#f4f0ea';
-    g.fillRect(0, 0, c.width, c.height);
-
-    var red = '#c8201f';
-    g.fillStyle = red;
-    g.font = 'bold 40px monospace';
-    g.fillText('NO. ' + number, 40, 60);
-    g.textAlign = 'right';
-    g.fillText('\u2605 5300', 560, 60);
-    g.textAlign = 'left';
-
-    g.font = 'bold 140px monospace';
-    g.fillText('GUEST', 40, 230);
-
-    g.font = 'bold 40px monospace';
-    g.textAlign = 'right';
-    g.fillText('STAR', 560, 290);
-    g.textAlign = 'left';
-
-    g.strokeStyle = red;
-    g.lineWidth = 4;
-    g.beginPath();
-    g.arc(300, 450, 60, 0, Math.PI * 2);
-    g.stroke();
-    g.font = 'bold 26px monospace';
-    g.textAlign = 'center';
-    g.fillText('LOOK', 300, 458);
-    g.textAlign = 'left';
-
-    g.font = 'bold 34px monospace';
-    g.fillText('ONE NAME', 40, 560);
-    g.textAlign = 'right';
-    g.fillText(name, 560, 560);
-    g.textAlign = 'left';
-
-    g.font = 'bold 34px monospace';
-    g.fillText('ONE FACE', 40, 620);
-    g.textAlign = 'right';
-    g.fillText(role, 560, 620);
-    g.textAlign = 'left';
-
-    g.fillStyle = red;
-    g.fillRect(40, 680, 520, 4);
-    for (var x = 40, i = 0; x < 560; x += 6 + (i % 3) * 3, i++) {
-      g.fillRect(x, 700, 2 + (i % 2) * 2, 50);
-    }
-
-    g.font = '20px monospace';
-    g.fillText(pin.checked ? 'PINNED TO THE BOARD OF HONOUR' : 'NOT PINNED', 40, 780);
-
-    var link = document.createElement('a');
-    link.download = 'guest-slip-' + number + '.png';
-    link.href = c.toDataURL('image/png');
-    link.click();
-  });
-}
 /* ---------- Sound effects (synthesized, no files) ---------- */
 var SFX = (function () {
   var ctx = null, master = null;
@@ -1470,6 +1364,78 @@ function initGallery() {
   layout();
   if (!reduceMotion) requestAnimationFrame(frame);
 }
+/* ==========================================================
+   28. GALLERY RING (scroll-driven, with typewriter)
+   ========================================================== */
+.gl-stage {
+  position: relative;
+  width: min(560px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.gl-ring {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Each photo is placed on the circle by JavaScript */
+.gl-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--card);
+  box-shadow: var(--shadow);
+  background: var(--card);
+}
+.gl-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.gl-item:hover img { transform: scale(1.08); }
+
+/* Center text */
+.gl-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: 0 22%;
+  text-align: center;
+}
+.gl-type {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.gl-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--pink);
+  animation: gl-blink 1s steps(2) infinite;
+}
+@keyframes gl-blink { 50% { opacity: 0; } }
+
+@media (max-width: 600px) {
+  .gl-center { padding: 0 18%; }
+}
   /* ---------- Init ---------- */
 function init() {
   initTheme();
@@ -1488,7 +1454,6 @@ function init() {
   initSfx();
   initGame();
   initGallery();
-  initGuestReceipt();
 }
 
   if (document.readyState === 'loading') {
