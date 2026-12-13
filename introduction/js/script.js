@@ -948,26 +948,26 @@
   }
 
   var MUSIC = [
-    { name: 'Panaginip', sub: 'Nicole', artist: 'Nicole', genre: 'opm',
-      img: 'images/music/panaginip.jpg', url: ytSearch('Panaginip Nicole') },
-    { name: 'SB19', sub: 'discography', artist: 'SB19', genre: 'opm',
-      img: 'images/music/sb19.jpg', url: ytSearch('SB19 full album') },
+    { name: 'Get In the Zone', sub: 'SB19', artist: 'SB19', genre: 'opm',
+      img: 'images/albums/get-in-the-zone.png', url: ytSearch('Panaginip Nicole') },
+    { name: 'pagtatag', sub: 'pagtatag', artist: 'SB19', genre: 'opm',
+      img: 'images/albums/pagtatag.png', url: ytSearch('SB19 full album') },
     { name: 'Frank Ocean', sub: 'discography', artist: 'Frank Ocean', genre: 'rnb',
-      img: 'images/music/frank-ocean.jpg', url: ytSearch('Frank Ocean full album') },
+      img: 'images/albums/frank-ocean.jpg', url: ytSearch('Frank Ocean full album') },
     { name: 'Brent Faiyaz', sub: 'Icon', artist: 'Brent Faiyaz', genre: 'rnb',
-      img: 'images/music/brent-faiyaz.jpg', url: ytSearch('Brent Faiyaz Icon full album') },
+      img: 'images/albums/icon.png', url: ytSearch('Brent Faiyaz Icon full album') },
     { name: 'Daniel Caesar', sub: 'Freudian', artist: 'Daniel Caesar', genre: 'rnb',
-      img: 'images/music/daniel-caesar.jpg', url: ytSearch('Daniel Caesar Freudian full album') },
+      img: 'images/albums/freudian.png', url: ytSearch('Daniel Caesar Freudian full album') },
     { name: 'Clairo', sub: 'Immunity', artist: 'Clairo', genre: 'pop',
-      img: 'images/music/clairo.jpg', url: ytSearch('Clairo Immunity full album') },
-    { name: 'LANY', sub: 'discography', artist: 'LANY', genre: 'pop',
-      img: 'images/music/lany.jpg', url: ytSearch('LANY full album') },
+      img: 'images/albums/immunity.png', url: ytSearch('Clairo Immunity full album') },
+    { name: 'pagsibol', sub: 'pagsibol', artist: 'SB19', genre: 'pop',
+      img: 'images/albums/pagsibol.png', url: ytSearch('LANY full album') },
     { name: 'Olivia Rodrigo', sub: 'popular hits', artist: 'Olivia Rodrigo', genre: 'pop',
-      img: 'images/music/olivia-rodrigo.jpg', url: ytSearch('Olivia Rodrigo songs') },
+      img: 'images/albums/olivia-rodrigo.jpg', url: ytSearch('Olivia Rodrigo songs') },
     { name: 'Joji', sub: 'top tracks', artist: 'Joji', genre: 'pop',
-      img: 'images/music/joji.jpg', url: ytSearch('Joji top songs') },
-    { name: 'Kanye West', sub: 'selected tracks', artist: 'Kanye West', genre: 'hip',
-      img: 'images/music/kanye-west.jpg', url: ytSearch('Kanye West selected songs') }
+      img: 'images/albums/joji.jpg', url: ytSearch('Joji top songs') },
+    { name: 'Charm', sub: 'selected tracks', artist: 'Clairo', genre: 'hip',
+      img: 'images/albums/charm.png', url: ytSearch('Kanye West selected songs') }
   ];
 
   function initMusic() {
